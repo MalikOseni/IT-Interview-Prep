@@ -1,0 +1,18 @@
+{
+  "title": "IT Interview Prep",
+  "levels": {
+    "1": {"name": "Foundation", "description": "Service desk and first-line roles. Core concepts and clear method."},
+    "2": {"name": "Practitioner", "description": "Second and third-line, engineer roles. Exact tools, logs and commands."},
+    "3": {"name": "Senior", "description": "Senior engineer and lead roles. Design, rollout strategy, risk and influence."}
+  },
+  "categories": [
+    {"key": "scen", "file": "scenario.json", "name": "Scenarios", "description": "Triage, incidents and real-world situations."},
+    {"key": "id", "file": "identity.json", "name": "Identity and security", "description": "Entra ID, Conditional Access, MFA, PIM and governance."},
+    {"key": "end", "file": "endpoint.json", "name": "Endpoint and devices", "description": "Intune, Autopilot, Windows, macOS and mobile."},
+    {"key": "m365", "file": "m365.json", "name": "Microsoft 365", "description": "Exchange Online, SharePoint, Purview and VDI profiles."},
+    {"key": "net", "file": "networking.json", "name": "Networking", "description": "DHCP, DNS, VPN and core protocols."},
+    {"key": "lin", "file": "linux-automation.json", "name": "Linux and automation", "description": "Linux troubleshooting, scripting and safe automation."},
+    {"key": "beh", "file": "behavioural.json", "name": "Behavioural", "description": "Tell me about a time. Example stories to adapt."},
+    {"key": "fit", "file": "fit.json", "name": "Fit and motivation", "description": "Why us, why now, salary and closing questions."}
+  ]
+}

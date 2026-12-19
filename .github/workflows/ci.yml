@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly link check
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate question bank
+        run: node scripts/validate.mjs
+      - name: Check generated files are up to date
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- docs site/data.js || (echo "Run node scripts/build.mjs and commit the result." && exit 1)
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every source link
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200,429 docs/*.md data/sources.json
+          fail: true
