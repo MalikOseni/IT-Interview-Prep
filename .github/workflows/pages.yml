@@ -26,9 +26,15 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/validate.mjs && node scripts/build.mjs
+      - name: Assemble site (trainer at / and at /site/ so every link works)
+        run: |
+          mkdir -p _site/site
+          cp -r site/. _site/
+          cp -r site/. _site/site/
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
