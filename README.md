@@ -34,7 +34,7 @@ Scenarios, Identity and security, Endpoint and devices, Microsoft 365, Networkin
 
 | Option | How it works | Cost |
 |---|---|---|
-| **Auto-tick** | Press *Check my answer*. The trainer matches your wording against each key point, pre-ticks the ones you seem to have covered, and you adjust before saving. A quick, rough guide. | Free |
+| **Auto-tick** | Press *Check my answer*. The trainer matches your wording against each key point, pre-ticks the ones you seem to have covered, and you adjust before saving. A quick, rough guide for technical topics. Behavioural and fit answers are about structure, so you tick those yourself or use AI grading. | Free |
 | **AI grading** | Open *AI grading settings*, choose Anthropic or OpenAI, and paste your own API key. *Grade with AI* returns a score, what worked, what to fix, missed points and a tighter version of your answer in your own words. | A small amount per answer on your own API account |
 | **Copy prompt** | *Copy AI feedback prompt* copies a ready-made grading prompt to paste into any AI chat. | Free with any AI chat |
 

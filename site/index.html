@@ -264,6 +264,7 @@ function renderBank(){
  $("qlist").innerHTML=p.map(q=>{const b=best(q.id);return `<button class="qitem" data-q="${q.id}"><span><small>${esc(CATS[q.category].name)} · ${esc(LV[q.level].name)}</small>${esc(q.question)}</span>${b==null?"":`<span class="best ${b>=8?"ok":""}">${b}</span>`}</button>`}).join("");
 }
 function weakest(){
+ if(attempts.length<3)return null;
  const by={};attempts.forEach(a=>{(by[a.cat]??=[]).push(a.score)});
  let w=null,low=11;for(const k in by){const avg=by[k].reduce((x,y)=>x+y,0)/by[k].length;if(avg<low){low=avg;w=k}}
  return w;
@@ -314,17 +315,21 @@ const SYN={
  repro:["replicat","recreat"],chang:["update","recent"],impac:["affect","how many","business"]
 };
 const stem=w=>w.toLowerCase().replace(/[^a-z0-9+\-]/g,"").replace(/(ing|ed|es|s)$/,"");
-function covers(text,point){
- const t=" "+text.toLowerCase().replace(/\s+/g," ")+" ";
- const terms=[...new Set(point.split(/[\s:,;().\/]+/).map(stem).filter(w=>w.length>2&&!STOP.has(w)))];
+function matches(t,phrase){
+ const terms=[...new Set(phrase.split(/[\s:,;().\/]+/).map(stem).filter(w=>w.length>2&&!STOP.has(w)))];
  if(!terms.length)return false;
  let hits=0;
  for(const term of terms){
   const p=term.slice(0,5);
-  const alts=[p,...(SYN[p]||[])];
-  if(alts.some(a=>t.includes(a)))hits++;
+  if([p,...(SYN[p]||[])].some(a=>t.includes(a)))hits++;
  }
  return hits>=Math.max(1,Math.ceil(terms.length*0.5));
+}
+// "Label: detail" points count as covered if the label or the whole point matches.
+function covers(text,point){
+ const t=" "+text.toLowerCase().replace(/\s+/g," ")+" ";
+ const i=point.indexOf(":");
+ return (i>0&&matches(t,point.slice(0,i)))||matches(t,point);
 }
 function setScore(){
  const n=cur().keyPoints.length,t=$("checks").querySelectorAll("input:checked").length;
@@ -334,10 +339,13 @@ $("btnCheck").addEventListener("click",()=>{
  const a=$("answer").value.trim();
  if(a.length<30){$("status").textContent="Write or say a fuller answer first, at least a few sentences.";return}
  $("status").textContent="";clearInterval(timerId);timerId=null;
+ const structural=["beh","fit"].includes(cur().category);
  let n=0;
- cur().keyPoints.forEach((k,i)=>{const box=$("checks").querySelector(`[data-k="${i}"]`),hit=covers(a,k);box.checked=hit;box.closest("label").classList.toggle("auto",hit);if(hit)n++});
+ cur().keyPoints.forEach((k,i)=>{const box=$("checks").querySelector(`[data-k="${i}"]`),hit=!structural&&covers(a,k);box.checked=hit;box.closest("label").classList.toggle("auto",hit);if(hit)n++});
  setScore();
- $("checkNote").textContent=`Auto-ticked ${n} of ${cur().keyPoints.length} from the words in your answer. It's a rough match, so untick anything you didn't really cover and tick anything it missed.`+(aiReady()?" Or use Grade with AI for a proper assessment.":"");
+ $("checkNote").textContent=structural
+  ?"These points are about how you structure your story, which word matching can't judge, so tick them yourself."+(aiReady()?" Or use Grade with AI.":" AI grading in the settings below can judge them for you.")
+  :`Auto-ticked ${n} of ${cur().keyPoints.length} from the words in your answer. It's a rough match, so untick anything you didn't really cover and tick anything it missed.`+(aiReady()?" Or use Grade with AI for a proper assessment.":"");
  $("checkBox").classList.remove("hide");$("tipBox").classList.add("hide");
  $("checkBox").scrollIntoView({behavior:"smooth",block:"start"});
 });
