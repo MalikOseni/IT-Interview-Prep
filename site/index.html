@@ -64,6 +64,16 @@ textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:
 .eli{background:var(--pink);border-radius:8px;padding:12px 14px}
 .side ul{margin:0;padding-left:20px}
 .side li{margin:3px 0}
+.check label.auto span::after{content:" (suggested)";color:var(--soft);font-size:13px}
+.note{font-size:14px;color:var(--soft);margin:4px 0 8px}
+.ai{margin-top:16px;border-top:2px solid var(--line);padding-top:12px}
+.ai summary{cursor:pointer;font-weight:700;min-height:32px}
+.ai .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.ai label{display:block;font-size:14px;font-weight:600}
+.ai input[type=password],.ai input[type=text],.ai select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);font:inherit;color:inherit;margin-top:4px}
+.ai .inline{display:flex;gap:8px;align-items:center;font-weight:500}
+.ai .inline input{width:20px;height:20px;accent-color:var(--em)}
+.fb .verdict{margin:0}
 </style>
 </head>
 <body>
@@ -99,17 +109,41 @@ textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:
    <div class="row">
     <button id="btnNext">Next question</button>
     <button id="btnMock">Mock interview (5 questions)</button>
+    <button id="btnAI" class="hide">Grade with AI</button>
     <button id="btnCopy">Copy AI feedback prompt</button>
    </div>
    <div class="status" id="status" aria-live="polite"></div>
+   <details class="ai" id="aiSettings">
+    <summary>AI grading settings (optional, uses your own API key)</summary>
+    <p class="note">Paste an Anthropic or OpenAI API key to have your answers graded automatically. The key is stored only in this browser and sent only to the provider you choose. Each grading costs a small amount on your own account.</p>
+    <div class="grid">
+     <div><label for="aiProvider">Provider</label>
+      <select id="aiProvider"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option></select></div>
+     <div><label for="aiModel">Model</label><input type="text" id="aiModel" autocomplete="off" spellcheck="false"></div>
+     <div><label for="aiKey">API key</label><input type="password" id="aiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key"></div>
+    </div>
+    <label class="inline"><input type="checkbox" id="aiRemember"> Remember the key on this device</label>
+    <p class="note">Leave this unticked on shared computers. The key is then forgotten when you close the tab.</p>
+    <div class="row"><button class="primary" id="btnAISave">Save settings</button><button id="btnAIForget">Forget key</button></div>
+   </div>
   </div>
   <div class="side">
    <div class="box check hide" id="checkBox">
     <h2>Did you cover these?</h2>
-    <p class="muted" style="margin:0 0 6px;font-size:15px">Tick each point your answer clearly made. Be honest, it's for you.</p>
+    <p class="muted" style="margin:0 0 6px;font-size:15px" id="checkNote">Tick each point your answer clearly made. Be honest, it's for you.</p>
     <div id="checks"></div>
     <div class="score"><b id="selfScore">0</b><span class="muted">out of 10</span></div>
     <button class="primary" id="btnSave">Save score and show model answer</button>
+   </div>
+   <div class="box fb hide" id="fbBox" aria-live="polite">
+    <h2>AI feedback</h2>
+    <div class="score"><b id="fbScore"></b><span class="muted">out of 10</span></div>
+    <p class="verdict" id="fbVerdict"></p>
+    <h3>What worked</h3><ul id="fbGood"></ul>
+    <h3>What to fix</h3><ul id="fbFix"></ul>
+    <h3>Missing points</h3><ul id="fbMiss"></ul>
+    <h3>Stronger version in your voice</h3>
+    <div class="model" id="fbBetter"></div>
    </div>
    <div class="box hide" id="answerBox">
     <h2>Model answer</h2>
@@ -241,7 +275,7 @@ function stats(){
 }
 function all(){chips();renderQ();renderBank();stats()}
 
-function reset(){$("answer").value="";$("checkBox").classList.add("hide");$("answerBox").classList.add("hide");$("tipBox").classList.remove("hide");$("status").textContent="";stopTimer();st.checked=false}
+function reset(){$("answer").value="";$("checkBox").classList.add("hide");$("answerBox").classList.add("hide");$("fbBox").classList.add("hide");$("checkNote").textContent="Tick each point your answer clearly made. Be honest, it's for you.";$("tipBox").classList.remove("hide");$("status").textContent="";stopTimer();st.checked=false}
 function go(id){st.q=id;reset();renderQ();window.scrollTo({top:$("levels").offsetTop-10,behavior:"smooth"})}
 function next(){
  if(st.mock){
@@ -267,15 +301,127 @@ $("btnTimer").addEventListener("click",()=>{
  timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("timer").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");$("timer").classList.toggle("over",s>120)},500);
 });
 
+// ---------- Auto-tick: a rough keyword match, confirmed by the user ----------
+const STOP=new Set("a an and are as at be by for from how if in into is it its of on or the their them then this to up use used using what when where which who why with your you not first only per any each more than one two three set everyone quickly early late hard clear clearly real proper properly out loud".split(" "));
+const SYN={
+ escal:["senior","hand ov","handov","pass it"],secur:["breach","comprom","phish","malic","attack"],
+ urgen:["deadlin","time-crit","time crit","asap"],deadl:["urgen","time-crit","time crit"],
+ dupli:["similar","same issue","same problem","group"],group:["dupli","similar","merge","link"],
+ expec:["updat","notif","check-in","check in","inform","communic","let them know"],
+ known:["runbook","knowledge","kb ","article","documentat"],fixes:["runbook","knowledge","resolution","steps"],
+ revok:["sign out","signed out","kill sess","terminat"],mfa:["multi-factor","multifactor","authenticator","two-factor","2fa"],
+ conta:["isolat","revok","block"],workar:["spare","another machine","other machine","loan","temporar"],
+ repro:["replicat","recreat"],chang:["update","recent"],impac:["affect","how many","business"]
+};
+const stem=w=>w.toLowerCase().replace(/[^a-z0-9+\-]/g,"").replace(/(ing|ed|es|s)$/,"");
+function covers(text,point){
+ const t=" "+text.toLowerCase().replace(/\s+/g," ")+" ";
+ const terms=[...new Set(point.split(/[\s:,;().\/]+/).map(stem).filter(w=>w.length>2&&!STOP.has(w)))];
+ if(!terms.length)return false;
+ let hits=0;
+ for(const term of terms){
+  const p=term.slice(0,5);
+  const alts=[p,...(SYN[p]||[])];
+  if(alts.some(a=>t.includes(a)))hits++;
+ }
+ return hits>=Math.max(1,Math.ceil(terms.length*0.5));
+}
+function setScore(){
+ const n=cur().keyPoints.length,t=$("checks").querySelectorAll("input:checked").length;
+ $("selfScore").textContent=Math.round(t/n*10);
+}
 $("btnCheck").addEventListener("click",()=>{
- if($("answer").value.trim().length<30){$("status").textContent="Write or say a fuller answer first, at least a few sentences.";return}
+ const a=$("answer").value.trim();
+ if(a.length<30){$("status").textContent="Write or say a fuller answer first, at least a few sentences.";return}
  $("status").textContent="";clearInterval(timerId);timerId=null;
+ let n=0;
+ cur().keyPoints.forEach((k,i)=>{const box=$("checks").querySelector(`[data-k="${i}"]`),hit=covers(a,k);box.checked=hit;box.closest("label").classList.toggle("auto",hit);if(hit)n++});
+ setScore();
+ $("checkNote").textContent=`Auto-ticked ${n} of ${cur().keyPoints.length} from the words in your answer. It's a rough match, so untick anything you didn't really cover and tick anything it missed.`+(aiReady()?" Or use Grade with AI for a proper assessment.":"");
  $("checkBox").classList.remove("hide");$("tipBox").classList.add("hide");
  $("checkBox").scrollIntoView({behavior:"smooth",block:"start"});
 });
-$("checks").addEventListener("change",()=>{
- const n=cur().keyPoints.length,t=$("checks").querySelectorAll("input:checked").length;
- $("selfScore").textContent=Math.round(t/n*10);
+$("checks").addEventListener("change",e=>{e.target.closest("label")?.classList.remove("auto");setScore()});
+
+// ---------- AI grading with the user's own key ----------
+const DEFAULT_MODEL={anthropic:"claude-sonnet-5-5",openai:"gpt-6.2-sol"};
+const AIK="itp.ai.v1";
+let ai={provider:"anthropic",model:DEFAULT_MODEL.anthropic,key:"",remember:false};
+function loadAI(){
+ try{const s=JSON.parse(localStorage.getItem(AIK)||sessionStorage.getItem(AIK)||"null");if(s)ai={...ai,...s}}catch(e){}
+ $("aiProvider").value=ai.provider;$("aiModel").value=ai.model;$("aiKey").value=ai.key;$("aiRemember").checked=ai.remember;
+ $("btnAI").classList.toggle("hide",!aiReady());
+}
+const aiReady=()=>!!(ai.key&&ai.model);
+$("aiProvider").addEventListener("change",()=>{const p=$("aiProvider").value;if(!$("aiModel").value||Object.values(DEFAULT_MODEL).includes($("aiModel").value))$("aiModel").value=DEFAULT_MODEL[p]});
+$("btnAISave").addEventListener("click",()=>{
+ ai={provider:$("aiProvider").value,model:$("aiModel").value.trim()||DEFAULT_MODEL[$("aiProvider").value],key:$("aiKey").value.trim(),remember:$("aiRemember").checked};
+ try{localStorage.removeItem(AIK);sessionStorage.removeItem(AIK);(ai.remember?localStorage:sessionStorage).setItem(AIK,JSON.stringify(ai))}catch(e){}
+ $("btnAI").classList.toggle("hide",!aiReady());
+ $("status").textContent=aiReady()?"AI grading is ready. Write an answer, then press Grade with AI.":"Add an API key to turn on AI grading.";
+});
+$("btnAIForget").addEventListener("click",()=>{
+ try{localStorage.removeItem(AIK);sessionStorage.removeItem(AIK)}catch(e){}
+ ai={...ai,key:"",remember:false};$("aiKey").value="";$("aiRemember").checked=false;$("btnAI").classList.add("hide");
+ $("status").textContent="Key removed from this browser.";
+});
+
+function gradingPrompt(q,a){
+ return `Act as a demanding but fair interviewer for IT support, modern workplace, identity and endpoint roles. Grade the candidate's spoken-style answer against the question, the key points and the reference answer.
+
+Rules: reward confirming the scenario before answering; prioritising by impact, urgency and risk; containing security incidents before investigating; checking scope, recent changes and vendor status; naming exact tools and commands. Behavioural answers should use ONE example with situation, action, result and lesson. Never invent facts about the candidate. Give credit for points made in different words.
+
+Question: ${q.question}
+What it tests: ${q.tests}
+Key points (numbered from 0):
+${q.keyPoints.map((k,i)=>`${i}. ${k}`).join("\n")}
+Reference answer: ${q.answer}
+
+Candidate answer:
+"""
+${a}
+"""`;
+}
+const JSON_SPEC=`Return ONLY a JSON object, no other text, with this shape:
+{"score": integer 0-10, "verdict": "one or two plain sentences", "covered": [indices of key points the answer clearly made], "strengths": ["..."], "fixes": ["specific and actionable"], "missing": ["key points left out"], "better": "a tighter version of THEIR answer in their own voice, keeping their real examples, about 90 seconds spoken, plain English"}`;
+
+async function callAI(prompt){
+ if(ai.provider==="anthropic"){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":ai.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+   body:JSON.stringify({model:ai.model,max_tokens:1500,messages:[{role:"user",content:prompt}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||`Anthropic returned ${r.status}`);
+  return (j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("");
+ }
+ const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+ai.key},
+  body:JSON.stringify({model:ai.model,max_completion_tokens:1500,messages:[{role:"user",content:prompt}]})});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error?.message||`OpenAI returned ${r.status}`);
+ return j.choices?.[0]?.message?.content||"";
+}
+function parseJSON(text){const s=text.indexOf("{"),e=text.lastIndexOf("}");if(s<0||e<s)throw new Error("The model didn't return a readable result.");return JSON.parse(text.slice(s,e+1))}
+const fill=(id,arr)=>{$(id).innerHTML="";(Array.isArray(arr)&&arr.length?arr:["Nothing major"]).forEach(t=>{const li=document.createElement("li");li.textContent=String(t);$(id).appendChild(li)})};
+
+$("btnAI").addEventListener("click",async()=>{
+ const q=cur(),a=$("answer").value.trim();
+ if(a.length<30){$("status").textContent="Write or say a fuller answer first, at least a few sentences.";return}
+ const btn=$("btnAI");btn.disabled=true;$("status").textContent="Grading your answer…";clearInterval(timerId);timerId=null;
+ try{
+  const r=parseJSON(await callAI(gradingPrompt(q,a)+"\n\n"+JSON_SPEC));
+  const score=Math.max(0,Math.min(10,Math.round(Number(r.score)||0)));
+  const covered=new Set((r.covered||[]).map(Number));
+  q.keyPoints.forEach((k,i)=>{const box=$("checks").querySelector(`[data-k="${i}"]`);box.checked=covered.has(i);box.closest("label").classList.remove("auto")});
+  $("checkNote").textContent="Ticked by AI grading. Adjust if you disagree.";
+  $("fbScore").textContent=score;$("fbVerdict").textContent=r.verdict||"";
+  fill("fbGood",r.strengths);fill("fbFix",r.fixes);fill("fbMiss",r.missing);
+  $("fbBetter").textContent=r.better||"";
+  $("fbBox").classList.remove("hide");$("checkBox").classList.add("hide");$("tipBox").classList.add("hide");$("answerBox").classList.remove("hide");
+  if(!st.checked){attempts.push({id:q.id,cat:q.category,level:q.level,score,at:Date.now(),by:"ai"});save();st.checked=true;if(st.mock)st.mock.scores.push(score)}
+  renderBank();stats();$("status").textContent="";
+  $("fbBox").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){
+  $("status").textContent="AI grading didn't work: "+(e&&e.message?e.message:"unknown error")+" Check your key and model in AI grading settings.";
+ }finally{btn.disabled=false}
 });
 $("btnSave").addEventListener("click",()=>{
  const q=cur(),score=Number($("selfScore").textContent);
@@ -294,7 +440,7 @@ $("btnMock").addEventListener("click",()=>{
 $("btnCopy").addEventListener("click",async()=>{
  const q=cur(),a=$("answer").value.trim();
  if(a.length<30){$("status").textContent="Write your answer first, then copy the prompt.";return}
- const prompt=`Act as a demanding but fair interviewer for IT support and modern workplace roles. Score my answer out of 10, list what worked, what to fix, which key points I missed, and rewrite my answer in my own voice in about 90 seconds of speech.\n\nQuestion: ${q.question}\nWhat it tests: ${q.tests}\nKey points: ${q.keyPoints.join("; ")}\nReference answer: ${q.answer}\n\nMy answer:\n${a}`;
+ const prompt=gradingPrompt(q,a)+"\n\nGive a score out of 10, what worked, what to fix, which key points were missed, and a stronger version of the answer in the candidate's own voice, about 90 seconds of speech.";
  try{await navigator.clipboard.writeText(prompt);$("status").textContent="Prompt copied. Paste it into your AI assistant for detailed feedback."}
  catch(e){$("status").textContent="Couldn't copy automatically. Select your answer and copy it manually."}
 });
@@ -306,7 +452,7 @@ $("search").addEventListener("input",renderBank);
 const fromHash=()=>{const id=location.hash.slice(1);if(id&&B.questions.some(q=>q.id===id)&&id!==st.q){st.q=id;reset();renderQ()}};
 addEventListener("hashchange",fromHash);
 const h=location.hash.slice(1);if(B.questions.some(q=>q.id===h))st.q=h;
-all();
+all();loadAI();
 }
 </script>
 </body>

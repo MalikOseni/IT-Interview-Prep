@@ -28,7 +28,17 @@ Scenarios, Identity and security, Endpoint and devices, Microsoft 365, Networkin
 
 **Read it.** Browse the guides in [`docs/`](docs/README.md). Each topic is one page with every question, answer and source.
 
-**Practise with it.** Open the trainer at `site/index.html` (or the GitHub Pages site once it's enabled). Pick a level and topic, answer out loud or in writing, tick the key points you covered to score yourself, then compare with the model answer. There's a 5-question mock interview mode, a timer that turns red after two minutes, and a button that copies a ready-made prompt so you can get detailed feedback from any AI assistant. Your progress stays in your own browser.
+**Practise with it.** Open the trainer at **https://malikoseni.github.io/IT-Interview-Prep/** (or `site/index.html` locally). Pick a level and topic, answer out loud or in writing, then compare with the model answer. There's a 5-question mock interview mode and a timer that turns red after two minutes. Your progress stays in your own browser.
+
+### Three ways to get your answer scored
+
+| Option | How it works | Cost |
+|---|---|---|
+| **Auto-tick** | Press *Check my answer*. The trainer matches your wording against each key point, pre-ticks the ones you seem to have covered, and you adjust before saving. A quick, rough guide. | Free |
+| **AI grading** | Open *AI grading settings*, choose Anthropic or OpenAI, and paste your own API key. *Grade with AI* returns a score, what worked, what to fix, missed points and a tighter version of your answer in your own words. | A small amount per answer on your own API account |
+| **Copy prompt** | *Copy AI feedback prompt* copies a ready-made grading prompt to paste into any AI chat. | Free with any AI chat |
+
+**About your API key:** it's stored only in your browser (for the current tab only, unless you tick *Remember*) and sent only to the provider you choose. The site has no server and never sees it. Use a key with a spending limit, and don't save it on shared computers. *Forget key* removes it.
 
 ## How to answer well
 
