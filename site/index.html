@@ -314,9 +314,9 @@ const SYN={
  conta:["isolat","revok","block"],workar:["spare","another machine","other machine","loan","temporar"],
  repro:["replicat","recreat"],chang:["update","recent"],impac:["affect","how many","business"]
 };
-const stem=w=>w.toLowerCase().replace(/[^a-z0-9+\-]/g,"").replace(/(ing|ed|es|s)$/,"");
+const stem=w=>{w=w.toLowerCase().replace(/[^a-z0-9+\-]/g,"");return w.length>4?w.replace(/(ing|ed|es|s)$/,""):w};
 function matches(t,phrase){
- const terms=[...new Set(phrase.split(/[\s:,;().\/]+/).map(stem).filter(w=>w.length>2&&!STOP.has(w)))];
+ const terms=[...new Set(phrase.split(/[\s:,;().\/]+/).map(stem).filter(w=>w.length>1&&!STOP.has(w)))];
  if(!terms.length)return false;
  let hits=0;
  for(const term of terms){
