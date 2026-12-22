@@ -1,0 +1,565 @@
+[
+  {
+    "id": "dns-q01",
+    "level": 1,
+    "area": "DNS fundamentals",
+    "type": "single",
+    "question": "A user types portal.example.com into a browser. Which component normally receives the workstation's DNS query and is responsible for finding the answer on the client's behalf?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The recursive DNS resolver",
+        "feedback": "A recursive resolver accepts the client's query and obtains an answer from cache or by querying other DNS servers."
+      },
+      {
+        "value": "B",
+        "label": "The root DNS server",
+        "feedback": "A root server refers resolvers toward the correct top-level domain servers. It is not normally the workstation's configured recursive resolver."
+      },
+      {
+        "value": "C",
+        "label": "The authoritative DNS server for every domain",
+        "feedback": "An authoritative server answers for the zones it hosts. It does not normally act as the general recursive resolver for every client query."
+      },
+      {
+        "value": "D",
+        "label": "The default gateway",
+        "feedback": "The default gateway routes IP packets between networks. It is not the DNS resolution service."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think about the DNS server configured on the workstation's network adapter.",
+    "explanation": "The client normally sends a recursive query to its configured resolver. That resolver can answer from cache or follow referrals to authoritative servers.",
+    "sources": [
+      "dns-queries"
+    ]
+  },
+  {
+    "id": "dns-q02",
+    "level": 1,
+    "area": "DNS fundamentals",
+    "type": "multi",
+    "question": "Which THREE record-type and purpose combinations are correct? Select every correct answer.",
+    "options": [
+      {
+        "value": "A",
+        "label": "A record maps a hostname to an IPv4 address",
+        "feedback": "A records contain IPv4 address data for a hostname."
+      },
+      {
+        "value": "B",
+        "label": "AAAA record maps a hostname to an IPv6 address",
+        "feedback": "AAAA records contain IPv6 address data for a hostname."
+      },
+      {
+        "value": "C",
+        "label": "MX record identifies mail exchangers for a domain",
+        "feedback": "MX records identify the mail servers that receive mail for a domain and include preference values."
+      },
+      {
+        "value": "D",
+        "label": "PTR record advertises the port for an application service",
+        "feedback": "PTR records are used for reverse lookups. SRV records advertise service targets and ports."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Look for the three options dealing with forward address records and mail routing.",
+    "explanation": "A and AAAA are address records for IPv4 and IPv6. MX records identify mail exchangers. PTR is reverse lookup, while SRV advertises service location details.",
+    "sources": [
+      "dns-architecture",
+      "dns-records"
+    ]
+  },
+  {
+    "id": "dns-q03",
+    "level": 1,
+    "area": "DNS fundamentals",
+    "type": "true-false",
+    "question": "The TTL in a DNS response tells a resolver how long it may cache the returned resource record.",
+    "options": [
+      {
+        "value": "true",
+        "label": "True",
+        "feedback": "TTL is the time-to-live value, expressed in seconds, that governs how long a DNS record may remain cached."
+      },
+      {
+        "value": "false",
+        "label": "False",
+        "feedback": "This is the purpose of TTL. It is not the record's creation date or the DNS server's uptime."
+      }
+    ],
+    "correct": [
+      "true"
+    ],
+    "hint": "Think about why a resolver can keep answering from cache after the authoritative record changes.",
+    "explanation": "TTL controls caching duration. A record change at the authoritative server does not immediately replace answers already cached elsewhere.",
+    "sources": [
+      "dns-rfc1035",
+      "dns-architecture"
+    ]
+  },
+  {
+    "id": "dns-q04",
+    "level": 1,
+    "area": "DNS fundamentals",
+    "type": "single",
+    "question": "Which DNS record type supports a reverse lookup from an IPv4 address to a hostname?",
+    "options": [
+      {
+        "value": "A",
+        "label": "PTR",
+        "feedback": "PTR records are used for reverse DNS lookups and are stored in the relevant reverse lookup zone."
+      },
+      {
+        "value": "B",
+        "label": "CNAME",
+        "feedback": "CNAME creates an alias from one DNS name to another canonical name."
+      },
+      {
+        "value": "C",
+        "label": "SRV",
+        "feedback": "SRV advertises a service target and port, not a reverse address-to-name mapping."
+      },
+      {
+        "value": "D",
+        "label": "MX",
+        "feedback": "MX identifies mail exchangers for a domain."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The record's name is short for pointer.",
+    "explanation": "A PTR record maps an address to a hostname in reverse DNS. IPv4 reverse zones use in-addr.arpa.",
+    "sources": [
+      "dns-architecture",
+      "dns-records"
+    ]
+  },
+  {
+    "id": "dns-q05",
+    "level": 2,
+    "area": "Active Directory DNS",
+    "type": "single",
+    "question": "A domain-joined PC can resolve public websites but cannot locate a domain controller. ipconfig /all shows that its only DNS server is 8.8.8.8. What is the best correction?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Configure the PC to use internal DNS servers that host or resolve the AD DNS zone",
+        "feedback": "Domain clients need DNS servers that can resolve private AD records, including domain-controller locator SRV records."
+      },
+      {
+        "value": "B",
+        "label": "Keep 8.8.8.8 first and add the domain controller as an alternate",
+        "feedback": "An external resolver cannot be relied on to resolve private AD records. Public DNS should not be used as the alternate resolver for domain clients."
+      },
+      {
+        "value": "C",
+        "label": "Create an MX record for every domain controller",
+        "feedback": "MX records support mail routing and do not provide Active Directory domain-controller discovery."
+      },
+      {
+        "value": "D",
+        "label": "Disable DNS and rely on NetBIOS broadcasts",
+        "feedback": "Modern Active Directory discovery relies on DNS-based locator records. Disabling DNS would not fix the dependency."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "A public resolver knows public names, but does it host the private records for your AD namespace?",
+    "explanation": "Domain-joined clients should use internal DNS resolvers. Those resolvers can resolve AD zones and forward external queries to approved upstream resolvers.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad",
+      "dns-forwarding"
+    ]
+  },
+  {
+    "id": "dns-q06",
+    "level": 2,
+    "area": "Active Directory DNS",
+    "type": "single",
+    "question": "Which DNS query is most directly useful for checking whether LDAP domain-controller locator SRV records are published for contoso.com?",
+    "options": [
+      {
+        "value": "A",
+        "label": "nslookup -type=SRV _ldap._tcp.dc._msdcs.contoso.com",
+        "feedback": "This queries the LDAP domain-controller locator SRV records in the _msdcs namespace."
+      },
+      {
+        "value": "B",
+        "label": "nslookup -type=MX contoso.com",
+        "feedback": "An MX query checks mail exchangers, not domain-controller locator services."
+      },
+      {
+        "value": "C",
+        "label": "nslookup -type=PTR 192.0.2.10",
+        "feedback": "A PTR query checks reverse lookup data, not the LDAP SRV records."
+      },
+      {
+        "value": "D",
+        "label": "ipconfig /release",
+        "feedback": "This releases a DHCP lease. It does not query DNS SRV records."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The query type should match the service-location record, and the name includes the LDAP service label.",
+    "explanation": "Active Directory uses SRV records such as _ldap._tcp.dc._msdcs.<domain> so clients can discover domain controllers. Follow up with nltest and dcdiag if the record is missing.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad",
+      "nslookup"
+    ]
+  },
+  {
+    "id": "dns-q07",
+    "level": 2,
+    "area": "DNS administration",
+    "type": "multi",
+    "question": "A DNS administrator is investigating missing domain-controller locator records. Which TWO tools or commands are specifically useful for this investigation?",
+    "options": [
+      {
+        "value": "A",
+        "label": "dcdiag /test:dns /DnsRecordRegistration /v",
+        "feedback": "This checks DNS registration for important domain-controller records, including A, CNAME and SRV records."
+      },
+      {
+        "value": "B",
+        "label": "nltest /dsgetdc:contoso.com",
+        "feedback": "This asks DC Locator to find a domain controller for the specified domain."
+      },
+      {
+        "value": "C",
+        "label": "Get-Disk",
+        "feedback": "Get-Disk reports storage devices and does not test Active Directory DNS registration or DC Locator."
+      },
+      {
+        "value": "D",
+        "label": "Get-Process dns",
+        "feedback": "This does not validate DNS zone records or domain-controller discovery. The DNS Server service and DNS query tools are more relevant."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "hint": "One command validates DNS registration on a domain controller; the other tests whether a client can locate a DC.",
+    "explanation": "Use dcdiag to test DNS registration and nltest to test DC Locator. Also verify the client is using the right DNS server and that Netlogon can register records.",
+    "sources": [
+      "dns-dcdiag",
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dns-q08",
+    "level": 2,
+    "area": "DNS administration",
+    "type": "single",
+    "question": "Your DNS server should send queries for partner.example to the partner's DNS servers, while all other unresolved names continue through your normal external forwarder. Which feature fits this requirement?",
+    "options": [
+      {
+        "value": "A",
+        "label": "A conditional forwarder for partner.example",
+        "feedback": "A conditional forwarder routes queries for a specific namespace to designated DNS servers."
+      },
+      {
+        "value": "B",
+        "label": "A server-level forwarder for every DNS query",
+        "feedback": "A server-level forwarder applies broadly to unresolved queries, not only to partner.example."
+      },
+      {
+        "value": "C",
+        "label": "A reverse lookup zone for partner.example",
+        "feedback": "Reverse lookup zones map IP addresses to names and do not route forward queries for a namespace."
+      },
+      {
+        "value": "D",
+        "label": "A DHCP reservation for each partner server",
+        "feedback": "DHCP reservations allocate client addresses. They do not control DNS query routing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The requirement applies to one named namespace, not all unresolved queries.",
+    "explanation": "Conditional forwarders apply to a specific namespace. Server-level forwarders handle general unresolved queries.",
+    "sources": [
+      "dns-forwarding",
+      "dns-configure-forwarding",
+      "dns-add-conditional-forwarder"
+    ]
+  },
+  {
+    "id": "dns-q09",
+    "level": 2,
+    "area": "DNS administration",
+    "type": "multi",
+    "question": "Which TWO statements describe Active Directory-integrated DNS zones correctly?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Zone data is stored in AD DS and replicated through Active Directory replication",
+        "feedback": "AD-integrated zone data is stored in AD DS and replicated through the directory replication mechanism."
+      },
+      {
+        "value": "B",
+        "label": "Multiple DNS servers hosting the zone can accept updates",
+        "feedback": "AD-integrated zones support multi-master updates on DNS servers that host the zone."
+      },
+      {
+        "value": "C",
+        "label": "Every AD-integrated zone is a read-only secondary zone",
+        "feedback": "AD-integrated zones are not simply read-only secondaries. They support writable multi-master updates."
+      },
+      {
+        "value": "D",
+        "label": "AD replication automatically scavenges stale DNS records",
+        "feedback": "AD replication replicates record changes, but it does not identify and remove stale records by itself. Aging and scavenging are separate features."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "hint": "Think about where the zone data is stored and how writable copies stay in sync.",
+    "explanation": "AD-integrated zones store records in AD DS and replicate using AD replication. Scavenging is still a separate configuration and process.",
+    "sources": [
+      "dns-ad-integrated",
+      "dns-aging-scavenging"
+    ]
+  },
+  {
+    "id": "dns-q10",
+    "level": 2,
+    "area": "DNS administration",
+    "type": "true-false",
+    "question": "Windows Server secure dynamic DNS updates are supported only for Active Directory-integrated zones.",
+    "options": [
+      {
+        "value": "true",
+        "label": "True",
+        "feedback": "Microsoft documents secure dynamic update support for zones integrated with Active Directory."
+      },
+      {
+        "value": "false",
+        "label": "False",
+        "feedback": "The statement is accurate. Secure dynamic update uses directory-based security and is supported for AD-integrated zones."
+      }
+    ],
+    "correct": [
+      "true"
+    ],
+    "hint": "Consider where DNS can use AD DS permissions to authorise an update.",
+    "explanation": "Secure dynamic updates use directory-based security settings and are available for AD-integrated zones. Avoid enabling unrestricted updates as a quick workaround.",
+    "sources": [
+      "dns-dynamic-updates",
+      "dns-ad-integrated"
+    ]
+  },
+  {
+    "id": "dns-q11",
+    "level": 2,
+    "area": "DNS administration",
+    "type": "single",
+    "question": "You want Windows DNS to automatically remove old dynamic records after they become stale. What is the safest first step before enabling scavenging broadly?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Review zone aging, record timestamps and scavenging intervals, then test the design",
+        "feedback": "Scavenging can delete legitimate records if timestamps or intervals are misunderstood. Review the settings and test before production rollout."
+      },
+      {
+        "value": "B",
+        "label": "Enable scavenging on every DNS server with a one-day interval",
+        "feedback": "Aggressive settings across every server can remove valid records and increase operational risk."
+      },
+      {
+        "value": "C",
+        "label": "Delete every record that has not changed today",
+        "feedback": "A record that has not changed today is not necessarily stale. DNS uses configured aging and refresh rules, not a one-day change test."
+      },
+      {
+        "value": "D",
+        "label": "Disable AD replication so deleted records cannot spread",
+        "feedback": "AD replication is how AD-integrated zone data is shared. Disabling it is not a safe scavenging strategy."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Windows DNS warns that poor scavenging settings can remove records that are still in use.",
+    "explanation": "Aging and scavenging are disabled by default. Review no-refresh and refresh intervals, timestamps and which zones are in scope. Protect static records and back up zone data.",
+    "sources": [
+      "dns-aging-scavenging",
+      "dns-configure-aging"
+    ]
+  },
+  {
+    "id": "dns-q12",
+    "level": 2,
+    "area": "Workstation troubleshooting",
+    "type": "single",
+    "question": "nslookup returns the new IP address for fileserver.company.local, but ping by hostname still uses an old address. The local DNS cache has already been flushed. What should you inspect next?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The Windows hosts file",
+        "feedback": "A static entry in the hosts file can affect normal hostname resolution even when a direct DNS query returns the new address."
+      },
+      {
+        "value": "B",
+        "label": "The domain's MX record",
+        "feedback": "MX records are for mail routing and do not explain ping using an old host address."
+      },
+      {
+        "value": "C",
+        "label": "The DHCP lease duration",
+        "feedback": "DHCP lease duration does not directly explain a mismatch between a DNS query and local hostname resolution."
+      },
+      {
+        "value": "D",
+        "label": "The DNS root hints on the workstation",
+        "feedback": "Root hints are used by DNS servers for iterative resolution, not as the workstation's local override file."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "A direct DNS query and normal Windows hostname resolution can use different sources.",
+    "explanation": "Inspect C:\\Windows\\System32\\drivers\\etc\\hosts and compare against a known-good client. nslookup queries DNS directly and does not prove that the local name-resolution path is using the same answer.",
+    "sources": [
+      "nslookup",
+      "ipconfig",
+      "dns-client-troubleshooting"
+    ]
+  },
+  {
+    "id": "dns-q13",
+    "level": 2,
+    "area": "Workstation troubleshooting",
+    "type": "single",
+    "question": "A workstation resolves fileserver.company.local correctly, but the short name fileserver fails. Which setting should you inspect first?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The DNS suffix search list and connection-specific DNS suffix",
+        "feedback": "Windows uses DNS suffix settings to expand unqualified single-label names before querying DNS."
+      },
+      {
+        "value": "B",
+        "label": "The MX preference for company.local",
+        "feedback": "MX preference affects mail-server selection and not the expansion of short computer names."
+      },
+      {
+        "value": "C",
+        "label": "The workstation's default gateway MAC address",
+        "feedback": "The gateway MAC address is a Layer 2 forwarding detail and does not explain the missing DNS suffix."
+      },
+      {
+        "value": "D",
+        "label": "The domain controller's printer permissions",
+        "feedback": "Printer permissions do not determine DNS suffix expansion."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The full name works. What information does Windows need to turn a single-label name into a fully qualified name?",
+    "explanation": "Check ipconfig /all for primary and connection-specific DNS suffixes and the configured suffix search list. A suffix policy may also control the order of appended suffixes.",
+    "sources": [
+      "dns-suffix-search",
+      "dns-client-troubleshooting",
+      "ipconfig"
+    ]
+  },
+  {
+    "id": "dns-q14",
+    "level": 3,
+    "area": "Enterprise design",
+    "type": "multi",
+    "question": "You are reviewing a multi-site Active Directory DNS design. Which THREE controls are good design considerations?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Domain clients use internal DNS servers that can resolve AD zones",
+        "feedback": "Clients need access to internal AD DNS records for domain-controller discovery and internal services."
+      },
+      {
+        "value": "B",
+        "label": "AD Sites and Services subnets reflect the actual office networks",
+        "feedback": "Correct subnet-to-site mapping helps AD site-aware location and selection of domain controllers."
+      },
+      {
+        "value": "C",
+        "label": "DNS forwarding and conditional forwarding are documented and tested",
+        "feedback": "Forwarding paths should match namespace ownership and be validated from the DNS server that sends the query."
+      },
+      {
+        "value": "D",
+        "label": "Public DNS is configured as the preferred resolver on every domain client",
+        "feedback": "Public resolvers cannot be relied on for private AD DNS records. Domain clients should use internal DNS."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Think about internal name resolution, AD site awareness and controlled paths for external or partner namespaces.",
+    "explanation": "A resilient design combines internal resolvers, correct AD site/subnet configuration, deliberate zone replication and tested forwarding paths. Availability must be demonstrated through failure testing.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-ad-integrated",
+      "dns-forwarding"
+    ]
+  },
+  {
+    "id": "dns-q15",
+    "level": 3,
+    "area": "Incident response",
+    "type": "single",
+    "question": "Several offices lose access to internal applications immediately after a central DNS forwarding change. What is the best incident approach?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Scope impact, compare DNS responses from affected clients and servers, then safely roll back the proven change if needed",
+        "feedback": "This establishes business impact, isolates the failing layer and supports a controlled recovery using the last known-good configuration."
+      },
+      {
+        "value": "B",
+        "label": "Flush DNS caches on every workstation before investigating",
+        "feedback": "This is disruptive and does not fix a bad forwarding configuration. First identify where the incorrect answer or failed resolution originates."
+      },
+      {
+        "value": "C",
+        "label": "Manually create replacement records on every DNS server",
+        "feedback": "This can create inconsistent data, especially for AD-integrated zones. Diagnose the authoritative data and replication path before editing records."
+      },
+      {
+        "value": "D",
+        "label": "Disable all DNS forwarders and leave them disabled",
+        "feedback": "A blanket change may break other namespaces and does not confirm the cause. Changes should be targeted and validated."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Start with impact and the last known change. Avoid broad remedial actions before isolating the failure.",
+    "explanation": "Lead with incident scope, recent changes, client and server-side tests, and controlled rollback. Verify internal resolution and key application access from each affected office before closing.",
+    "sources": [
+      "dns-configure-forwarding",
+      "dns-forwarding",
+      "dns-dcdiag"
+    ]
+  }
+]
