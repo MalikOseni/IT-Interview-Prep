@@ -1,63 +1,407 @@
 {
-  "ca-plan": {"title": "Plan a Conditional Access deployment", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access"},
-  "ca-report-only": {"title": "Analyze Conditional Access policy impact (report-only mode)", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only"},
-  "ca-troubleshoot": {"title": "Troubleshoot sign-in problems with Conditional Access", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access"},
-  "ca-whatif": {"title": "Use the What If tool to troubleshoot Conditional Access policies", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool"},
-  "entra-errors": {"title": "Microsoft Entra authentication and authorization error codes", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity-platform/reference-error-codes"},
-  "pim": {"title": "What is Microsoft Entra Privileged Identity Management?", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure"},
-  "pim-plan": {"title": "Plan a Privileged Identity Management deployment", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan"},
-  "emergency-access": {"title": "Manage emergency access accounts in Microsoft Entra ID", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access"},
-  "ent-mgmt": {"title": "What is entitlement management?", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/id-governance/entitlement-management-overview"},
-  "access-package-create": {"title": "Create an access package in entitlement management", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-create"},
-  "tap": {"title": "Configure Temporary Access Pass", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"},
-  "device-identity": {"title": "What is a device identity?", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/entra/identity/devices/overview"},
-  "join-types": {"title": "Microsoft Entra joined vs. hybrid joined in cloud-native endpoints", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/intune/solutions/cloud-native-endpoints/entra-join-types"},
-  "sharepoint-unmanaged": {"title": "Control access from unmanaged devices (SharePoint and OneDrive)", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices"},
-  "app-protection": {"title": "App protection policies overview", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/app-management/protection/overview"},
-  "esp-troubleshoot": {"title": "Troubleshoot the Enrollment Status Page (ESP)", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp"},
-  "esp-setup": {"title": "Set up the Enrollment Status Page", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page"},
-  "compliance": {"title": "Device compliance policies in Microsoft Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview"},
-  "compliance-create": {"title": "Create a device compliance policy in Microsoft Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy"},
-  "win32-add": {"title": "Add, assign and monitor a Win32 app in Microsoft Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32"},
-  "win32-flow": {"title": "Understanding the flow behind Win32 app delivery through Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/develop-deliver-working-win32-app-via-intune"},
-  "bitlocker-recovery": {"title": "BitLocker recovery process", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process"},
-  "bitlocker-rotate": {"title": "Device action: BitLocker key rotation", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/rotate-bitlocker-keys"},
-  "update-rings": {"title": "Manage Windows Update ring policies", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings"},
-  "macos-enroll": {"title": "Set up enrollment for macOS devices in Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/methods-macos"},
-  "macos-guide": {"title": "Deployment guide: manage macOS devices in Microsoft Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/fundamentals/platform-guide-macos"},
-  "wipe": {"title": "Wipe devices with Microsoft Intune", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/wipe"},
-  "retire": {"title": "Device action: retire", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/retire"},
-  "service-health": {"title": "How to check Microsoft 365 service health", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health"},
-  "message-trace": {"title": "Message trace in the Exchange admin center", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/message-trace-modern-eac"},
-  "mail-delivery": {"title": "Find and fix email delivery issues as a Microsoft 365 admin", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/email-delivery-issues"},
-  "mailflow-rule-test": {"title": "Test mail flow rules in Exchange Online", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/test-mail-flow-rules"},
-  "shared-mailbox": {"title": "About shared mailboxes", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes"},
-  "dlp-simulation": {"title": "Learn about data loss prevention simulation mode", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn"},
-  "dlp-deploy": {"title": "Create and deploy data loss prevention policies", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy"},
-  "fslogix-containers": {"title": "FSLogix: types of containers", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"},
-  "fslogix-profile": {"title": "Configure profile containers using FSLogix", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/fslogix/how-to-configure-profile-containers"},
-  "mde-investigate": {"title": "Investigate devices in Microsoft Defender for Endpoint", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines"},
-  "mde-edr": {"title": "Overview of endpoint detection and response", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response"},
-  "nist-ir": {"title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations", "publisher": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"},
-  "dsc-about": {"title": "about_DesiredStateConfiguration (idempotent configuration)", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_desiredstateconfiguration"},
-  "ipconfig": {"title": "ipconfig command reference", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"},
-  "nslookup": {"title": "nslookup command reference", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup"},
-  "test-netconnection": {"title": "Test-NetConnection", "publisher": "Microsoft Learn", "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"},
-  "rfc2131": {"title": "RFC 2131: Dynamic Host Configuration Protocol", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc2131"},
-  "rfc3927": {"title": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc3927"},
-  "rfc1034": {"title": "RFC 1034: Domain Names, Concepts and Facilities", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc1034"},
-  "rfc9293": {"title": "RFC 9293: Transmission Control Protocol (TCP)", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9293"},
-  "rfc8446": {"title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc8446"},
-  "rfc9110": {"title": "RFC 9110: HTTP Semantics", "publisher": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9110"},
-  "man-df": {"title": "df(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/df.1.html"},
-  "man-du": {"title": "du(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/du.1.html"},
-  "man-journalctl": {"title": "journalctl(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"},
-  "man-systemctl": {"title": "systemctl(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"},
-  "man-lsof": {"title": "lsof(8) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"},
-  "man-ps": {"title": "ps(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/ps.1.html"},
-  "man-top": {"title": "top(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/top.1.html"},
-  "man-grep": {"title": "grep(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/grep.1.html"},
-  "man-ss": {"title": "ss(8) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man8/ss.8.html"},
-  "man-kill": {"title": "kill(1) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man1/kill.1.html"},
-  "man-logrotate": {"title": "logrotate(8) manual page", "publisher": "man7.org", "url": "https://man7.org/linux/man-pages/man8/logrotate.8.html"}
+  "ca-plan": {
+    "title": "Plan a Conditional Access deployment",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access"
+  },
+  "ca-report-only": {
+    "title": "Analyze Conditional Access policy impact (report-only mode)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only"
+  },
+  "ca-troubleshoot": {
+    "title": "Troubleshoot sign-in problems with Conditional Access",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access"
+  },
+  "ca-whatif": {
+    "title": "Use the What If tool to troubleshoot Conditional Access policies",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool"
+  },
+  "entra-errors": {
+    "title": "Microsoft Entra authentication and authorization error codes",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity-platform/reference-error-codes"
+  },
+  "pim": {
+    "title": "What is Microsoft Entra Privileged Identity Management?",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure"
+  },
+  "pim-plan": {
+    "title": "Plan a Privileged Identity Management deployment",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan"
+  },
+  "emergency-access": {
+    "title": "Manage emergency access accounts in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access"
+  },
+  "ent-mgmt": {
+    "title": "What is entitlement management?",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/id-governance/entitlement-management-overview"
+  },
+  "access-package-create": {
+    "title": "Create an access package in entitlement management",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/id-governance/entitlement-management-access-package-create"
+  },
+  "tap": {
+    "title": "Configure Temporary Access Pass",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass"
+  },
+  "device-identity": {
+    "title": "What is a device identity?",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/entra/identity/devices/overview"
+  },
+  "join-types": {
+    "title": "Microsoft Entra joined vs. hybrid joined in cloud-native endpoints",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/intune/solutions/cloud-native-endpoints/entra-join-types"
+  },
+  "sharepoint-unmanaged": {
+    "title": "Control access from unmanaged devices (SharePoint and OneDrive)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices"
+  },
+  "app-protection": {
+    "title": "App protection policies overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/app-management/protection/overview"
+  },
+  "esp-troubleshoot": {
+    "title": "Troubleshoot the Enrollment Status Page (ESP)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp"
+  },
+  "esp-setup": {
+    "title": "Set up the Enrollment Status Page",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page"
+  },
+  "compliance": {
+    "title": "Device compliance policies in Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/overview"
+  },
+  "compliance-create": {
+    "title": "Create a device compliance policy in Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy"
+  },
+  "win32-add": {
+    "title": "Add, assign and monitor a Win32 app in Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32"
+  },
+  "win32-flow": {
+    "title": "Understanding the flow behind Win32 app delivery through Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/develop-deliver-working-win32-app-via-intune"
+  },
+  "bitlocker-recovery": {
+    "title": "BitLocker recovery process",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process"
+  },
+  "bitlocker-rotate": {
+    "title": "Device action: BitLocker key rotation",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/rotate-bitlocker-keys"
+  },
+  "update-rings": {
+    "title": "Manage Windows Update ring policies",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-update-rings"
+  },
+  "macos-enroll": {
+    "title": "Set up enrollment for macOS devices in Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/methods-macos"
+  },
+  "macos-guide": {
+    "title": "Deployment guide: manage macOS devices in Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/fundamentals/platform-guide-macos"
+  },
+  "wipe": {
+    "title": "Wipe devices with Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/wipe"
+  },
+  "retire": {
+    "title": "Device action: retire",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-management/actions/retire"
+  },
+  "service-health": {
+    "title": "How to check Microsoft 365 service health",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health"
+  },
+  "message-trace": {
+    "title": "Message trace in the Exchange admin center",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/message-trace-modern-eac"
+  },
+  "mail-delivery": {
+    "title": "Find and fix email delivery issues as a Microsoft 365 admin",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/email-delivery-issues"
+  },
+  "mailflow-rule-test": {
+    "title": "Test mail flow rules in Exchange Online",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/test-mail-flow-rules"
+  },
+  "shared-mailbox": {
+    "title": "About shared mailboxes",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes"
+  },
+  "dlp-simulation": {
+    "title": "Learn about data loss prevention simulation mode",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/purview/dlp-simulation-mode-learn"
+  },
+  "dlp-deploy": {
+    "title": "Create and deploy data loss prevention policies",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy"
+  },
+  "fslogix-containers": {
+    "title": "FSLogix: types of containers",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+  },
+  "fslogix-profile": {
+    "title": "Configure profile containers using FSLogix",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/fslogix/how-to-configure-profile-containers"
+  },
+  "mde-investigate": {
+    "title": "Investigate devices in Microsoft Defender for Endpoint",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines"
+  },
+  "mde-edr": {
+    "title": "Overview of endpoint detection and response",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response"
+  },
+  "nist-ir": {
+    "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations",
+    "publisher": "NIST",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  "dsc-about": {
+    "title": "about_DesiredStateConfiguration (idempotent configuration)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_desiredstateconfiguration"
+  },
+  "ipconfig": {
+    "title": "ipconfig command reference",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+  },
+  "nslookup": {
+    "title": "nslookup command reference",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup"
+  },
+  "test-netconnection": {
+    "title": "Test-NetConnection",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
+  },
+  "rfc2131": {
+    "title": "RFC 2131: Dynamic Host Configuration Protocol",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc2131"
+  },
+  "rfc3927": {
+    "title": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc3927"
+  },
+  "rfc1034": {
+    "title": "RFC 1034: Domain Names, Concepts and Facilities",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc1034"
+  },
+  "rfc9293": {
+    "title": "RFC 9293: Transmission Control Protocol (TCP)",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293"
+  },
+  "rfc8446": {
+    "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446"
+  },
+  "rfc9110": {
+    "title": "RFC 9110: HTTP Semantics",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "man-df": {
+    "title": "df(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/df.1.html"
+  },
+  "man-du": {
+    "title": "du(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/du.1.html"
+  },
+  "man-journalctl": {
+    "title": "journalctl(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+  },
+  "man-systemctl": {
+    "title": "systemctl(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+  },
+  "man-lsof": {
+    "title": "lsof(8) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man8/lsof.8.html"
+  },
+  "man-ps": {
+    "title": "ps(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/ps.1.html"
+  },
+  "man-top": {
+    "title": "top(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/top.1.html"
+  },
+  "man-grep": {
+    "title": "grep(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/grep.1.html"
+  },
+  "man-ss": {
+    "title": "ss(8) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+  },
+  "man-kill": {
+    "title": "kill(1) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man1/kill.1.html"
+  },
+  "man-logrotate": {
+    "title": "logrotate(8) manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man8/logrotate.8.html"
+  },
+  "dns-architecture": {
+    "title": "DNS Architecture in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-architecture"
+  },
+  "dns-queries": {
+    "title": "DNS Queries and Lookups in Windows and Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/queries-lookups"
+  },
+  "dns-records": {
+    "title": "Manage DNS resource records using DNS server on Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records"
+  },
+  "dns-rfc1034": {
+    "title": "RFC 1034: Domain Names - Concepts and Facilities",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc1034"
+  },
+  "dns-rfc1035": {
+    "title": "RFC 1035: Domain Names - Implementation and Specification",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc1035"
+  },
+  "dns-zone-types": {
+    "title": "DNS zones in DNS Server on Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types"
+  },
+  "dns-ad-integrated": {
+    "title": "Active Directory-Integrated DNS Zones",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/active-directory-integrated-dns-zones"
+  },
+  "dns-dynamic-updates": {
+    "title": "Dynamic DNS Update in Windows and Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dynamic-update"
+  },
+  "dns-aging-scavenging": {
+    "title": "DNS aging and scavenging in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/aging-scavenging"
+  },
+  "dns-configure-aging": {
+    "title": "Configure DNS aging and scavenging in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/configure-aging-scavenging"
+  },
+  "dns-forwarding": {
+    "title": "DNS Forwarding and Fallback in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/forwarding"
+  },
+  "dns-configure-forwarding": {
+    "title": "Configure DNS forwarding in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/configure-dns-forwarding"
+  },
+  "dns-dc-locator": {
+    "title": "Locating Active Directory Domain Controllers in Windows and Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator"
+  },
+  "dns-verify-ad": {
+    "title": "Verify DNS Functionality to Support Directory Replication",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/troubleshoot/verify-dns-functionality-to-support-directory-replication"
+  },
+  "dns-dcdiag": {
+    "title": "dcdiag command reference",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag"
+  },
+  "dns-clear-cache": {
+    "title": "Clear-DnsServerCache (DnsServer)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/clear-dnsservercache"
+  },
+  "dns-get-forwarder": {
+    "title": "Get-DnsServerForwarder (DnsServer)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/get-dnsserverforwarder"
+  },
+  "dns-add-conditional-forwarder": {
+    "title": "Add-DnsServerConditionalForwarderZone (DnsServer)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone"
+  },
+  "dns-suffix-search": {
+    "title": "DNS suffix search order",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-dns-client-dnssuffixsearchorder"
+  },
+  "dns-client-troubleshooting": {
+    "title": "Troubleshoot DNS Client Name Resolution Issues",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"
+  }
 }

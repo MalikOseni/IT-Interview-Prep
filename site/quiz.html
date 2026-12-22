@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Quiz | IT Interview Prep</title>
+<meta name="description" content="Objective IT knowledge assessments with scenario questions, explanations and private score history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e6f4ec);--soft:light-dark(#555,#9fbfae);--em:#00a86b;--pink:light-dark(#ffd6e0,#3d1d27);--card:light-dark(#fff,#0a2218);--line:light-dark(#0b0b0b,#2f5a45);--warn:light-dark(#b3261e,#ff8a80);--good:light-dark(#087b4b,#70d9a8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-weight:800;line-height:1.15}
+button,select{font:inherit;color:inherit}
+button{min-height:44px;padding:9px 15px;border:2px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--em);color:#04140d;border-bottom:3px solid #0b0b0b;padding:24px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,46px);margin:0}
+header p{margin:5px 0 0;max-width:65ch}
+.back{display:inline-block;border:2px solid #04140d;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:700}
+main{padding-top:20px;padding-bottom:44px}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:9px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:6px;padding:8px;background:var(--bg)}
+.primary{background:var(--em);color:#04140d;border-color:#0b0b0b}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tag{display:inline-block;background:var(--pink);border-radius:4px;padding:3px 9px;font-size:13px;font-weight:700}
+.tag.level{background:transparent;border:2px solid var(--line)}
+.progress{height:10px;background:var(--pink);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress>span{display:block;height:100%;background:var(--em);width:0}
+.question{font-size:clamp(20px,3vw,27px);line-height:1.3;margin:10px 0 15px;font-weight:800}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:flex-start;gap:11px;border:2px solid var(--line);border-radius:7px;padding:12px;cursor:pointer;background:var(--bg)}
+.option:has(input:checked){border-color:var(--em);background:color-mix(in srgb,var(--em) 8%,var(--bg))}
+.option input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--em)}
+.option span{display:block}
+.option strong{display:block;margin-bottom:2px}
+.hint{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.hint summary{cursor:pointer;font-weight:700;min-height:30px}
+.status{min-height:22px;color:var(--soft);font-size:14px;margin-top:10px}
+.score{font-size:clamp(40px,7vw,62px);font-weight:800;line-height:1.05;margin:6px 0}
+.good{color:var(--good)}.bad{color:var(--warn)}
+.review{border-top:2px solid var(--line);padding-top:16px;margin-top:18px}
+.review-item{border:2px solid var(--line);border-radius:8px;padding:15px;margin-top:12px}
+.review-item h3{font-size:18px;margin:8px 0}
+.review-answer{font-size:14px;margin:6px 0;color:var(--soft)}
+.review-option{border-left:4px solid var(--line);padding:7px 10px;margin:7px 0;background:var(--bg)}
+.review-option.correct{border-left-color:var(--good)}
+.review-option.chosen-wrong{border-left-color:var(--warn)}
+.review-option b{display:block}
+.review-sources{font-size:14px;margin:8px 0 0;padding-left:19px}
+.review-sources li{margin:3px 0}
+footer{border-top:2px solid var(--line);padding:18px 0 25px;color:var(--soft);font-size:13px}
+.hide{display:none!important}
+@media(max-width:600px){.panel{padding:15px}.row button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Knowledge Quiz</h1>
+   <p>Test what you know, then review every answer and the reasoning behind it.</p>
+  </div>
+  <a class="back" href="index.html">Interview trainer</a>
+ </div>
+</header>
+<main class="wrap">
+ <section id="setup" class="panel">
+  <h2>Set up your assessment</h2>
+  <p class="muted">Choose a topic, difficulty and question count. Questions are shuffled for each attempt. Your answers are not stored; only your score history is saved in this browser.</p>
+  <div class="grid">
+   <div class="field"><label for="setSelect">Topic</label><select id="setSelect"></select></div>
+   <div class="field"><label for="levelSelect">Difficulty</label><select id="levelSelect"><option value="all">All levels</option><option value="1">Foundation</option><option value="2">Practitioner</option><option value="3">Senior</option></select></div>
+   <div class="field"><label for="countSelect">Question count</label><select id="countSelect"><option value="5">5 questions</option><option value="10">10 questions</option><option value="all">All available</option></select></div>
+  </div>
+  <div class="row"><button id="startBtn" class="primary">Start assessment</button><span id="available" class="muted small"></span></div>
+  <p id="history" class="status" aria-live="polite"></p>
+ </section>
+
+ <section id="assessment" class="panel hide" aria-live="polite">
+  <div class="row" style="margin-top:0">
+   <span id="quizName" class="tag"></span><span id="quizLevel" class="tag level"></span>
+   <span id="position" class="muted small" style="margin-left:auto"></span>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
+  <p id="answerCount" class="muted small"></p>
+  <h2 id="questionText" class="question"></h2>
+  <div id="options" class="options"></div>
+  <details class="hint"><summary>Show a hint</summary><p id="hintText" class="muted" style="margin:7px 0 0"></p></details>
+  <p id="assessmentStatus" class="status" aria-live="polite"></p>
+  <div class="row">
+   <button id="prevBtn">Previous</button><button id="nextBtn" class="primary">Next</button><button id="submitBtn" class="primary">Submit assessment</button>
+  </div>
+ </section>
+
+ <section id="results" class="panel hide" aria-live="polite">
+  <span class="tag">Assessment complete</span>
+  <div class="score" id="score"></div>
+  <h2 id="resultTitle"></h2>
+  <p id="resultSummary" class="muted"></p>
+  <div class="row"><button id="retryMissedBtn" class="primary">Retry missed questions</button><button id="newBtn">New assessment</button></div>
+  <div class="review">
+   <h2>Answer review</h2>
+   <p class="muted small">Each question shows your selection, the correct answer and why each option is right or wrong.</p>
+   <div id="reviewList"></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">Practice material for learning, not a certification exam. Score history stays in this browser. <a href="https://github.com/MalikOseni/IT-Interview-Prep">View the open-source project</a>.</div></footer>
+<script src="quizzes.js"></script>
+<script>
+(()=>{
+"use strict";
+const B=window.QUIZ_BANK;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="itp.knowledgeQuiz.history.v1";
+let history=[];
+try{history=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){history=[]}
+let run=null;
+
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function currentPool(){
+ const set=$("setSelect").value, level=$("levelSelect").value;
+ return B.questions.filter(q=>q.quizSet===set&&(level==="all"||String(q.level)===level));
+}
+function renderHistory(){
+ const set=$("setSelect").value;
+ const attempts=history.filter(h=>h.set===set);
+ if(!attempts.length){$("history").textContent="No saved attempts for this topic yet.";return}
+ const last=attempts[attempts.length-1];
+ const average=Math.round(attempts.reduce((sum,h)=>sum+h.percent,0)/attempts.length);
+ $("history").textContent=`Previous attempts: ${attempts.length}. Latest: ${last.score}/${last.total} (${last.percent}%). Average: ${average}%.`;
+}
+function refreshAvailable(){
+ const count=currentPool().length;
+ $("available").textContent=`${count} question${count===1?"":"s"} available at this level.`;
+ $("startBtn").disabled=count===0;
+ renderHistory();
+}
+function init(){
+ if(!B||!Array.isArray(B.questions)){ $("available").textContent="Quiz data has not been built. Run node scripts/build.mjs."; $("startBtn").disabled=true;return; }
+ $("setSelect").innerHTML=B.sets.map(s=>`<option value="${esc(s.key)}">${esc(s.name)}</option>`).join("");
+ const requested=new URLSearchParams(location.search).get("set");
+ if(requested&&B.sets.some(s=>s.key===requested))$("setSelect").value=requested;
+ $("setSelect").addEventListener("change",refreshAvailable);
+ $("levelSelect").addEventListener("change",refreshAvailable);
+ $("startBtn").addEventListener("click",()=>start(false));
+ $("prevBtn").addEventListener("click",()=>move(-1));
+ $("nextBtn").addEventListener("click",()=>move(1));
+ $("submitBtn").addEventListener("click",submit);
+ $("newBtn").addEventListener("click",()=>{run=null;$("results").classList.add("hide");$("setup").classList.remove("hide");refreshAvailable();window.scrollTo({top:0,behavior:"smooth"})});
+ $("retryMissedBtn").addEventListener("click",()=>start(true));
+ refreshAvailable();
+}
+function start(missedOnly){
+ let pool=missedOnly&&run?run.questions.filter(q=>!isCorrect(q,run.answers[q.id]||[])):currentPool();
+ if(!pool.length){$("assessmentStatus").textContent="There are no missed questions to retry.";return}
+ const requested=$("countSelect").value;
+ const count=missedOnly?pool.length:(requested==="all"?pool.length:Math.min(Number(requested),pool.length));
+ const questions=shuffle(pool).slice(0,count).map(q=>({...q,options:q.type==="true-false"?[...q.options]:shuffle(q.options)}));
+ run={questions,answers:{},index:0,startedAt:Date.now(),submitted:false,set:$("setSelect").value};
+ $("setup").classList.add("hide");$("results").classList.add("hide");$("assessment").classList.remove("hide");
+ renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
+}
+function selectedFor(q){return run.answers[q.id]||[]}
+function isCorrect(q,selected){
+ const a=[...(selected||[])].sort(),b=[...q.correct].sort();
+ return a.length===b.length&&a.every((v,i)=>v===b[i]);
+}
+function answeredCount(){return run.questions.filter(q=>selectedFor(q).length>0).length}
+function renderQuestion(){
+ const q=run.questions[run.index],level=B.levels[String(q.level)]?.name||"";
+ $("quizName").textContent=B.sets.find(s=>s.key===run.set)?.name||"Knowledge quiz";
+ $("quizLevel").textContent=level+" · "+q.area;
+ $("position").textContent=`Question ${run.index+1} of ${run.questions.length}`;
+ $("progressFill").style.width=`${Math.round((run.index+1)/run.questions.length*100)}%`;
+ $("progress").setAttribute("aria-valuenow",String(Math.round((run.index+1)/run.questions.length*100)));
+ $("answerCount").textContent=`${answeredCount()} of ${run.questions.length} answered. ${q.type==="multi"?"Select every correct option.": "Select one answer."}`;
+ $("questionText").textContent=q.question;
+ $("hintText").textContent=q.hint;
+ const picked=selectedFor(q);
+ const inputType=q.type==="multi"?"checkbox":"radio";
+ $("options").innerHTML=q.options.map((o,i)=>{
+  const checked=picked.includes(o.value)?"checked":"";
+  const name=q.type==="multi"?"answer-"+q.id:"answer";
+  return `<label class="option"><input type="${inputType}" name="${esc(name)}" value="${esc(o.value)}" ${checked}><span><strong>${esc(o.label)}</strong></span></label>`;
+ }).join("");
+ $("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{
+  const existing=selectedFor(q);
+  if(q.type==="multi"){
+   run.answers[q.id]=input.checked?[...new Set([...existing,input.value])]:existing.filter(v=>v!==input.value);
+  }else run.answers[q.id]=[input.value];
+  $("answerCount").textContent=`${answeredCount()} of ${run.questions.length} answered. ${q.type==="multi"?"Select every correct option.":"Select one answer."}`;
+  $("assessmentStatus").textContent="";
+ }));
+ $("prevBtn").disabled=run.index===0;
+ $("nextBtn").classList.toggle("hide",run.index===run.questions.length-1);
+ $("submitBtn").classList.toggle("hide",run.index!==run.questions.length-1);
+ $("assessmentStatus").textContent="";
+}
+function move(delta){
+ const next=run.index+delta;
+ if(next<0||next>=run.questions.length)return;
+ run.index=next;renderQuestion();
+}
+function submit(){
+ const unanswered=run.questions.length-answeredCount();
+ run.submitted=true;
+ const correct=run.questions.filter(q=>isCorrect(q,selectedFor(q))).length;
+ const percent=Math.round(correct/run.questions.length*100);
+ const elapsed=Math.max(0,Math.round((Date.now()-run.startedAt)/1000));
+ const entry={at:new Date().toISOString(),set:run.set,total:run.questions.length,score:correct,percent,seconds:elapsed};
+ history.push(entry);history=history.slice(-30);
+ try{localStorage.setItem(KEY,JSON.stringify(history))}catch(e){}
+ $("assessment").classList.add("hide");$("results").classList.remove("hide");
+ $("score").textContent=`${correct} / ${run.questions.length}`;
+ $("score").className="score "+(percent>=75?"good":"bad");
+ $("resultTitle").textContent=percent>=90?"Excellent command of the material":percent>=75?"Good working knowledge":percent>=60?"Developing understanding":"Time to revisit the fundamentals";
+ $("resultSummary").textContent=`${percent}% correct. Completed in ${Math.floor(elapsed/60)}m ${elapsed%60}s.${unanswered?` ${unanswered} unanswered question${unanswered===1?" was":"s were"} marked incorrect.`:""} Review the explanations below before your next attempt.`;
+ const missed=run.questions.filter(q=>!isCorrect(q,selectedFor(q))).length;
+ $("retryMissedBtn").disabled=missed===0;
+ $("retryMissedBtn").textContent=missed===0?"No missed questions to retry":`Retry ${missed} missed question${missed===1?"":"s"}`;
+ renderReview();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderReview(){
+ $("reviewList").innerHTML=run.questions.map((q,i)=>{
+  const selected=selectedFor(q),correct=isCorrect(q,selected);
+  const partly=!correct&&selected.some(v=>q.correct.includes(v));
+  const status=correct?"Correct":partly?"Partially correct":"Incorrect";
+  const statusClass=correct?"good":"bad";
+  const chosen=selected.length?selected.map(v=>q.options.find(o=>o.value===v)?.label||v).join(", "):"No answer selected";
+  const right=q.options.filter(o=>q.correct.includes(o.value)).map(o=>o.label).join(", ");
+  const opts=q.options.map(o=>{
+   const isRight=q.correct.includes(o.value),isChosen=selected.includes(o.value);
+   const cls=isRight?"correct":isChosen?"chosen-wrong":"";
+   const marker=isRight?"Correct answer":isChosen?"Your selection":"";
+   return `<div class="review-option ${cls}"><b>${esc(o.label)} ${marker?`<span class="muted small">· ${marker}</span>`:""}</b><span class="small">${esc(o.feedback)}</span></div>`;
+  }).join("");
+  const sources=q.sources.map(id=>B.sources[id]).filter(Boolean).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> <span class="muted">(${esc(s.publisher)})</span></li>`).join("");
+  return `<article class="review-item"><span class="tag">${esc(B.levels[String(q.level)]?.name||"")}</span> <strong class="${statusClass}">${status}</strong><h3>${i+1}. ${esc(q.question)}</h3><p class="review-answer">Your answer: ${esc(chosen)}</p><p class="review-answer">Correct answer: ${esc(right)}</p>${opts}<p><strong>Why:</strong> ${esc(q.explanation)}</p><p><strong>Hint:</strong> ${esc(q.hint)}</p>${sources?`<h4>Read more</h4><ul class="review-sources">${sources}</ul>`:""}</article>`;
+ }).join("");
+}
+init();
+})();
+</script>
+</body>
+</html>
