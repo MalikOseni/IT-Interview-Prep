@@ -1,0 +1,565 @@
+[
+  {
+    "id": "dnss-01",
+    "level": 1,
+    "area": "DNS security",
+    "type": "true-false",
+    "question": "DNSSEC encrypts DNS queries so that network observers cannot see which names a client is looking up.",
+    "options": [
+      {
+        "value": "A",
+        "label": "True",
+        "feedback": "DNSSEC adds digital signatures and validation, not confidentiality."
+      },
+      {
+        "value": "B",
+        "label": "False",
+        "feedback": "Correct. DNSSEC protects authenticity and integrity of DNS data but does not encrypt the query itself."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Ask whether DNSSEC signs the data or hides the transport.",
+    "explanation": "DNSSEC validates DNS data using signatures. Encryption of DNS query transport is a separate capability such as DNS over HTTPS.",
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-doh-overview"
+    ]
+  },
+  {
+    "id": "dnss-02",
+    "level": 1,
+    "area": "DNS security",
+    "type": "single",
+    "question": "What security property does DNSSEC primarily provide?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Authenticity and integrity of DNS data, plus authenticated denial of existence",
+        "feedback": "Correct. DNSSEC allows validating resolvers to verify origin and integrity and authenticated nonexistence."
+      },
+      {
+        "value": "B",
+        "label": "Confidentiality of every DNS query",
+        "feedback": "Confidentiality is provided by encrypted transport such as DoH, not DNSSEC itself."
+      },
+      {
+        "value": "C",
+        "label": "A private IP address for every hostname",
+        "feedback": "Private addressing is unrelated."
+      },
+      {
+        "value": "D",
+        "label": "Automatic removal of stale A records",
+        "feedback": "Stale record cleanup is aging and scavenging."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think about digital signatures and validation.",
+    "explanation": "DNSSEC uses cryptographic signatures to help a validating resolver verify DNS data and authenticated denial of existence. It does not conceal query content.",
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-dnssec-validate"
+    ]
+  },
+  {
+    "id": "dnss-03",
+    "level": 1,
+    "area": "DNS security",
+    "type": "single",
+    "question": "Which technology encrypts DNS messages between a client and a DNS server using HTTPS?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DNS over HTTPS (DoH)",
+        "feedback": "Correct. DoH carries DNS messages inside an HTTPS connection."
+      },
+      {
+        "value": "B",
+        "label": "DNSSEC",
+        "feedback": "DNSSEC validates DNS data; it does not encrypt the transport."
+      },
+      {
+        "value": "C",
+        "label": "AXFR",
+        "feedback": "AXFR is a zone transfer mechanism."
+      },
+      {
+        "value": "D",
+        "label": "PTR",
+        "feedback": "PTR is a reverse lookup record."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The answer is a DNS transport method built on HTTPS.",
+    "explanation": "DoH changes how DNS messages are transported by carrying them inside HTTPS. It does not replace DNS records or DNSSEC validation.",
+    "sources": [
+      "dns-doh-overview",
+      "dns-doh-client"
+    ]
+  },
+  {
+    "id": "dnss-04",
+    "level": 2,
+    "area": "DNSSEC records",
+    "type": "multi",
+    "question": "Which THREE DNSSEC record types have these roles: storing public keys, signing resource records and linking a child zone to its parent?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DNSKEY stores public keys for a zone",
+        "feedback": "Correct. DNSKEY contains public keys used during validation."
+      },
+      {
+        "value": "B",
+        "label": "RRSIG carries digital signatures over resource records",
+        "feedback": "Correct. RRSIG contains signatures that validate DNS data."
+      },
+      {
+        "value": "C",
+        "label": "DS is published in the parent to authenticate a child-zone key",
+        "feedback": "Correct. DS records help build the chain of trust from parent to child."
+      },
+      {
+        "value": "D",
+        "label": "MX stores the DNSSEC public key",
+        "feedback": "MX records identify mail exchangers."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Match the record names to public keys, signatures and delegation trust.",
+    "explanation": "DNSKEY, RRSIG and DS records are central to DNSSEC validation. The DS record in the parent connects the trust chain to the child zone.",
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-dnssec-validate"
+    ]
+  },
+  {
+    "id": "dnss-05",
+    "level": 2,
+    "area": "DNSSEC troubleshooting",
+    "type": "single",
+    "question": "A DNSSEC-validating resolver returns SERVFAIL for one signed domain after the domain's registrar changed. What should you investigate first?",
+    "options": [
+      {
+        "value": "A",
+        "label": "A mismatch or missing DS record in the parent-to-child chain of trust",
+        "feedback": "Correct. Registrar or parent-zone DS changes can break the chain of trust and cause validation failure."
+      },
+      {
+        "value": "B",
+        "label": "The domain's DHCP lease time",
+        "feedback": "DHCP lease time is unrelated."
+      },
+      {
+        "value": "C",
+        "label": "The workstation's printer mapping GPO",
+        "feedback": "Printer policy is unrelated."
+      },
+      {
+        "value": "D",
+        "label": "The DNS server's PTR record for itself",
+        "feedback": "A server PTR record does not explain DNSSEC validation failure for the domain."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The registrar change may affect the parent-side DS data.",
+    "explanation": "Verify the child DNSKEY and signed zone, then compare the DS record published in the parent with the expected digest. A broken chain can cause validating resolvers to reject the answer.",
+    "sources": [
+      "dns-dnssec-validate",
+      "dns-dnssec-sign"
+    ]
+  },
+  {
+    "id": "dnss-06",
+    "level": 2,
+    "area": "DNS encryption",
+    "type": "single",
+    "question": "What is the key difference between DNSSEC and DoH?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DNSSEC validates DNS data; DoH encrypts the DNS transport",
+        "feedback": "Correct. They address different security properties and can complement one another."
+      },
+      {
+        "value": "B",
+        "label": "DNSSEC encrypts DNS traffic; DoH creates A records",
+        "feedback": "This reverses their roles and misidentifies DoH."
+      },
+      {
+        "value": "C",
+        "label": "Both are record types stored in a forward lookup zone",
+        "feedback": "Neither technology is a normal zone record type."
+      },
+      {
+        "value": "D",
+        "label": "DoH replaces authoritative DNS servers",
+        "feedback": "DoH does not replace authoritative DNS infrastructure."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "One protects the integrity of the answer; the other protects the transport to the resolver.",
+    "explanation": "DNSSEC provides origin validation and integrity. DoH encrypts DNS messages in HTTPS between the client and DoH server. An enterprise may use both.",
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-doh-overview"
+    ]
+  },
+  {
+    "id": "dnss-07",
+    "level": 2,
+    "area": "Windows Server DoH",
+    "type": "single",
+    "question": "According to current Microsoft documentation, what is required to enable DNS over HTTPS on the DNS Server service in Windows Server 2025?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Windows Server 2025 with the 2026-06 Security Update KB5094125 or later, plus certificate prerequisites",
+        "feedback": "Correct. Microsoft's DNS Server DoH guidance lists Windows Server 2025 with the June 2026 security update or later and certificate requirements."
+      },
+      {
+        "value": "B",
+        "label": "Any Windows Server 2012 installation with no updates",
+        "feedback": "This is not the documented server-side requirement."
+      },
+      {
+        "value": "C",
+        "label": "Only a PTR record for the DNS server",
+        "feedback": "PTR records do not enable DoH."
+      },
+      {
+        "value": "D",
+        "label": "A domain-wide MX record",
+        "feedback": "MX records do not configure encrypted DNS transport."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "This is a version and update-specific server capability. Read the current Microsoft prerequisite list.",
+    "explanation": "Microsoft's current guidance lists Windows Server 2025 with the 2026-06 Security Update KB5094125 or later and certificate prerequisites for DNS Server DoH. Verify the OS build before planning deployment.",
+    "sources": [
+      "dns-doh-server"
+    ]
+  },
+  {
+    "id": "dnss-08",
+    "level": 2,
+    "area": "Azure Private DNS",
+    "type": "single",
+    "question": "An Azure Private DNS zone contains records for an internal application. Which resources can resolve those records by default?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Virtual networks linked to that private DNS zone",
+        "feedback": "Correct. Private DNS zone resolution depends on linked virtual networks."
+      },
+      {
+        "value": "B",
+        "label": "Every host on the public internet",
+        "feedback": "Private DNS zone records are not publicly resolvable."
+      },
+      {
+        "value": "C",
+        "label": "Any VNet in every subscription without a link",
+        "feedback": "VNets need to be linked or receive resolution through an appropriate resolver/forwarding architecture."
+      },
+      {
+        "value": "D",
+        "label": "Only a public recursive resolver",
+        "feedback": "Public recursive resolvers do not resolve private Azure zones."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Private DNS means the zone is not automatically visible from the public internet or every VNet.",
+    "explanation": "Azure Private DNS zones are resolved from virtual networks linked to the zone. Hybrid access requires an intentional resolver and forwarding design.",
+    "sources": [
+      "dns-azure-private-zone",
+      "dns-azure-private-resolver"
+    ]
+  },
+  {
+    "id": "dnss-09",
+    "level": 2,
+    "area": "Azure hybrid DNS",
+    "type": "single",
+    "question": "An on-premises DNS server needs to resolve names in an Azure Private DNS zone. Which Azure DNS Private Resolver endpoint should it forward queries to?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Inbound endpoint",
+        "feedback": "Correct. An inbound endpoint receives DNS queries into Azure from on-premises or other private networks."
+      },
+      {
+        "value": "B",
+        "label": "Outbound endpoint",
+        "feedback": "Outbound endpoints are used for queries leaving Azure toward other DNS servers."
+      },
+      {
+        "value": "C",
+        "label": "Application Gateway frontend",
+        "feedback": "Application Gateway is not a DNS resolver endpoint."
+      },
+      {
+        "value": "D",
+        "label": "Azure public DNS hosting endpoint",
+        "feedback": "Public DNS hosting is not the private-zone resolution path."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Queries are travelling from on-premises into Azure.",
+    "explanation": "An inbound endpoint provides a private IP that on-premises DNS can target with a conditional forwarder to resolve Azure Private DNS zones.",
+    "sources": [
+      "dns-azure-private-resolver",
+      "dns-azure-security"
+    ]
+  },
+  {
+    "id": "dnss-10",
+    "level": 2,
+    "area": "Azure hybrid DNS",
+    "type": "single",
+    "question": "Azure workloads need to resolve on-premises names through Azure DNS Private Resolver. Which capability is used for queries leaving Azure?",
+    "options": [
+      {
+        "value": "A",
+        "label": "An outbound endpoint with a DNS forwarding ruleset",
+        "feedback": "Correct. Outbound endpoints use forwarding rulesets to send DNS queries to on-premises or other DNS servers."
+      },
+      {
+        "value": "B",
+        "label": "An inbound endpoint only",
+        "feedback": "Inbound endpoints receive queries entering Azure."
+      },
+      {
+        "value": "C",
+        "label": "A PTR record in Azure public DNS",
+        "feedback": "PTR records do not route DNS queries."
+      },
+      {
+        "value": "D",
+        "label": "A public MX record",
+        "feedback": "MX records are for mail routing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The query direction is from Azure toward another DNS environment.",
+    "explanation": "An outbound endpoint processes DNS queries based on a forwarding ruleset that specifies destination DNS servers and domain suffixes.",
+    "sources": [
+      "dns-azure-private-resolver"
+    ]
+  },
+  {
+    "id": "dnss-11",
+    "level": 2,
+    "area": "DNS threat detection",
+    "type": "multi",
+    "question": "Which THREE patterns can justify investigating possible DNS tunnelling? Select the strongest indicators, not proof of compromise.",
+    "options": [
+      {
+        "value": "A",
+        "label": "Unusually long or high-entropy subdomain labels",
+        "feedback": "Long or random-looking labels can carry encoded data and are a useful behavioral indicator."
+      },
+      {
+        "value": "B",
+        "label": "High-frequency DNS queries from an unusual process such as a script interpreter",
+        "feedback": "Unusual processes generating frequent DNS traffic can indicate tunnelling or command and control."
+      },
+      {
+        "value": "C",
+        "label": "Encoded-looking data or unusual TXT-query patterns to an uncommon domain",
+        "feedback": "DNS tunnelling may embed data in different query types and record-related fields."
+      },
+      {
+        "value": "D",
+        "label": "A single normal A-record lookup for a known business website",
+        "feedback": "One ordinary query to a known business website is not a meaningful tunnelling indicator by itself."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Look for abnormal patterns, volume and process context rather than one ordinary lookup.",
+    "explanation": "MITRE ATT&CK describes DNS tunnelling and detection analytics that examine long or frequent labels, encoded data and unusual processes. These indicators require correlation with endpoint and network evidence.",
+    "sources": [
+      "dns-mitre-tunnel",
+      "dns-mitre-detection"
+    ]
+  },
+  {
+    "id": "dnss-12",
+    "level": 2,
+    "area": "DNS resolver security",
+    "type": "single",
+    "question": "Which configuration best reduces the risk of your public authoritative DNS server being abused as an open resolver?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Disable or restrict recursion for untrusted networks while keeping authoritative answers available",
+        "feedback": "Correct. An authoritative server can answer for its own zones while recursion is restricted to trusted clients or disabled."
+      },
+      {
+        "value": "B",
+        "label": "Allow recursion from every internet client",
+        "feedback": "Open recursion can be abused for reflection and amplification attacks."
+      },
+      {
+        "value": "C",
+        "label": "Publish the internal AD DNS zone publicly",
+        "feedback": "Publishing internal AD data exposes private namespace information."
+      },
+      {
+        "value": "D",
+        "label": "Remove every NS record",
+        "feedback": "NS records are needed to identify authoritative name servers."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Authoritative answering and recursive resolution are separate roles.",
+    "explanation": "Restrict recursion to trusted networks. Public authoritative DNS should continue answering for its hosted zones without becoming an unrestricted recursive resolver.",
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-architecture"
+    ]
+  },
+  {
+    "id": "dnss-13",
+    "level": 3,
+    "area": "DNS security architecture",
+    "type": "single",
+    "question": "Why should a production DNS zone transfer generally be limited to specifically authorised secondary servers?",
+    "options": [
+      {
+        "value": "A",
+        "label": "A zone transfer can disclose a large set of hostnames and addresses in the zone",
+        "feedback": "Correct. Unrestricted transfers can disclose zone contents and internal naming information."
+      },
+      {
+        "value": "B",
+        "label": "It prevents clients from resolving A records",
+        "feedback": "Zone transfer permissions do not prevent normal authorised DNS lookup."
+      },
+      {
+        "value": "C",
+        "label": "It disables DNSSEC validation",
+        "feedback": "DNSSEC validation is separate."
+      },
+      {
+        "value": "D",
+        "label": "It makes DHCP leases permanent",
+        "feedback": "DHCP lease duration is unrelated."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think about what a full zone copy contains and who should receive it.",
+    "explanation": "Allow zone transfers only to approved secondaries. Review transfer configuration and monitor events rather than allowing every host to copy zone contents.",
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-secondary-zone"
+    ]
+  },
+  {
+    "id": "dnss-14",
+    "level": 3,
+    "area": "Split-horizon DNS",
+    "type": "single",
+    "question": "A company wants intranet.example.com to resolve to a private IP internally and a public IP externally. Which design pattern supports this?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Split-horizon (split-brain) DNS with separately managed internal and external answers",
+        "feedback": "Correct. Split-horizon DNS provides different answers depending on the DNS view or environment."
+      },
+      {
+        "value": "B",
+        "label": "A single PTR record",
+        "feedback": "PTR is reverse lookup."
+      },
+      {
+        "value": "C",
+        "label": "A DHCP reservation on the public internet",
+        "feedback": "DHCP reservations do not control internet and internal DNS views."
+      },
+      {
+        "value": "D",
+        "label": "Disabling all recursive DNS",
+        "feedback": "Disabling recursion is not a split-horizon design."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The same name must intentionally return different answers to internal and external clients.",
+    "explanation": "Maintain internal and public DNS data deliberately, test from both sides and ensure private hostnames and addresses are not published externally.",
+    "sources": [
+      "dns-architecture",
+      "dns-zone-types"
+    ]
+  },
+  {
+    "id": "dnss-15",
+    "level": 3,
+    "area": "Azure private endpoints",
+    "type": "single",
+    "question": "An on-premises user accesses an Azure service through a Private Endpoint, but DNS returns the service's public IP. What should you investigate?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The correct Private Link private DNS zone, VNet links and on-premises forwarding path",
+        "feedback": "Correct. Private Endpoint resolution depends on the proper private DNS zone and forwarding path."
+      },
+      {
+        "value": "B",
+        "label": "The public MX record",
+        "feedback": "MX records do not resolve service endpoints."
+      },
+      {
+        "value": "C",
+        "label": "The user's DHCP lease duration only",
+        "feedback": "DHCP lease time alone does not determine the Private Endpoint DNS answer."
+      },
+      {
+        "value": "D",
+        "label": "The domain controller's PTR record",
+        "feedback": "A DC PTR record is unrelated."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The private endpoint should be reached through a private DNS answer.",
+    "explanation": "Check the privatelink DNS zone, its VNet links and the resolver path from on-premises. Ensure the inbound endpoint or conditional forwarder is configured and that the name resolves to the private endpoint address.",
+    "sources": [
+      "dns-azure-private-zone",
+      "dns-azure-private-resolver",
+      "dns-azure-security"
+    ]
+  }
+]
