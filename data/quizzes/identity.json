@@ -148,5 +148,304 @@
     "sources": [
       "entra-lifecycle"
     ]
+  },
+  {
+    "id": "identity-q05",
+    "level": 2,
+    "area": "Conditional Access",
+    "type": "single",
+    "question": "A sign-in is blocked only on unmanaged devices. Where do you find the policy decision?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The user's OneDrive quota",
+        "feedback": "Not quite. Sign-in logs show policy results, device state and the failure reason."
+      },
+      {
+        "value": "B",
+        "label": "Conditional Access details in the sign-in event",
+        "feedback": "Correct. Sign-in logs show policy results, device state and the failure reason."
+      },
+      {
+        "value": "C",
+        "label": "The device wallpaper",
+        "feedback": "Not quite. Sign-in logs show policy results, device state and the failure reason."
+      },
+      {
+        "value": "D",
+        "label": "A DNS PTR record",
+        "feedback": "Not quite. Sign-in logs show policy results, device state and the failure reason."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Inspect the evaluation for the actual sign-in.",
+    "explanation": "Sign-in logs show policy results, device state and the failure reason.",
+    "sources": [
+      "entra-signinlogs"
+    ]
+  },
+  {
+    "id": "identity-q06",
+    "level": 2,
+    "area": "Privileged access",
+    "type": "single",
+    "question": "Which approach best reduces standing privileged access?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Permanent Global Administrator",
+        "feedback": "Not quite. Privileged Identity Management supports eligible assignments and time-bound activation with controls."
+      },
+      {
+        "value": "B",
+        "label": "Shared admin password",
+        "feedback": "Not quite. Privileged Identity Management supports eligible assignments and time-bound activation with controls."
+      },
+      {
+        "value": "C",
+        "label": "Eligible role with approved time-bound activation",
+        "feedback": "Correct. Privileged Identity Management supports eligible assignments and time-bound activation with controls."
+      },
+      {
+        "value": "D",
+        "label": "Disabling audit logs",
+        "feedback": "Not quite. Privileged Identity Management supports eligible assignments and time-bound activation with controls."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "hint": "Think just-in-time elevation.",
+    "explanation": "Privileged Identity Management supports eligible assignments and time-bound activation with controls.",
+    "sources": [
+      "pim",
+      "pim-plan"
+    ]
+  },
+  {
+    "id": "identity-q07",
+    "level": 2,
+    "area": "App consent",
+    "type": "single",
+    "question": "A user reports an unfamiliar app requesting mailbox access. What should you review?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Consent, publisher, requested permissions and audit evidence",
+        "feedback": "Correct. App consent and audit evidence help establish the scope and legitimacy of access."
+      },
+      {
+        "value": "B",
+        "label": "Screen resolution",
+        "feedback": "Not quite. App consent and audit evidence help establish the scope and legitimacy of access."
+      },
+      {
+        "value": "C",
+        "label": "DHCP lease duration",
+        "feedback": "Not quite. App consent and audit evidence help establish the scope and legitimacy of access."
+      },
+      {
+        "value": "D",
+        "label": "Mailbox folder colour",
+        "feedback": "Not quite. App consent and audit evidence help establish the scope and legitimacy of access."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Check what the app was granted and by whom.",
+    "explanation": "App consent and audit evidence help establish the scope and legitimacy of access.",
+    "sources": [
+      "entra-sso",
+      "entra-signinlogs"
+    ]
+  },
+  {
+    "id": "identity-q08",
+    "level": 2,
+    "area": "Authentication",
+    "type": "single",
+    "question": "Which method is generally strongest against credential phishing?",
+    "options": [
+      {
+        "value": "A",
+        "label": "SMS code",
+        "feedback": "Not quite. FIDO2 security keys and passkeys are designed to resist credential phishing."
+      },
+      {
+        "value": "B",
+        "label": "Email code",
+        "feedback": "Not quite. FIDO2 security keys and passkeys are designed to resist credential phishing."
+      },
+      {
+        "value": "C",
+        "label": "FIDO2 security key or passkey",
+        "feedback": "Correct. FIDO2 security keys and passkeys are designed to resist credential phishing."
+      },
+      {
+        "value": "D",
+        "label": "Reusable password hint",
+        "feedback": "Not quite. FIDO2 security keys and passkeys are designed to resist credential phishing."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "hint": "Look for origin-bound cryptographic authentication.",
+    "explanation": "FIDO2 security keys and passkeys are designed to resist credential phishing.",
+    "sources": [
+      "entra-auth-methods"
+    ]
+  },
+  {
+    "id": "identity-q09",
+    "level": 2,
+    "area": "Lifecycle",
+    "type": "single",
+    "question": "A user moves department. What is the correct access approach?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Only add new access",
+        "feedback": "Not quite. Mover workflows should grant role-appropriate access and remove access no longer required."
+      },
+      {
+        "value": "B",
+        "label": "Recalculate required access and remove obsolete permissions",
+        "feedback": "Correct. Mover workflows should grant role-appropriate access and remove access no longer required."
+      },
+      {
+        "value": "C",
+        "label": "Delete and recreate the account",
+        "feedback": "Not quite. Mover workflows should grant role-appropriate access and remove access no longer required."
+      },
+      {
+        "value": "D",
+        "label": "Disable MFA",
+        "feedback": "Not quite. Mover workflows should grant role-appropriate access and remove access no longer required."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Think least privilege and access drift.",
+    "explanation": "Mover workflows should grant role-appropriate access and remove access no longer required.",
+    "sources": [
+      "entra-lifecycle",
+      "entra-reviews"
+    ]
+  },
+  {
+    "id": "identity-q10",
+    "level": 1,
+    "area": "Sign-in logs",
+    "type": "single",
+    "question": "Which identifier can help correlate a failed sign-in with an investigation?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Correlation ID or request ID",
+        "feedback": "Correct. Correlation identifiers help connect the user report with sign-in and diagnostic evidence."
+      },
+      {
+        "value": "B",
+        "label": "Monitor serial number",
+        "feedback": "Not quite. Correlation identifiers help connect the user report with sign-in and diagnostic evidence."
+      },
+      {
+        "value": "C",
+        "label": "Printer toner level",
+        "feedback": "Not quite. Correlation identifiers help connect the user report with sign-in and diagnostic evidence."
+      },
+      {
+        "value": "D",
+        "label": "Laptop colour",
+        "feedback": "Not quite. Correlation identifiers help connect the user report with sign-in and diagnostic evidence."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Use the identifier that connects related events.",
+    "explanation": "Correlation identifiers help connect the user report with sign-in and diagnostic evidence.",
+    "sources": [
+      "entra-signinlogs"
+    ]
+  },
+  {
+    "id": "identity-q11",
+    "level": 2,
+    "area": "Federation",
+    "type": "single",
+    "question": "In OIDC, what is the ID token primarily for?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Representing the authenticated user's identity to the client",
+        "feedback": "Correct. The ID token communicates authentication information about the user to the client."
+      },
+      {
+        "value": "B",
+        "label": "Carrying a DNS zone",
+        "feedback": "Not quite. The ID token communicates authentication information about the user to the client."
+      },
+      {
+        "value": "C",
+        "label": "Replacing TLS",
+        "feedback": "Not quite. The ID token communicates authentication information about the user to the client."
+      },
+      {
+        "value": "D",
+        "label": "Provisioning a mailbox",
+        "feedback": "Not quite. The ID token communicates authentication information about the user to the client."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Separate identity assertion from API authorization.",
+    "explanation": "The ID token communicates authentication information about the user to the client.",
+    "sources": [
+      "entra-sso"
+    ]
+  },
+  {
+    "id": "identity-q12",
+    "level": 3,
+    "area": "Access governance",
+    "type": "single",
+    "question": "What best demonstrates that an access review is effective?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The review was opened once",
+        "feedback": "Not quite. An effective review produces documented decisions and removes access that is no longer justified."
+      },
+      {
+        "value": "B",
+        "label": "Decisions are completed and unnecessary access is removed",
+        "feedback": "Correct. An effective review produces documented decisions and removes access that is no longer justified."
+      },
+      {
+        "value": "C",
+        "label": "Every user is made admin",
+        "feedback": "Not quite. An effective review produces documented decisions and removes access that is no longer justified."
+      },
+      {
+        "value": "D",
+        "label": "Audit logging is disabled",
+        "feedback": "Not quite. An effective review produces documented decisions and removes access that is no longer justified."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Look for outcomes, not simply a scheduled task.",
+    "explanation": "An effective review produces documented decisions and removes access that is no longer justified.",
+    "sources": [
+      "entra-reviews"
+    ]
   }
 ]

@@ -18,10 +18,10 @@
 - [Windows DNS Server administration](../site/quiz.html?set=dns-windows) (15 questions): Windows DNS services, PowerShell, zones, transfers, forwarding, logs and DNS policies.
 - [Active Directory and enterprise DNS](../site/quiz.html?set=dns-ad) (15 questions): DC Locator, SRV records, AD replication, sites, DHCP updates, VPN and multi-site troubleshooting.
 - [DNS security and hybrid cloud](../site/quiz.html?set=dns-security) (15 questions): DNSSEC, DoH, resolver security, DNS tunnelling, Azure Private DNS and hybrid resolution.
-- [Identity and Entra ID](../site/quiz.html?set=identity) (4 questions): Sign-in troubleshooting, Conditional Access, authentication, SSO, lifecycle and privileged access.
-- [Endpoint management and Intune](../site/quiz.html?set=endpoint) (4 questions): Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security.
-- [Microsoft 365 administration](../site/quiz.html?set=m365) (4 questions): Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview.
-- [Infrastructure, networking and automation](../site/quiz.html?set=infrastructure) (4 questions): DHCP, VPN, Azure networking, Linux operations, PowerShell and Terraform.
+- [Identity and Entra ID](../site/quiz.html?set=identity) (12 questions): Sign-in troubleshooting, Conditional Access, authentication, SSO, lifecycle and privileged access.
+- [Endpoint management and Intune](../site/quiz.html?set=endpoint) (12 questions): Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security.
+- [Microsoft 365 administration](../site/quiz.html?set=m365) (12 questions): Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview.
+- [Infrastructure, networking and automation](../site/quiz.html?set=infrastructure) (12 questions): DHCP, VPN, Azure networking, Linux operations, PowerShell and Terraform.
 
 ## Hands-on labs
 
@@ -31,6 +31,10 @@
 ## Netherlands role preparation
 
 - [Netherlands role-focused preparation roadmap](role-roadmap.md): Target job titles, skill priorities, language strategy and an eight-week study sequence.
+
+## Engineering interview guide
+
+- [Advanced technical interview guide](engineering-interviews.md): PowerShell, Python, system design, cloud/DevOps and security operations questions with answer frameworks, trade-offs and practical examples.
 
 ## Levels
 

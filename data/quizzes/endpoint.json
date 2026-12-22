@@ -150,5 +150,305 @@
       "win32-add",
       "win32-flow"
     ]
+  },
+  {
+    "id": "endpoint-q05",
+    "level": 2,
+    "area": "Autopilot ESP",
+    "type": "single",
+    "question": "ESP stalls installing one required Win32 app. What should you inspect?",
+    "options": [
+      {
+        "value": "A",
+        "label": "IME logs, detection rule, dependencies and installer exit code",
+        "feedback": "Correct. IME logs and app configuration reveal install, detection, dependency and return-code failures."
+      },
+      {
+        "value": "B",
+        "label": "Outlook signature",
+        "feedback": "Not quite. IME logs and app configuration reveal install, detection, dependency and return-code failures."
+      },
+      {
+        "value": "C",
+        "label": "Printer PTR record",
+        "feedback": "Not quite. IME logs and app configuration reveal install, detection, dependency and return-code failures."
+      },
+      {
+        "value": "D",
+        "label": "Wallpaper",
+        "feedback": "Not quite. IME logs and app configuration reveal install, detection, dependency and return-code failures."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Find the app processing evidence.",
+    "explanation": "IME logs and app configuration reveal install, detection, dependency and return-code failures.",
+    "sources": [
+      "esp-troubleshoot",
+      "win32-flow"
+    ]
+  },
+  {
+    "id": "endpoint-q06",
+    "level": 2,
+    "area": "Update rings",
+    "type": "single",
+    "question": "Why use update rings for Windows updates?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Stage deployment and control deferrals/restarts by cohort",
+        "feedback": "Correct. Update rings allow controlled rollout and reduce the impact of a problematic update."
+      },
+      {
+        "value": "B",
+        "label": "Replace device compliance",
+        "feedback": "Not quite. Update rings allow controlled rollout and reduce the impact of a problematic update."
+      },
+      {
+        "value": "C",
+        "label": "Assign Exchange licences",
+        "feedback": "Not quite. Update rings allow controlled rollout and reduce the impact of a problematic update."
+      },
+      {
+        "value": "D",
+        "label": "Configure DNS forwarding",
+        "feedback": "Not quite. Update rings allow controlled rollout and reduce the impact of a problematic update."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think gradual rollout and blast-radius control.",
+    "explanation": "Update rings allow controlled rollout and reduce the impact of a problematic update.",
+    "sources": [
+      "update-rings"
+    ]
+  },
+  {
+    "id": "endpoint-q07",
+    "level": 2,
+    "area": "Compliance",
+    "type": "single",
+    "question": "A device is non-compliant but the user says it is healthy. What should you compare?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Policy, device check-in, reported setting state and CA impact",
+        "feedback": "Correct. Compliance evaluation, check-in timing and Conditional Access integration explain the access result."
+      },
+      {
+        "value": "B",
+        "label": "Only the user's job title",
+        "feedback": "Not quite. Compliance evaluation, check-in timing and Conditional Access integration explain the access result."
+      },
+      {
+        "value": "C",
+        "label": "Teams background",
+        "feedback": "Not quite. Compliance evaluation, check-in timing and Conditional Access integration explain the access result."
+      },
+      {
+        "value": "D",
+        "label": "DHCP scope",
+        "feedback": "Not quite. Compliance evaluation, check-in timing and Conditional Access integration explain the access result."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Compare required policy with reported device state.",
+    "explanation": "Compliance evaluation, check-in timing and Conditional Access integration explain the access result.",
+    "sources": [
+      "compliance",
+      "compliance-create"
+    ]
+  },
+  {
+    "id": "endpoint-q08",
+    "level": 2,
+    "area": "Win32 apps",
+    "type": "single",
+    "question": "A Win32 app installs but Intune reports failure. What is a likely cause?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Detection rule does not match installed state",
+        "feedback": "Correct. Incorrect detection logic can make a successful install appear unsuccessful."
+      },
+      {
+        "value": "B",
+        "label": "Mailbox is too large",
+        "feedback": "Not quite. Incorrect detection logic can make a successful install appear unsuccessful."
+      },
+      {
+        "value": "C",
+        "label": "SharePoint library is read-only",
+        "feedback": "Not quite. Incorrect detection logic can make a successful install appear unsuccessful."
+      },
+      {
+        "value": "D",
+        "label": "Static wallpaper",
+        "feedback": "Not quite. Incorrect detection logic can make a successful install appear unsuccessful."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The platform must detect the intended result.",
+    "explanation": "Incorrect detection logic can make a successful install appear unsuccessful.",
+    "sources": [
+      "win32-add",
+      "win32-flow"
+    ]
+  },
+  {
+    "id": "endpoint-q09",
+    "level": 2,
+    "area": "Endpoint security",
+    "type": "single",
+    "question": "What is the value of an Intune security baseline?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Recommended settings for consistent assessment and deployment",
+        "feedback": "Correct. Security baselines provide recommended settings that can be applied and monitored."
+      },
+      {
+        "value": "B",
+        "label": "A printer inventory",
+        "feedback": "Not quite. Security baselines provide recommended settings that can be applied and monitored."
+      },
+      {
+        "value": "C",
+        "label": "A replacement for updates",
+        "feedback": "Not quite. Security baselines provide recommended settings that can be applied and monitored."
+      },
+      {
+        "value": "D",
+        "label": "A way to store passwords",
+        "feedback": "Not quite. Security baselines provide recommended settings that can be applied and monitored."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think repeatable security configuration.",
+    "explanation": "Security baselines provide recommended settings that can be applied and monitored.",
+    "sources": [
+      "intune-baselines"
+    ]
+  },
+  {
+    "id": "endpoint-q10",
+    "level": 1,
+    "area": "Autopilot identity",
+    "type": "single",
+    "question": "What does the hardware hash help identify during Autopilot registration?",
+    "options": [
+      {
+        "value": "A",
+        "label": "A device for the Autopilot service",
+        "feedback": "Correct. The hardware hash is used to register and identify supported devices for Autopilot deployment."
+      },
+      {
+        "value": "B",
+        "label": "A mailbox",
+        "feedback": "Not quite. The hardware hash is used to register and identify supported devices for Autopilot deployment."
+      },
+      {
+        "value": "C",
+        "label": "A Wi-Fi password",
+        "feedback": "Not quite. The hardware hash is used to register and identify supported devices for Autopilot deployment."
+      },
+      {
+        "value": "D",
+        "label": "An event log",
+        "feedback": "Not quite. The hardware hash is used to register and identify supported devices for Autopilot deployment."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It is device identity material used by enrollment.",
+    "explanation": "The hardware hash is used to register and identify supported devices for Autopilot deployment.",
+    "sources": [
+      "intune-autopilot"
+    ]
+  },
+  {
+    "id": "endpoint-q11",
+    "level": 2,
+    "area": "Endpoint troubleshooting",
+    "type": "single",
+    "question": "What helps diagnose a device that stopped checking in to Intune?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Last check-in, network reachability, MDM diagnostics and enrollment state",
+        "feedback": "Correct. Enrollment and MDM diagnostics help distinguish connectivity, enrollment and service issues."
+      },
+      {
+        "value": "B",
+        "label": "Battery colour",
+        "feedback": "Not quite. Enrollment and MDM diagnostics help distinguish connectivity, enrollment and service issues."
+      },
+      {
+        "value": "C",
+        "label": "Teams status",
+        "feedback": "Not quite. Enrollment and MDM diagnostics help distinguish connectivity, enrollment and service issues."
+      },
+      {
+        "value": "D",
+        "label": "SharePoint logo",
+        "feedback": "Not quite. Enrollment and MDM diagnostics help distinguish connectivity, enrollment and service issues."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Check the management channel and device state.",
+    "explanation": "Enrollment and MDM diagnostics help distinguish connectivity, enrollment and service issues.",
+    "sources": [
+      "intune-autopilot-troubleshoot"
+    ]
+  },
+  {
+    "id": "endpoint-q12",
+    "level": 3,
+    "area": "Endpoint rollout",
+    "type": "single",
+    "question": "What is the safest way to deploy a new compliance policy broadly?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Pilot, assess impact and expand in rings",
+        "feedback": "Correct. A representative pilot reveals impact and policy conflicts before wider deployment."
+      },
+      {
+        "value": "B",
+        "label": "Assign to all devices without testing",
+        "feedback": "Not quite. A representative pilot reveals impact and policy conflicts before wider deployment."
+      },
+      {
+        "value": "C",
+        "label": "Disable Conditional Access first",
+        "feedback": "Not quite. A representative pilot reveals impact and policy conflicts before wider deployment."
+      },
+      {
+        "value": "D",
+        "label": "Delete devices that fail",
+        "feedback": "Not quite. A representative pilot reveals impact and policy conflicts before wider deployment."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Reduce blast radius with staged deployment.",
+    "explanation": "A representative pilot reveals impact and policy conflicts before wider deployment.",
+    "sources": [
+      "compliance",
+      "intune-baselines"
+    ]
   }
 ]

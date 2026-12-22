@@ -149,5 +149,302 @@
       "azure-vnet",
       "azure-vpn"
     ]
+  },
+  {
+    "id": "infra-q05",
+    "level": 2,
+    "area": "Linux services",
+    "type": "single",
+    "question": "Which command shows systemd service logs from the current boot?",
+    "options": [
+      {
+        "value": "A",
+        "label": "journalctl -u service-name -b",
+        "feedback": "Correct. journalctl -u narrows output to a unit and -b selects the current boot."
+      },
+      {
+        "value": "B",
+        "label": "chmod -R 777 /",
+        "feedback": "Not quite. journalctl -u narrows output to a unit and -b selects the current boot."
+      },
+      {
+        "value": "C",
+        "label": "mkdir -p /var/log",
+        "feedback": "Not quite. journalctl -u narrows output to a unit and -b selects the current boot."
+      },
+      {
+        "value": "D",
+        "label": "passwd -l root",
+        "feedback": "Not quite. journalctl -u narrows output to a unit and -b selects the current boot."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Filter the journal by unit and boot.",
+    "explanation": "journalctl -u narrows output to a unit and -b selects the current boot.",
+    "sources": [
+      "man-journalctl"
+    ]
+  },
+  {
+    "id": "infra-q06",
+    "level": 2,
+    "area": "Linux process",
+    "type": "single",
+    "question": "Which signal does kill send by default?",
+    "options": [
+      {
+        "value": "A",
+        "label": "SIGTERM",
+        "feedback": "Correct. SIGTERM asks a process to terminate and gives it an opportunity to clean up."
+      },
+      {
+        "value": "B",
+        "label": "SIGKILL",
+        "feedback": "Not quite. SIGTERM asks a process to terminate and gives it an opportunity to clean up."
+      },
+      {
+        "value": "C",
+        "label": "SIGSTOP",
+        "feedback": "Not quite. SIGTERM asks a process to terminate and gives it an opportunity to clean up."
+      },
+      {
+        "value": "D",
+        "label": "SIGCONT",
+        "feedback": "Not quite. SIGTERM asks a process to terminate and gives it an opportunity to clean up."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It requests graceful termination.",
+    "explanation": "SIGTERM asks a process to terminate and gives it an opportunity to clean up.",
+    "sources": [
+      "man-kill"
+    ]
+  },
+  {
+    "id": "infra-q07",
+    "level": 2,
+    "area": "TCP troubleshooting",
+    "type": "single",
+    "question": "Which PowerShell cmdlet tests TCP reachability to a host and port?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Test-NetConnection host -Port 443",
+        "feedback": "Correct. Test-NetConnection can test TCP connectivity to a host and port."
+      },
+      {
+        "value": "B",
+        "label": "Get-Process -Name 443",
+        "feedback": "Not quite. Test-NetConnection can test TCP connectivity to a host and port."
+      },
+      {
+        "value": "C",
+        "label": "Get-DnsServerZone -Name 443",
+        "feedback": "Not quite. Test-NetConnection can test TCP connectivity to a host and port."
+      },
+      {
+        "value": "D",
+        "label": "Get-Mailbox -Identity 443",
+        "feedback": "Not quite. Test-NetConnection can test TCP connectivity to a host and port."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Use the network diagnostic cmdlet with a port.",
+    "explanation": "Test-NetConnection can test TCP connectivity to a host and port.",
+    "sources": [
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "infra-q08",
+    "level": 2,
+    "area": "Azure networking",
+    "type": "single",
+    "question": "What does an NSG primarily control?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Inbound and outbound network traffic rules",
+        "feedback": "Correct. Network security groups filter traffic using source, destination, port and protocol rules."
+      },
+      {
+        "value": "B",
+        "label": "Microsoft 365 licences",
+        "feedback": "Not quite. Network security groups filter traffic using source, destination, port and protocol rules."
+      },
+      {
+        "value": "C",
+        "label": "Python package versions",
+        "feedback": "Not quite. Network security groups filter traffic using source, destination, port and protocol rules."
+      },
+      {
+        "value": "D",
+        "label": "Mailbox retention",
+        "feedback": "Not quite. Network security groups filter traffic using source, destination, port and protocol rules."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think network filtering at subnet or NIC scope.",
+    "explanation": "Network security groups filter traffic using source, destination, port and protocol rules.",
+    "sources": [
+      "azure-nsg"
+    ]
+  },
+  {
+    "id": "infra-q09",
+    "level": 2,
+    "area": "Terraform",
+    "type": "single",
+    "question": "Why should Terraform state be protected?",
+    "options": [
+      {
+        "value": "A",
+        "label": "It maps configuration to resources and may contain sensitive values",
+        "feedback": "Correct. State tracks managed resources and can contain sensitive attributes, so access and storage must be protected."
+      },
+      {
+        "value": "B",
+        "label": "It stores only public docs",
+        "feedback": "Not quite. State tracks managed resources and can contain sensitive attributes, so access and storage must be protected."
+      },
+      {
+        "value": "C",
+        "label": "It backs up every application database",
+        "feedback": "Not quite. State tracks managed resources and can contain sensitive attributes, so access and storage must be protected."
+      },
+      {
+        "value": "D",
+        "label": "It replaces access control",
+        "feedback": "Not quite. State tracks managed resources and can contain sensitive attributes, so access and storage must be protected."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "State is operationally important and potentially sensitive.",
+    "explanation": "State tracks managed resources and can contain sensitive attributes, so access and storage must be protected.",
+    "sources": [
+      "terraform-azurerm"
+    ]
+  },
+  {
+    "id": "infra-q10",
+    "level": 2,
+    "area": "Cloud monitoring",
+    "type": "single",
+    "question": "Which Azure service provides a central platform for metrics, logs and alerts?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Azure Monitor",
+        "feedback": "Correct. Azure Monitor collects and analyses metrics and logs and supports alerting."
+      },
+      {
+        "value": "B",
+        "label": "Exchange message trace",
+        "feedback": "Not quite. Azure Monitor collects and analyses metrics and logs and supports alerting."
+      },
+      {
+        "value": "C",
+        "label": "Windows Autopilot",
+        "feedback": "Not quite. Azure Monitor collects and analyses metrics and logs and supports alerting."
+      },
+      {
+        "value": "D",
+        "label": "SharePoint library",
+        "feedback": "Not quite. Azure Monitor collects and analyses metrics and logs and supports alerting."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think platform-level telemetry.",
+    "explanation": "Azure Monitor collects and analyses metrics and logs and supports alerting.",
+    "sources": [
+      "azure-monitor"
+    ]
+  },
+  {
+    "id": "infra-q11",
+    "level": 1,
+    "area": "Networking",
+    "type": "single",
+    "question": "A host reaches an IP address but not a hostname. Which layer should you investigate first?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DNS resolution and configured resolver",
+        "feedback": "Correct. The host may have network connectivity while DNS resolver configuration or records are incorrect."
+      },
+      {
+        "value": "B",
+        "label": "Monitor refresh rate",
+        "feedback": "Not quite. The host may have network connectivity while DNS resolver configuration or records are incorrect."
+      },
+      {
+        "value": "C",
+        "label": "Mailbox quota",
+        "feedback": "Not quite. The host may have network connectivity while DNS resolver configuration or records are incorrect."
+      },
+      {
+        "value": "D",
+        "label": "Disk partition table",
+        "feedback": "Not quite. The host may have network connectivity while DNS resolver configuration or records are incorrect."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "IP reachability does not prove name resolution works.",
+    "explanation": "The host may have network connectivity while DNS resolver configuration or records are incorrect.",
+    "sources": [
+      "dns-client-troubleshooting"
+    ]
+  },
+  {
+    "id": "infra-q12",
+    "level": 3,
+    "area": "Hybrid networking",
+    "type": "single",
+    "question": "Why should on-premises and Azure VNet address spaces not overlap?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Routing becomes ambiguous for overlapping destinations",
+        "feedback": "Correct. Non-overlapping address spaces are required for predictable hybrid routing."
+      },
+      {
+        "value": "B",
+        "label": "It blocks MFA",
+        "feedback": "Not quite. Non-overlapping address spaces are required for predictable hybrid routing."
+      },
+      {
+        "value": "C",
+        "label": "It changes device compliance",
+        "feedback": "Not quite. Non-overlapping address spaces are required for predictable hybrid routing."
+      },
+      {
+        "value": "D",
+        "label": "It disables TLS",
+        "feedback": "Not quite. Non-overlapping address spaces are required for predictable hybrid routing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Routers need distinct destinations.",
+    "explanation": "Non-overlapping address spaces are required for predictable hybrid routing.",
+    "sources": [
+      "azure-vnet",
+      "azure-vpn"
+    ]
   }
 ]

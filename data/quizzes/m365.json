@@ -146,5 +146,303 @@
     "sources": [
       "sharepoint-sharing"
     ]
+  },
+  {
+    "id": "m365-q05",
+    "level": 2,
+    "area": "Exchange Online",
+    "type": "single",
+    "question": "A message is not delivered externally. What is the best first diagnostic?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Message trace and NDR details",
+        "feedback": "Correct. Message trace and NDR details show how Exchange processed the message and why delivery failed."
+      },
+      {
+        "value": "B",
+        "label": "Autopilot registration",
+        "feedback": "Not quite. Message trace and NDR details show how Exchange processed the message and why delivery failed."
+      },
+      {
+        "value": "C",
+        "label": "Intune update ring",
+        "feedback": "Not quite. Message trace and NDR details show how Exchange processed the message and why delivery failed."
+      },
+      {
+        "value": "D",
+        "label": "VNet peering",
+        "feedback": "Not quite. Message trace and NDR details show how Exchange processed the message and why delivery failed."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Follow the message through Exchange Online.",
+    "explanation": "Message trace and NDR details show how Exchange processed the message and why delivery failed.",
+    "sources": [
+      "message-trace",
+      "mail-delivery"
+    ]
+  },
+  {
+    "id": "m365-q06",
+    "level": 2,
+    "area": "Teams",
+    "type": "single",
+    "question": "A Teams issue affects many users. What should you check before changing client settings?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Microsoft 365 service health",
+        "feedback": "Correct. Service health can identify a known incident or advisory affecting multiple users."
+      },
+      {
+        "value": "B",
+        "label": "Each user's wallpaper",
+        "feedback": "Not quite. Service health can identify a known incident or advisory affecting multiple users."
+      },
+      {
+        "value": "C",
+        "label": "Browser history",
+        "feedback": "Not quite. Service health can identify a known incident or advisory affecting multiple users."
+      },
+      {
+        "value": "D",
+        "label": "One printer's DHCP reservation",
+        "feedback": "Not quite. Service health can identify a known incident or advisory affecting multiple users."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Check for a service-side incident first.",
+    "explanation": "Service health can identify a known incident or advisory affecting multiple users.",
+    "sources": [
+      "service-health",
+      "teams-admin"
+    ]
+  },
+  {
+    "id": "m365-q07",
+    "level": 2,
+    "area": "SharePoint",
+    "type": "single",
+    "question": "A user can open a site but receives access denied on one folder. What is likely relevant?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Unique permissions and broken inheritance",
+        "feedback": "Correct. Libraries, folders and items can have unique permissions that differ from the site."
+      },
+      {
+        "value": "B",
+        "label": "Windows Update policy",
+        "feedback": "Not quite. Libraries, folders and items can have unique permissions that differ from the site."
+      },
+      {
+        "value": "C",
+        "label": "Autopilot hardware hash",
+        "feedback": "Not quite. Libraries, folders and items can have unique permissions that differ from the site."
+      },
+      {
+        "value": "D",
+        "label": "VPN split tunnel only",
+        "feedback": "Not quite. Libraries, folders and items can have unique permissions that differ from the site."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Permissions can differ below the site level.",
+    "explanation": "Libraries, folders and items can have unique permissions that differ from the site.",
+    "sources": [
+      "sharepoint-sharing"
+    ]
+  },
+  {
+    "id": "m365-q08",
+    "level": 2,
+    "area": "OneDrive",
+    "type": "single",
+    "question": "A user reports OneDrive sync is stuck. Which approach is most useful?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Check client status, errors, account, path constraints and service health",
+        "feedback": "Correct. Sync issues can arise from client state, account, network or file/path constraints."
+      },
+      {
+        "value": "B",
+        "label": "Delete profile immediately",
+        "feedback": "Not quite. Sync issues can arise from client state, account, network or file/path constraints."
+      },
+      {
+        "value": "C",
+        "label": "Disable MFA for all users",
+        "feedback": "Not quite. Sync issues can arise from client state, account, network or file/path constraints."
+      },
+      {
+        "value": "D",
+        "label": "Recreate tenant",
+        "feedback": "Not quite. Sync issues can arise from client state, account, network or file/path constraints."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Diagnose the client and file conditions.",
+    "explanation": "Sync issues can arise from client state, account, network or file/path constraints.",
+    "sources": [
+      "onedrive-sync"
+    ]
+  },
+  {
+    "id": "m365-q09",
+    "level": 2,
+    "area": "Exchange permissions",
+    "type": "single",
+    "question": "Which permission opens a shared mailbox but does not by itself grant Send As?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Full Access",
+        "feedback": "Correct. Full Access permits mailbox access; Send As is a distinct permission."
+      },
+      {
+        "value": "B",
+        "label": "Send As",
+        "feedback": "Not quite. Full Access permits mailbox access; Send As is a distinct permission."
+      },
+      {
+        "value": "C",
+        "label": "Send on Behalf",
+        "feedback": "Not quite. Full Access permits mailbox access; Send As is a distinct permission."
+      },
+      {
+        "value": "D",
+        "label": "Transport rule",
+        "feedback": "Not quite. Full Access permits mailbox access; Send As is a distinct permission."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Opening and sending as a mailbox are separate rights.",
+    "explanation": "Full Access permits mailbox access; Send As is a distinct permission.",
+    "sources": [
+      "shared-mailbox"
+    ]
+  },
+  {
+    "id": "m365-q10",
+    "level": 2,
+    "area": "Purview",
+    "type": "single",
+    "question": "What is the purpose of a retention policy?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Apply retention or deletion rules to covered content",
+        "feedback": "Correct. Retention policies help govern how long content is retained or when it can be deleted."
+      },
+      {
+        "value": "B",
+        "label": "Assign a device to Autopilot",
+        "feedback": "Not quite. Retention policies help govern how long content is retained or when it can be deleted."
+      },
+      {
+        "value": "C",
+        "label": "Create DNS forwarding",
+        "feedback": "Not quite. Retention policies help govern how long content is retained or when it can be deleted."
+      },
+      {
+        "value": "D",
+        "label": "Grant Global Administrator",
+        "feedback": "Not quite. Retention policies help govern how long content is retained or when it can be deleted."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think lifecycle and information governance.",
+    "explanation": "Retention policies help govern how long content is retained or when it can be deleted.",
+    "sources": [
+      "purview-retention"
+    ]
+  },
+  {
+    "id": "m365-q11",
+    "level": 2,
+    "area": "Service operations",
+    "type": "single",
+    "question": "What should a confirmed Microsoft 365 incident communication include?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Impact, affected services, workaround and next update time",
+        "feedback": "Correct. Good incident communications explain scope, impact, workaround and when users can expect the next update."
+      },
+      {
+        "value": "B",
+        "label": "Raw logs to every user",
+        "feedback": "Not quite. Good incident communications explain scope, impact, workaround and when users can expect the next update."
+      },
+      {
+        "value": "C",
+        "label": "Reinstall Windows instruction",
+        "feedback": "Not quite. Good incident communications explain scope, impact, workaround and when users can expect the next update."
+      },
+      {
+        "value": "D",
+        "label": "No updates until resolved",
+        "feedback": "Not quite. Good incident communications explain scope, impact, workaround and when users can expect the next update."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Keep communication factual and useful.",
+    "explanation": "Good incident communications explain scope, impact, workaround and when users can expect the next update.",
+    "sources": [
+      "service-health"
+    ]
+  },
+  {
+    "id": "m365-q12",
+    "level": 3,
+    "area": "Tenant governance",
+    "type": "single",
+    "question": "What should be considered before changing organisation-wide sharing settings?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Business need, data sensitivity, existing links, approval and rollback",
+        "feedback": "Correct. Sharing settings can affect broad data exposure and should be assessed, approved and monitored."
+      },
+      {
+        "value": "B",
+        "label": "Only admin preference",
+        "feedback": "Not quite. Sharing settings can affect broad data exposure and should be assessed, approved and monitored."
+      },
+      {
+        "value": "C",
+        "label": "Number of portal icons",
+        "feedback": "Not quite. Sharing settings can affect broad data exposure and should be assessed, approved and monitored."
+      },
+      {
+        "value": "D",
+        "label": "One user's local cache",
+        "feedback": "Not quite. Sharing settings can affect broad data exposure and should be assessed, approved and monitored."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Treat tenant-wide changes as controlled changes.",
+    "explanation": "Sharing settings can affect broad data exposure and should be assessed, approved and monitored.",
+    "sources": [
+      "sharepoint-sharing"
+    ]
   }
 ]

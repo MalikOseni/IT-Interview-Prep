@@ -57,6 +57,7 @@ if (meta.categories.some((cat) => cat.key === "id") && meta.categories.some((cat
   idx.push("- [Identity, Endpoint and Microsoft 365 labs](workplace-labs.md): Twelve guided labs covering Entra, SSO, PIM, Autopilot, Intune, Defender, Microsoft 365, Azure, PowerShell and Terraform.");
 }
 idx.push("", "## Netherlands role preparation", "", "- [Netherlands role-focused preparation roadmap](role-roadmap.md): Target job titles, skill priorities, language strategy and an eight-week study sequence.");
+idx.push("", "## Engineering interview guide", "", "- [Advanced technical interview guide](engineering-interviews.md): PowerShell, Python, system design, cloud/DevOps and security operations questions with answer frameworks, trade-offs and practical examples.");
 idx.push("", "## Levels", "");
 for (const [k, v] of Object.entries(meta.levels)) idx.push(`- **${v.name} (level ${k}):** ${v.description}`);
 idx.push("");
