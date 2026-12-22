@@ -23,9 +23,7 @@ Thanks for helping make this a better resource. The bar is simple: every answer 
   "question": "The question as an interviewer would ask it",
   "tests": "One line on what the interviewer is really checking",
   "keyPoints": ["At least three points an interviewer listens for"],
-  "answer": "A model answer in plain spoken English. Use 
-
- between paragraphs.",
+  "answer": "A model answer in plain spoken English. Use \\n\\n between paragraphs.",
   "eli10": "An analogy a 10-year-old would understand.",
   "inPractice": "How this works in real environments, ideally tied to the sources.",
   "pitfalls": ["Common mistakes"],
