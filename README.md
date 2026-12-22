@@ -22,13 +22,13 @@ Every question comes with:
 
 ## Topics
 
-Scenarios, Identity and security, Endpoint and devices, Microsoft 365, Networking, Linux and automation, Behavioural, and Fit and motivation. See [docs/README.md](docs/README.md) for the full list with counts per level.
+Scenarios, Identity and security, Endpoint and devices, Microsoft 365, DNS and name resolution, Networking, Linux and automation, Behavioural, and Fit and motivation. See [docs/README.md](docs/README.md) for the full list with counts per level.
 
 ## Two ways to use it
 
 **Read it.** Browse the guides in [`docs/`](docs/README.md). Each topic is one page with every question, answer and source.
 
-**Practise with it.** Open the trainer at **https://malikoseni.github.io/IT-Interview-Prep/** (or `site/index.html` locally). Pick a level and topic, answer out loud or in writing, then compare with the model answer. There's a 5-question mock interview mode and a timer that turns red after two minutes. Your progress stays in your own browser.
+**Practise with it.** Open the interview trainer at **https://malikoseni.github.io/IT-Interview-Prep/** (or `site/index.html` locally). Pick a level and topic, answer out loud or in writing, then compare with the model answer. There's a 5-question mock interview mode and a timer that turns red after two minutes. Your progress stays in your own browser. For objective knowledge checks, use the separate **Knowledge Quiz** at **https://malikoseni.github.io/IT-Interview-Prep/quiz.html**. It supports single-answer, multi-select and true/false assessments with explanations and local score history.
 
 ### Three ways to get your answer scored
 
