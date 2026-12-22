@@ -43,7 +43,7 @@
       "key": "dns",
       "file": "dns.json",
       "name": "DNS and name resolution",
-      "description": "DNS records, Windows DNS Server, Active Directory integration, forwarding and incident troubleshooting."
+      "description": "DNS fundamentals, Windows DNS Server, Active Directory, Linux, DNS security, Azure hybrid resolution and enterprise incident response."
     },
     {
       "key": "net",
@@ -74,8 +74,26 @@
     {
       "key": "dns",
       "file": "dns.json",
-      "name": "DNS knowledge assessment",
-      "description": "Scenario-based DNS fundamentals, Windows Server DNS and Active Directory troubleshooting."
+      "name": "DNS fundamentals and client troubleshooting",
+      "description": "Core DNS resolution, records, caching, reverse lookup and workstation diagnosis."
+    },
+    {
+      "key": "dns-windows",
+      "file": "dns-windows.json",
+      "name": "Windows DNS Server administration",
+      "description": "Windows DNS services, PowerShell, zones, transfers, forwarding, logs and DNS policies."
+    },
+    {
+      "key": "dns-ad",
+      "file": "dns-ad.json",
+      "name": "Active Directory and enterprise DNS",
+      "description": "DC Locator, SRV records, AD replication, sites, DHCP updates, VPN and multi-site troubleshooting."
+    },
+    {
+      "key": "dns-security",
+      "file": "dns-security.json",
+      "name": "DNS security and hybrid cloud",
+      "description": "DNSSEC, DoH, resolver security, DNS tunnelling, Azure Private DNS and hybrid resolution."
     }
   ]
 }
