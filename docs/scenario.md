@@ -1,6 +1,6 @@
 # Scenarios
 
-Triage, incidents and real-world situations.
+Structured troubleshooting, incident response, change control and enterprise service scenarios.
 
 [Back to all topics](README.md)
 
@@ -12,8 +12,12 @@ Triage, incidents and real-world situations.
 | 4 | Practitioner | [A senior partner is abroad, has lost their phone, and can't get past MFA. They need email within the hour. What do you do?](#scen-04) |
 | 5 | Practitioner | [An employee is being dismissed today. HR wants all access removed at 14:00 while they're in the meeting. How do you handle it?](#scen-05) |
 | 6 | Practitioner | [It's 06:00 on a trading floor. A trader's main application won't launch and markets open in 30 minutes. What do you do?](#scen-06) |
-| 7 | Senior | [At 10:00 on a Monday, users across several offices can't open SharePoint or Teams files, but email works. What do you do?](#scen-07) |
-| 8 | Senior | [Your EDR raises a high-severity alert on a laptop in the legal team at 16:50 on a Friday. What do you do?](#scen-08) |
+| 7 | Practitioner | [After an Autopilot profile change, many new laptops fail at ESP. How do you lead the incident?](#scen-09) |
+| 8 | Practitioner | [Several users are blocked from a business app after a Conditional Access change. What do you do?](#scen-10) |
+| 9 | Practitioner | [One office loses access to internal applications, but internet access still works. How do you isolate the fault?](#scen-12) |
+| 10 | Senior | [At 10:00 on a Monday, users across several offices can't open SharePoint or Teams files, but email works. What do you do?](#scen-07) |
+| 11 | Senior | [Your EDR raises a high-severity alert on a laptop in the legal team at 16:50 on a Friday. What do you do?](#scen-08) |
+| 12 | Senior | [A privileged account may be compromised. What is your initial response?](#scen-11) |
 
 <a id="scen-01"></a>
 ## Five tickets land at once and you're the only engineer on shift. How do you decide the order?
@@ -328,6 +332,139 @@ In time-critical environments such as trading, the workaround is the first fix. 
 
 ---
 
+<a id="scen-09"></a>
+## After an Autopilot profile change, many new laptops fail at ESP. How do you lead the incident?
+
+**Level:** Practitioner  
+**What they're testing:** Endpoint incident triage and change correlation.
+
+### Key points the interviewer listens for
+
+- Confirm scope by model, location, user and network
+- Compare affected and successful devices
+- Check ESP stage, app assignments and IME logs
+- Pause or roll back the correlated change safely
+- Communicate recovery and add pre-production validation
+
+### Model answer
+
+> I would confirm impact and identify which models, sites and user groups are affected. I would compare failed devices with successful ones and check the timeline against the Autopilot profile or app assignment change. I would isolate the ESP stage and exact application or policy failure. If evidence points to the recent change, I would pause the rollout or roll back through change control. I would validate recovery on a pilot group before resuming.
+
+### Explain it like I'm 10
+
+If a shared setup change breaks many new devices, investigate the common change before treating each laptop as a separate fault.
+
+### In practice
+
+Lead with impact and timeline, then use evidence to decide whether to pause, roll back or continue.
+
+### Common mistakes
+
+- Wiping every affected device immediately
+- Continuing rollout while the failure rate grows
+
+### Likely follow-up questions
+
+- What evidence would justify a rollback?
+- How would you measure recovery?
+
+### Sources
+
+- [Troubleshoot the Enrollment Status Page (ESP)](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp) (Microsoft Learn)
+- [Troubleshoot Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/troubleshooting) (Microsoft Learn)
+- [Understanding the flow behind Win32 app delivery through Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/develop-deliver-working-win32-app-via-intune) (Microsoft Learn)
+
+---
+
+<a id="scen-10"></a>
+## Several users are blocked from a business app after a Conditional Access change. What do you do?
+
+**Level:** Practitioner  
+**What they're testing:** Identity incident response and safe policy rollback.
+
+### Key points the interviewer listens for
+
+- Confirm affected users, app and start time
+- Inspect sign-in logs and policy results
+- Identify changed scope or grant control
+- Use approved rollback or report-only mode when appropriate
+- Maintain emergency access and communicate impact
+
+### Model answer
+
+> I would establish the business impact and start time, then inspect Entra sign-in logs. I would compare Conditional Access results and identify whether a recent scope, device requirement, authentication strength or location condition changed. If that change caused the outage, I would follow change control to roll back or adjust the narrowest part of the policy, preserving required protections and emergency access. I would validate with a test user and affected business users.
+
+### Explain it like I'm 10
+
+The new security check may be stopping the right people as well as the wrong ones. Check the rule and restore access safely without removing every lock.
+
+### In practice
+
+Do not disable every policy. Make the smallest safe change that restores intended access.
+
+### Common mistakes
+
+- Turning off Conditional Access tenant-wide
+- Ignoring service account or emergency access dependencies
+
+### Likely follow-up questions
+
+- How would you test the updated policy?
+- Which sign-in log fields matter?
+
+### Sources
+
+- [Troubleshoot sign-in problems with Conditional Access](https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access) (Microsoft Learn)
+- [Sign-in logs in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins) (Microsoft Learn)
+- [Analyze Conditional Access policy impact (report-only mode)](https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only) (Microsoft Learn)
+
+---
+
+<a id="scen-12"></a>
+## One office loses access to internal applications, but internet access still works. How do you isolate the fault?
+
+**Level:** Practitioner  
+**What they're testing:** Branch network troubleshooting across DNS, VPN, routing and service layers.
+
+### Key points the interviewer listens for
+
+- Map affected users, VLANs and application destinations
+- Check local DNS and internal hostname resolution
+- Verify VPN/SD-WAN routes and firewall policy
+- Test service IP and TCP port separately
+- Compare with another office and recent network changes
+
+### Model answer
+
+> I would confirm whether all users in the office are affected, whether the issue is limited to one VLAN and which internal applications are unavailable. I would check whether internal DNS names resolve, then compare access by hostname and IP. I would inspect VPN or SD-WAN tunnel health, routes and firewall logs, and test the required application port. I would compare with a working office and check recent network changes before escalating the WAN circuit.
+
+### Explain it like I'm 10
+
+The office can reach the public road but may have lost the private road to headquarters.
+
+### In practice
+
+Separate DNS, routing, firewall and application listener tests, and communicate the scope clearly.
+
+### Common mistakes
+
+- Rebooting all network equipment before collecting evidence
+- Blaming DNS without testing IP connectivity
+
+### Likely follow-up questions
+
+- What is the difference between a route failure and a firewall drop?
+- How would you validate service restoration?
+
+### Sources
+
+- [Troubleshoot DNS Client Name Resolution Issues](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues) (Microsoft Learn)
+- [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) (Microsoft Learn)
+- [About VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) (Microsoft Learn)
+- [Network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview) (Microsoft Learn)
+
+---
+
 <a id="scen-07"></a>
 ## At 10:00 on a Monday, users across several offices can't open SharePoint or Teams files, but email works. What do you do?
 
@@ -435,5 +572,50 @@ Microsoft Defender for Endpoint, including Plan 1, supports device isolation as 
 - [Overview of endpoint detection and response](https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response) (Microsoft Learn)
 - [Investigate devices in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines) (Microsoft Learn)
 - [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST)
+
+---
+
+<a id="scen-11"></a>
+## A privileged account may be compromised. What is your initial response?
+
+**Level:** Senior  
+**What they're testing:** Identity security containment and evidence preservation.
+
+### Key points the interviewer listens for
+
+- Activate incident process and confirm severity
+- Restrict account and revoke sessions using approved procedure
+- Preserve sign-in, audit and endpoint evidence
+- Check role changes, app consent, mailbox rules and lateral movement
+- Coordinate recovery and credential rotation
+
+### Model answer
+
+> I would activate the security incident process and confirm who is leading the response. I would contain the identity according to the approved procedure, which may include restricting the account, revoking sessions and resetting credentials. I would preserve sign-in and audit logs, endpoint telemetry and relevant application evidence. I would inspect role assignments, PIM activations, app consents, mailbox rules and authentication changes, then coordinate recovery before restoring access.
+
+### Explain it like I'm 10
+
+If someone may have copied the master key, secure the building, record who entered and replace the compromised key only after you know which doors it opened.
+
+### In practice
+
+Contain, investigate scope, eradicate persistence and recover. Maintain an evidence trail.
+
+### Common mistakes
+
+- Only resetting the password and assuming the incident is over
+- Deleting logs or wiping a device before evidence is captured
+
+### Likely follow-up questions
+
+- What persistence mechanisms would you review in Microsoft 365?
+- When would you isolate an endpoint?
+
+### Sources
+
+- [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST)
+- [Sign-in logs in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins) (Microsoft Learn)
+- [Investigate devices in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines) (Microsoft Learn)
+- [What is Microsoft Entra Privileged Identity Management?](https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure) (Microsoft Learn)
 
 ---

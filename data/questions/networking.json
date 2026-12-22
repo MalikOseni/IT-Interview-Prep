@@ -4,77 +4,288 @@
     "level": 1,
     "question": "A laptop says 'No internet' and has a 169.254.x.x address, while the user's phone works fine. What's going on?",
     "tests": "Basic IP addressing and DHCP diagnosis.",
-    "keyPoints": ["169.254 is a link-local address: DHCP gave no answer", "The device can't reach beyond its own link", "Check cable, Wi-Fi network, port", "ipconfig /release and /renew", "Others affected: DHCP server or scope exhausted", "Only this laptop: driver, port, VLAN"],
+    "keyPoints": [
+      "169.254 is a link-local address: DHCP gave no answer",
+      "The device can't reach beyond its own link",
+      "Check cable, Wi-Fi network, port",
+      "ipconfig /release and /renew",
+      "Others affected: DHCP server or scope exhausted",
+      "Only this laptop: driver, port, VLAN"
+    ],
     "answer": "A 169.254 address means the laptop didn't get an address from DHCP, so Windows assigned itself a link-local one. It can't reach anything beyond its local link.\n\nI'd check the basics first: the cable, the Wi-Fi network it's joined, or the wall port. Then I'd run ipconfig /release and ipconfig /renew.\n\nIf it still fails, I check whether other people on the same network have the same problem. If they do, the DHCP server may be down or the scope may have run out of addresses. If it's only this laptop, I look at the network driver, the switch port or VLAN, or try another connection.\n\nSince the phone works, the internet itself is fine, so I'd focus on the laptop and the local network.",
     "eli10": "When you join a new class, the teacher normally gives you a desk number. If the teacher doesn't answer, you just sit anywhere and write your own number on a sticky note. You're in the room, but nobody knows where to send your post.",
     "inPractice": "The 169.254.0.0/16 range is reserved for IPv4 link-local addressing, which a device uses when no address is assigned by DHCP. Knowing the DHCP process (discover, offer, request, acknowledge) helps explain where it broke.",
-    "pitfalls": ["Blaming the internet connection", "Not checking whether others are affected"],
-    "followUps": ["What are the four DHCP steps?", "How would you check a DHCP scope?"],
-    "sources": ["rfc3927", "rfc2131", "ipconfig"]
+    "pitfalls": [
+      "Blaming the internet connection",
+      "Not checking whether others are affected"
+    ],
+    "followUps": [
+      "What are the four DHCP steps?",
+      "How would you check a DHCP scope?"
+    ],
+    "sources": [
+      "rfc3927",
+      "rfc2131",
+      "ipconfig"
+    ]
   },
   {
     "id": "net-02",
     "level": 1,
     "question": "Users can reach websites by IP address but not by name. Walk me through it.",
     "tests": "DNS troubleshooting.",
-    "keyPoints": ["It's a DNS problem", "nslookup to test resolution and see which server answers", "ipconfig /all to see configured DNS servers", "Flush the DNS cache", "Is the DNS server up and reachable", "Check DHCP options, hosts file, VPN, recent changes"],
+    "keyPoints": [
+      "It's a DNS problem",
+      "nslookup to test resolution and see which server answers",
+      "ipconfig /all to see configured DNS servers",
+      "Flush the DNS cache",
+      "Is the DNS server up and reachable",
+      "Check DHCP options, hosts file, VPN, recent changes"
+    ],
     "answer": "If IP addresses work but names don't, it's DNS.\n\nI'd run nslookup for a website to see whether it resolves and which DNS server answers. ipconfig /all shows which DNS servers the device is using, which tells me whether DHCP is handing out the wrong ones.\n\nI'd flush the DNS cache and test again. If it affects everyone, I check the DNS server itself, whether it's up, reachable and forwarding correctly, and ask what changed recently, like a firewall or DHCP change. If it's one device, it could be a hosts file entry, a VPN, or a manually set DNS server.",
     "eli10": "DNS is the phone book of the internet. You know your friend's name but not their number. If the phone book is missing, you can still call them if you happen to know the number by heart, which is what typing the IP address is like.",
     "inPractice": "The Domain Name System turns names into addresses. nslookup is the standard Windows tool for querying DNS, and ipconfig /all and ipconfig /flushdns show and clear the client's DNS configuration and cache.",
-    "pitfalls": ["Restarting the router without checking which DNS server is configured", "Forgetting the hosts file"],
-    "followUps": ["What's the difference between an A record and a CNAME?", "What is DNS TTL?"],
-    "sources": ["rfc1034", "nslookup", "ipconfig"]
+    "pitfalls": [
+      "Restarting the router without checking which DNS server is configured",
+      "Forgetting the hosts file"
+    ],
+    "followUps": [
+      "What's the difference between an A record and a CNAME?",
+      "What is DNS TTL?"
+    ],
+    "sources": [
+      "rfc1034",
+      "nslookup",
+      "ipconfig"
+    ]
   },
   {
     "id": "net-03",
     "level": 1,
     "question": "Explain how DHCP gives a device its IP address.",
     "tests": "Networking fundamentals explained clearly.",
-    "keyPoints": ["Discover: the client broadcasts asking for an address", "Offer: a server offers an address", "Request: the client asks for that address", "Acknowledge: the server confirms, with lease time and options", "Options include gateway and DNS servers", "Leases renew before they expire"],
+    "keyPoints": [
+      "Discover: the client broadcasts asking for an address",
+      "Offer: a server offers an address",
+      "Request: the client asks for that address",
+      "Acknowledge: the server confirms, with lease time and options",
+      "Options include gateway and DNS servers",
+      "Leases renew before they expire"
+    ],
     "answer": "DHCP works in four steps, often called DORA. The device broadcasts a Discover message asking for an address. A DHCP server replies with an Offer. The device sends a Request for that offered address, and the server confirms with an Acknowledge.\n\nAlong with the address, the server sends options such as the default gateway, DNS servers and the lease length. The device renews the lease before it runs out.\n\nIn troubleshooting, knowing these steps tells you where it broke. No offer usually means the server is down, the scope is full, or the broadcast isn't reaching the server, for example because a DHCP relay isn't configured on that VLAN.",
     "eli10": "You walk into a hotel and shout 'I need a room!' (discover). Reception says 'You can have room 12' (offer). You say 'Yes please, room 12' (request). Reception says 'Done, here's your key for three nights, and the restaurant is on floor 2' (acknowledge).",
     "inPractice": "DHCP is defined in RFC 2131. Interviewers often follow up by asking what happens when the server doesn't respond, which links to link-local 169.254 addresses.",
-    "pitfalls": ["Forgetting that DHCP also hands out DNS and gateway", "Not mentioning relays across VLANs"],
-    "followUps": ["What is a DHCP reservation?", "What is a DHCP relay or IP helper?"],
-    "sources": ["rfc2131"]
+    "pitfalls": [
+      "Forgetting that DHCP also hands out DNS and gateway",
+      "Not mentioning relays across VLANs"
+    ],
+    "followUps": [
+      "What is a DHCP reservation?",
+      "What is a DHCP relay or IP helper?"
+    ],
+    "sources": [
+      "rfc2131"
+    ]
   },
   {
     "id": "net-04",
     "level": 1,
     "question": "What happens when you type a website address into a browser and press Enter?",
     "tests": "End-to-end fundamentals and the ability to link them to troubleshooting.",
-    "keyPoints": ["DNS resolves the name to an IP address", "TCP connection to the server", "TLS handshake for HTTPS, certificate check", "HTTP request and response", "Browser renders the page and loads other resources", "Each step maps to a type of fault"],
+    "keyPoints": [
+      "DNS resolves the name to an IP address",
+      "TCP connection to the server",
+      "TLS handshake for HTTPS, certificate check",
+      "HTTP request and response",
+      "Browser renders the page and loads other resources",
+      "Each step maps to a type of fault"
+    ],
     "answer": "First the browser needs the IP address, so it checks its cache, then the operating system, then asks a DNS server, which resolves the name.\n\nWith the IP address, it opens a TCP connection to the server, usually on port 443. Because it's HTTPS, there's a TLS handshake where the server proves its identity with a certificate and they agree on encryption.\n\nThe browser then sends an HTTP request, the server sends back a response with the page, and the browser renders it, fetching images, scripts and stylesheets as it goes.\n\nIn support, knowing these steps tells you where to look. A name not resolving is DNS, a certificate warning is TLS, and a 500 error is the server.",
     "eli10": "You want to visit a friend. You look up their address in the phone book (DNS), walk to their door and knock (TCP), they check it's really you through the peephole and you agree a secret handshake (TLS), you ask 'can I come in?' and they let you in (HTTP), and then you look around their house (the page loading).",
     "inPractice": "TCP, TLS 1.3 and HTTP semantics are defined in IETF RFCs 9293, 8446 and 9110. Linking each stage to a symptom is what makes this answer useful in a support interview.",
-    "pitfalls": ["Going so deep you lose the interviewer", "Not tying it back to troubleshooting"],
-    "followUps": ["What's the difference between HTTP and HTTPS?", "Where would a proxy fit in?"],
-    "sources": ["rfc1034", "rfc9293", "rfc8446", "rfc9110"]
+    "pitfalls": [
+      "Going so deep you lose the interviewer",
+      "Not tying it back to troubleshooting"
+    ],
+    "followUps": [
+      "What's the difference between HTTP and HTTPS?",
+      "Where would a proxy fit in?"
+    ],
+    "sources": [
+      "rfc1034",
+      "rfc9293",
+      "rfc8446",
+      "rfc9110"
+    ]
   },
   {
     "id": "net-05",
     "level": 2,
     "question": "A user's VPN connects, but they can't reach the file server. How do you troubleshoot?",
     "tests": "Separating name resolution, connectivity and permissions.",
-    "keyPoints": ["Three questions: resolve, reach, permitted", "Internal DNS over the VPN", "Test-NetConnection to port 445", "Routes and split tunnelling", "Firewall rules for the VPN range", "Check other VPN users"],
+    "keyPoints": [
+      "Three questions: resolve, reach, permitted",
+      "Internal DNS over the VPN",
+      "Test-NetConnection to port 445",
+      "Routes and split tunnelling",
+      "Firewall rules for the VPN range",
+      "Check other VPN users"
+    ],
     "answer": "I split it into three questions: can they resolve the name, can they reach the server, and do they have permission.\n\nFirst, name resolution. Internal DNS often isn't pushed properly over the VPN, so I'd check with nslookup. Then reachability, with ping and Test-NetConnection to the server on port 445. If that fails, I look at the VPN routes or split tunnelling, and firewall rules for the VPN address range.\n\nIf they can reach it but get access denied, it's permissions, not the network.\n\nI'd also check whether other VPN users have the same problem, which tells me whether it's this user or the VPN configuration.",
     "eli10": "You've got through the school gate (VPN connected) but can't get into the library. Either you don't know where the library is (name), the corridor to it is blocked (network), or the librarian won't let you in (permission). You check each one in turn.",
     "inPractice": "Test-NetConnection shows whether a TCP port on a remote host is reachable, which quickly separates a network block from a permissions problem.",
-    "pitfalls": ["Assuming 'connected' means everything is reachable", "Treating access denied as a network fault"],
-    "followUps": ["What's split tunnelling and why use it?", "How would you check the routes on the client?"],
-    "sources": ["test-netconnection", "nslookup"]
+    "pitfalls": [
+      "Assuming 'connected' means everything is reachable",
+      "Treating access denied as a network fault"
+    ],
+    "followUps": [
+      "What's split tunnelling and why use it?",
+      "How would you check the routes on the client?"
+    ],
+    "sources": [
+      "test-netconnection",
+      "nslookup"
+    ]
   },
   {
     "id": "net-06",
     "level": 2,
     "question": "One user says 'the network is slow'. How do you narrow it down?",
     "tests": "Scoping vague complaints into testable facts.",
-    "keyPoints": ["Clarify: which app, since when, all the time or certain times", "One user or many", "Wired versus Wi-Fi, location", "Test the basics: ipconfig, ping gateway, DNS, Test-NetConnection to the app", "Compare with a known good device", "Check for changes and heavy usage"],
+    "keyPoints": [
+      "Clarify: which app, since when, all the time or certain times",
+      "One user or many",
+      "Wired versus Wi-Fi, location",
+      "Test the basics: ipconfig, ping gateway, DNS, Test-NetConnection to the app",
+      "Compare with a known good device",
+      "Check for changes and heavy usage"
+    ],
     "answer": "'Slow' could mean many things, so I start by asking which app, since when, and whether it's all the time or only at certain times.\n\nThen I scope it. If it's one user, I compare wired versus Wi-Fi and their location, and test from a known good device in the same spot. If many people in one area are affected, I look at the switch, the access point or the internet link.\n\nOn the device I check ipconfig for the right network and DNS, ping the gateway for latency and loss, and use Test-NetConnection to the specific app's server and port. That tells me whether it's the local network, DNS, the path to the app, or the app itself.\n\nI'd also ask what changed recently and check for heavy usage, like large uploads or backups running during the day.",
     "eli10": "If someone says 'my bike is slow', you ask: is it slow uphill, all the time, or only since you fixed the brakes? Then you try another bike on the same road. If that's slow too, it's the road. If not, it's the bike.",
     "inPractice": "Most 'slow network' tickets turn out to be one specific app, one location or one change. Showing that you turn a vague complaint into measurable tests is the point of the question.",
-    "pitfalls": ["Running a speed test and stopping there", "Not asking which application is slow"],
-    "followUps": ["How would you tell Wi-Fi interference from a bandwidth problem?", "What tools would you use for a wider network issue?"],
-    "sources": ["ipconfig", "test-netconnection"]
+    "pitfalls": [
+      "Running a speed test and stopping there",
+      "Not asking which application is slow"
+    ],
+    "followUps": [
+      "How would you tell Wi-Fi interference from a bandwidth problem?",
+      "What tools would you use for a wider network issue?"
+    ],
+    "sources": [
+      "ipconfig",
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "net-07",
+    "level": 1,
+    "question": "How do subnet masks and default gateways affect connectivity?",
+    "tests": "IP addressing and local versus remote traffic.",
+    "keyPoints": [
+      "Subnet mask/prefix identifies the local network range",
+      "Local traffic is sent directly on the network",
+      "Remote traffic is sent to the default gateway",
+      "Incorrect mask or gateway causes partial connectivity"
+    ],
+    "answer": "The IP address identifies a device, while the subnet mask tells it which addresses are local. When the destination is local, the device sends traffic directly. When it is outside its subnet, the device sends traffic to the default gateway so a router can forward it. A wrong mask can cause it to misidentify local and remote addresses.",
+    "eli10": "The subnet is like your street. You can walk to nearby houses directly, but you need the main road to reach another town.",
+    "inPractice": "Use ipconfig or ip addr to inspect configuration, then verify routes and test local and remote destinations.",
+    "pitfalls": [
+      "Saying the gateway is the DNS server",
+      "Assuming an IP address proves end-to-end connectivity"
+    ],
+    "followUps": [
+      "What does a /24 prefix mean?",
+      "What if two devices share an IP address?"
+    ],
+    "sources": [
+      "ipconfig",
+      "test-netconnection",
+      "rfc2131"
+    ]
+  },
+  {
+    "id": "net-08",
+    "level": 2,
+    "question": "A user connects to VPN but cannot access internal applications. How do you troubleshoot?",
+    "tests": "VPN tunnel, routes, DNS and access policy diagnosis.",
+    "keyPoints": [
+      "Inspect assigned IP, DNS servers and route table",
+      "Check split-tunnel routes and internal DNS suffix",
+      "Test hostname resolution and required TCP port separately",
+      "Check firewall and application listener"
+    ],
+    "answer": "I would confirm the VPN is connected and inspect the assigned IP, DNS servers and routes. A connected tunnel does not prove that the correct internal routes or DNS settings are present. I would test an internal hostname and its IP separately, then test the required port with Test-NetConnection. If the IP works but the name does not, I would focus on internal DNS. If neither works, I would check routes, firewall rules and the server listener.",
+    "eli10": "The tunnel may be open, but the road signs or route to the destination can still be wrong.",
+    "inPractice": "Separate tunnel connectivity, routing, DNS, firewall and application health into different tests.",
+    "pitfalls": [
+      "Treating a connected VPN icon as proof of end-to-end access",
+      "Changing several settings before isolating the failing layer"
+    ],
+    "followUps": [
+      "What is split tunnelling?",
+      "How would you identify a route conflict?"
+    ],
+    "sources": [
+      "test-netconnection",
+      "ipconfig",
+      "dns-client-troubleshooting",
+      "azure-vpn"
+    ]
+  },
+  {
+    "id": "net-09",
+    "level": 2,
+    "question": "A new office cannot obtain IP addresses, while existing devices still work. What might be wrong?",
+    "tests": "DHCP scope, relay and address allocation diagnosis.",
+    "keyPoints": [
+      "Check scope utilisation and free leases",
+      "Verify DHCP relay/IP helper on routed VLANs",
+      "Check server authorisation and failover state",
+      "Inspect VLAN tagging and helper configuration"
+    ],
+    "answer": "I would compare a new device on the affected VLAN with an existing working device. The scope may be exhausted, a new VLAN may lack a DHCP relay/IP helper, or the lease process may fail only on that subnet. I would inspect scope utilisation, DHCP service and failover state, server authorisation and relay configuration. I would use DHCP logs or a packet capture to check Discover, Offer, Request and Acknowledge messages.",
+    "eli10": "The office already has people with desks, but the receptionist is not assigning desks to new arrivals. Check the desk list and the route from the new floor to reception.",
+    "inPractice": "DHCP relay is needed when clients and the DHCP server are on different subnets.",
+    "pitfalls": [
+      "Restarting DHCP before checking scope exhaustion or relay",
+      "Creating an overlapping scope"
+    ],
+    "followUps": [
+      "What are the four DHCP exchange messages?",
+      "What does DHCP failover protect against?"
+    ],
+    "sources": [
+      "rfc2131"
+    ]
+  },
+  {
+    "id": "net-10",
+    "level": 3,
+    "question": "How would you design private connectivity between on-premises and Azure?",
+    "tests": "Hybrid cloud networking architecture.",
+    "keyPoints": [
+      "Avoid overlapping IP address spaces",
+      "Choose VPN Gateway or ExpressRoute based on requirements",
+      "Define routes, DNS and segmentation",
+      "Use NSGs for scoped network filtering",
+      "Monitor tunnel health and failover"
+    ],
+    "answer": "I would establish requirements for bandwidth, latency, availability, recovery and data sensitivity. I would confirm address spaces do not overlap, then select VPN Gateway or ExpressRoute based on connectivity and performance needs. I would define routes, DNS forwarding and segmentation, apply narrowly scoped NSG rules, monitor tunnel health and test failover.",
+    "eli10": "It is like building a private road between the office and a new campus, with gates and traffic rules at each entrance.",
+    "inPractice": "A successful tunnel is only one part of the design. Addressing, routes, DNS, security and monitoring must work together.",
+    "pitfalls": [
+      "Ignoring overlapping CIDR ranges",
+      "Using broad NSG allow rules"
+    ],
+    "followUps": [
+      "What is the role of a hub VNet?",
+      "How do NSGs differ from Azure Firewall?"
+    ],
+    "sources": [
+      "azure-vnet",
+      "azure-vpn",
+      "azure-nsg"
+    ]
   }
 ]

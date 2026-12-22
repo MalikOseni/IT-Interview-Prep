@@ -19,25 +19,25 @@
       "key": "scen",
       "file": "scenario.json",
       "name": "Scenarios",
-      "description": "Triage, incidents and real-world situations."
+      "description": "Structured troubleshooting, incident response, change control and enterprise service scenarios."
     },
     {
       "key": "id",
       "file": "identity.json",
       "name": "Identity and security",
-      "description": "Entra ID, Conditional Access, MFA, PIM and governance."
+      "description": "Entra ID, Conditional Access, authentication, SSO, identity lifecycle and privileged access."
     },
     {
       "key": "end",
       "file": "endpoint.json",
       "name": "Endpoint and devices",
-      "description": "Intune, Autopilot, Windows, macOS and mobile."
+      "description": "Intune, Autopilot, ESP, app delivery, compliance, Defender and endpoint security."
     },
     {
       "key": "m365",
       "file": "m365.json",
       "name": "Microsoft 365",
-      "description": "Exchange Online, SharePoint, Purview and VDI profiles."
+      "description": "Exchange Online, Teams, SharePoint, OneDrive, Purview and tenant operations."
     },
     {
       "key": "dns",
@@ -49,13 +49,13 @@
       "key": "net",
       "file": "networking.json",
       "name": "Networking",
-      "description": "DHCP, DNS, VPN and core protocols."
+      "description": "IP addressing, DHCP, DNS, routing, VPN, firewalls and Azure hybrid networking."
     },
     {
       "key": "lin",
       "file": "linux-automation.json",
       "name": "Linux and automation",
-      "description": "Linux troubleshooting, scripting and safe automation."
+      "description": "Linux troubleshooting, systemd, logs, permissions, cron, PowerShell and safe automation."
     },
     {
       "key": "beh",
@@ -94,6 +94,54 @@
       "file": "dns-security.json",
       "name": "DNS security and hybrid cloud",
       "description": "DNSSEC, DoH, resolver security, DNS tunnelling, Azure Private DNS and hybrid resolution."
+    },
+    {
+      "key": "identity",
+      "file": "identity.json",
+      "name": "Identity and Entra ID",
+      "description": "Sign-in troubleshooting, Conditional Access, authentication, SSO, lifecycle and privileged access."
+    },
+    {
+      "key": "endpoint",
+      "file": "endpoint.json",
+      "name": "Endpoint management and Intune",
+      "description": "Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security."
+    },
+    {
+      "key": "m365",
+      "file": "m365.json",
+      "name": "Microsoft 365 administration",
+      "description": "Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview."
+    },
+    {
+      "key": "infrastructure",
+      "file": "infrastructure.json",
+      "name": "Infrastructure, networking and automation",
+      "description": "DHCP, VPN, Azure networking, Linux operations, PowerShell and Terraform."
+    },
+    {
+      "key": "identity",
+      "file": "identity.json",
+      "name": "Identity and Entra ID",
+      "description": "Sign-in troubleshooting, Conditional Access, authentication, SSO and lifecycle."
+    },
+    {
+      "key": "endpoint",
+      "file": "endpoint.json",
+      "name": "Endpoint management and Intune",
+      "description": "Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security."
+    },
+    {
+      "key": "m365",
+      "file": "m365.json",
+      "name": "Microsoft 365 administration",
+      "description": "Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview."
+    },
+    {
+      "key": "infrastructure",
+      "file": "infrastructure.json",
+      "name": "Infrastructure, networking and automation",
+      "description": "DHCP, VPN, Azure networking, Linux, PowerShell and Terraform."
     }
   ]
 }

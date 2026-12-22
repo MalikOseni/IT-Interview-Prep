@@ -11,8 +11,9 @@ Tell me about a time. Example stories to adapt.
 | 3 | Practitioner | [Tell me about a time you made a mistake at work.](#beh-03) |
 | 4 | Practitioner | [Tell me about a recurring problem you solved properly, rather than just patching it each time.](#beh-04) |
 | 5 | Practitioner | [Tell me about a time you handled an outage under pressure.](#beh-05) |
-| 6 | Senior | [Tell me about a time you dealt with a difficult senior stakeholder.](#beh-06) |
-| 7 | Senior | [Tell me about a time you disagreed with a colleague or manager.](#beh-07) |
+| 6 | Practitioner | [Tell me about a technical change or migration you helped deliver. How did you keep it safe?](#beh-08) |
+| 7 | Senior | [Tell me about a time you dealt with a difficult senior stakeholder.](#beh-06) |
+| 8 | Senior | [Tell me about a time you disagreed with a colleague or manager.](#beh-07) |
 
 <a id="beh-01"></a>
 ## Tell me about yourself.
@@ -236,6 +237,44 @@ Interviewers listen for calm sequencing (scope, restore, verify, communicate) an
 
 - What would you have done if you couldn't fix it in time?
 - How did you communicate with non-technical staff?
+
+---
+
+<a id="beh-08"></a>
+## Tell me about a technical change or migration you helped deliver. How did you keep it safe?
+
+**Level:** Practitioner  
+**What they're testing:** Ownership, planning and delivery under operational constraints.
+
+### Key points the interviewer listens for
+
+- State the business problem and your specific responsibility
+- Explain discovery, dependencies and stakeholder input
+- Describe pilot, change window, communication and rollback
+- Give a truthful measurable result
+- Explain what you learned
+
+### Model answer
+
+> I would choose a real migration or platform change and explain why it was needed, what I personally owned and which teams depended on it. I would describe how I inventoried users, devices or services, tested a representative pilot, agreed a change window and communicated the impact. I would explain the rollback plan and how I validated the result. I would finish with an honest outcome and one lesson I would carry into the next rollout.
+
+### Explain it like I'm 10
+
+A good story is not just that the move happened. It explains how you helped people cross the bridge without losing their work.
+
+### In practice
+
+Use a real example and separate your contribution from the wider team's work.
+
+### Common mistakes
+
+- Claiming ownership of work you only observed
+- Giving no evidence of testing or risk management
+
+### Likely follow-up questions
+
+- What would you do differently now?
+- How did you handle a stakeholder who disagreed?
 
 ---
 

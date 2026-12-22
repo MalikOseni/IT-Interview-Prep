@@ -1,0 +1,154 @@
+[
+  {
+    "id": "endpoint-q01",
+    "level": 1,
+    "area": "Autopilot",
+    "type": "single",
+    "question": "Which service normally manages a Windows Autopilot-enrolled endpoint after enrollment?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Microsoft Intune",
+        "feedback": "Correct. Autopilot provisions the device and Intune applies policies, apps and compliance settings."
+      },
+      {
+        "value": "B",
+        "label": "Exchange Online",
+        "feedback": "Not quite. Autopilot provisions the device and Intune applies policies, apps and compliance settings."
+      },
+      {
+        "value": "C",
+        "label": "Azure DNS",
+        "feedback": "Not quite. Autopilot provisions the device and Intune applies policies, apps and compliance settings."
+      },
+      {
+        "value": "D",
+        "label": "Microsoft Purview",
+        "feedback": "Not quite. Autopilot provisions the device and Intune applies policies, apps and compliance settings."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think of the cloud endpoint management platform.",
+    "explanation": "Autopilot provisions the device and Intune applies policies, apps and compliance settings.",
+    "sources": [
+      "intune-autopilot",
+      "esp-setup"
+    ]
+  },
+  {
+    "id": "endpoint-q02",
+    "level": 2,
+    "area": "ESP",
+    "type": "single",
+    "question": "Which log is especially useful for diagnosing Win32 app installation during ESP?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Intune Management Extension logs",
+        "feedback": "Correct. IME logs help diagnose app installation, detection, dependency and return-code failures."
+      },
+      {
+        "value": "B",
+        "label": "Browser history",
+        "feedback": "Not quite. IME logs help diagnose app installation, detection, dependency and return-code failures."
+      },
+      {
+        "value": "C",
+        "label": "DHCP lease file",
+        "feedback": "Not quite. IME logs help diagnose app installation, detection, dependency and return-code failures."
+      },
+      {
+        "value": "D",
+        "label": "Outlook profile log",
+        "feedback": "Not quite. IME logs help diagnose app installation, detection, dependency and return-code failures."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It records Win32 app processing.",
+    "explanation": "IME logs help diagnose app installation, detection, dependency and return-code failures.",
+    "sources": [
+      "esp-troubleshoot",
+      "win32-flow"
+    ]
+  },
+  {
+    "id": "endpoint-q03",
+    "level": 1,
+    "area": "Compliance",
+    "type": "single",
+    "question": "What is the main role of an Intune compliance policy?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Evaluate whether device meets defined requirements",
+        "feedback": "Correct. Compliance policies evaluate conditions and can feed compliance state to Conditional Access."
+      },
+      {
+        "value": "B",
+        "label": "Install every app",
+        "feedback": "Not quite. Compliance policies evaluate conditions and can feed compliance state to Conditional Access."
+      },
+      {
+        "value": "C",
+        "label": "Create mailboxes",
+        "feedback": "Not quite. Compliance policies evaluate conditions and can feed compliance state to Conditional Access."
+      },
+      {
+        "value": "D",
+        "label": "Configure DNS delegation",
+        "feedback": "Not quite. Compliance policies evaluate conditions and can feed compliance state to Conditional Access."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It evaluates device state.",
+    "explanation": "Compliance policies evaluate conditions and can feed compliance state to Conditional Access.",
+    "sources": [
+      "compliance",
+      "compliance-create"
+    ]
+  },
+  {
+    "id": "endpoint-q04",
+    "level": 2,
+    "area": "App deployment",
+    "type": "single",
+    "question": "Which setting can make a completed Win32 install appear to have failed?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Incorrect detection rule",
+        "feedback": "Correct. A faulty detection rule can make a successful installation appear unsuccessful."
+      },
+      {
+        "value": "B",
+        "label": "Wallpaper setting",
+        "feedback": "Not quite. A faulty detection rule can make a successful installation appear unsuccessful."
+      },
+      {
+        "value": "C",
+        "label": "DNS PTR record",
+        "feedback": "Not quite. A faulty detection rule can make a successful installation appear unsuccessful."
+      },
+      {
+        "value": "D",
+        "label": "Shared mailbox quota",
+        "feedback": "Not quite. A faulty detection rule can make a successful installation appear unsuccessful."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The platform must detect the installed result.",
+    "explanation": "A faulty detection rule can make a successful installation appear unsuccessful.",
+    "sources": [
+      "win32-add",
+      "win32-flow"
+    ]
+  }
+]
