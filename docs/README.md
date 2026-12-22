@@ -22,10 +22,6 @@
 - [Endpoint management and Intune](../site/quiz.html?set=endpoint) (4 questions): Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security.
 - [Microsoft 365 administration](../site/quiz.html?set=m365) (4 questions): Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview.
 - [Infrastructure, networking and automation](../site/quiz.html?set=infrastructure) (4 questions): DHCP, VPN, Azure networking, Linux operations, PowerShell and Terraform.
-- [Identity and Entra ID](../site/quiz.html?set=identity) (4 questions): Sign-in troubleshooting, Conditional Access, authentication, SSO and lifecycle.
-- [Endpoint management and Intune](../site/quiz.html?set=endpoint) (4 questions): Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security.
-- [Microsoft 365 administration](../site/quiz.html?set=m365) (4 questions): Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview.
-- [Infrastructure, networking and automation](../site/quiz.html?set=infrastructure) (4 questions): DHCP, VPN, Azure networking, Linux, PowerShell and Terraform.
 
 ## Hands-on labs
 

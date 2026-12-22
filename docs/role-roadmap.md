@@ -18,10 +18,41 @@ Examples reviewed during this update:
 
 - [Vision Healthcare: Modern Workplace Engineer](https://www.qarera.com/job/3404103) (Haarlem, posted 10 December 2026) describes ownership of Microsoft 365, Entra ID, Intune, SharePoint, Autopilot and Defender for an international multi-country business.
 - [OGD: Modern Workplace Engineer](https://magnet.me/nl-NL/vacature/1121387/modern-workplace-engineer) (Amsterdam, posted 3 December 2026) highlights Intune, Microsoft 365, Entra ID, Azure Virtual Desktop, complex troubleshooting and PowerShell automation. The vacancy lists fluent Dutch and English.
-- [Pearson & Partners: Microsoft 365 Modern Workplace Engineer](https://pearsonpartners.nl/en/vacature/microsoft-365-modern-workplace-engineer-intune-entra-id/) (Utrecht) lists Microsoft 365, Intune, Entra ID, Teams, Exchange Online, Conditional Access and endpoint security. It asks for fluent Dutch and English.
 - [Retina: IT Systems & Cloud Engineer](https://www.retina-bv.nl/it-systems-cloud-engineer/) combines Microsoft 365, Azure, Entra ID, Intune, workstations, networks, VPN, DNS and DHCP. It advertises a 32-hour option.
 - [Accenture: Azure Cloud Engineer/Architect](https://accenture.wd103.myworkdayjobs.com/accenturecareers/job/Amsterdam/Azure-Cloud-Engineer-Architect_R00367619) asks for Azure landing zones, identity, networking, security, governance, monitoring, Terraform or Bicep, CI/CD and PowerShell or Python. English is mandatory and Dutch is strongly preferred.
 - [Add Value: English-speaking Platform Engineer](https://www.add-value.nl/vacatures/1776350812) is an example of a role explicitly stating Dutch is not required, with an IT operations foundation, Microsoft 365, Intune, Entra ID, scripting and basic networking.
+
+
+
+## Automation languages: what to learn first
+
+The best sequence for this target mix is **PowerShell first, Python second, Bash third**. Do not try to become equally advanced in all three at once.
+
+| Language | Priority | Best-fit roles | What to be able to build |
+|---|---|---|---|
+| PowerShell | First | Modern Workplace, Intune, Microsoft 365, Windows/Infrastructure, Entra/IAM and Azure administration | Microsoft Graph reports, device/compliance audits, licence and group checks, safe joiner/leaver workflows, Exchange and Intune administration |
+| Python | Second | Cloud/platform engineering, network automation, DevOps, API integration and security tooling | REST/Graph API integrations, Azure inventory and hygiene reports, network checks, data processing, reusable tools and automated tests |
+| Bash | Third | Linux, DevOps, containers, CI/CD and server operations | Service/log checks, cron jobs, file/process automation, SSH/curl/jq workflows and pipeline glue |
+
+### Why this order
+
+- **PowerShell gives the fastest return for Modern Workplace and Microsoft infrastructure roles.** The Dutch vacancies sampled for this roadmap repeatedly mention Windows, Intune, Microsoft 365, Entra ID, Microsoft Graph and operational scripting. One current English-speaking Platform Engineer listing explicitly accepts basic PowerShell, Bash or Python, so it does not demand that a junior applicant specialise in all three.
+- **Python opens the next layer of automation opportunities.** The sampled network automation vacancy at ING puts strong Python, APIs and orchestration at the centre of the role, with Bash and PowerShell as additional scripting options. Cloud engineering vacancies such as the Accenture Azure role accept PowerShell or Python alongside Terraform/Bicep and CI/CD.
+- **Bash is still important, but it is the supporting language for this path.** Learn enough to be confident on Ubuntu, containers and Linux runners. It is valuable across DevOps and platform jobs, but it is not the first language to prioritise for Entra/Intune/M365 work.
+
+### Practical automation portfolio
+
+Build these as small, version-controlled projects with a README, sample output and tests:
+
+1. **Microsoft 365 / Entra audit toolkit (PowerShell):** read-only reports for users, group membership, privileged role assignments, licence usage and stale devices using Microsoft Graph. Export CSV/JSON and document the minimum permissions.
+2. **Safe joiner/leaver workflow (PowerShell):** accept a validated request file, preview planned changes, use a `-WhatIf` or dry-run mode, log every action, handle partial failures and require approval before write operations. Demonstrate it only in a test tenant.
+3. **Azure inventory and hygiene reporter (Python):** use Azure APIs/SDKs to report resources, tags, public exposure indicators and estimated cost metadata. Report findings; do not automatically delete or modify resources.
+4. **Linux operations helper (Bash):** collect service state, recent journal errors, disk and memory usage, and basic network checks. Return a non-zero exit code when a monitored threshold is breached.
+5. **Engineering workflow:** put the scripts in Git, add Pester tests for PowerShell and pytest for Python, and use GitHub Actions to run linting and tests. Use Terraform or Bicep for infrastructure rather than trying to create cloud infrastructure with a long shell script.
+
+### A sensible learning split
+
+For the next 10-12 weeks, spend roughly 50% of scripting practice on PowerShell, 35% on Python and 15% on Bash. The aim is to become job-ready in PowerShell, independently productive in Python, and operationally comfortable in Bash. Rebalance when a specific vacancy clearly prioritises another language.
 
 ## Skill priority matrix
 

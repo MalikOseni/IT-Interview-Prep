@@ -438,7 +438,7 @@ Do not assume SSO automatically removes a SaaS account when an employee leaves.
 ### Sources
 
 - [Single sign-on in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on) (Microsoft Learn)
-- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/what-is-lifecycle-workflows) (Microsoft Learn)
+- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows) (Microsoft Learn)
 
 ---
 
@@ -479,7 +479,7 @@ Map downstream application dependencies. Disabling Entra alone may not disable a
 
 ### Sources
 
-- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/what-is-lifecycle-workflows) (Microsoft Learn)
+- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows) (Microsoft Learn)
 - [What is entitlement management?](https://learn.microsoft.com/entra/id-governance/entitlement-management-overview) (Microsoft Learn)
 
 ---

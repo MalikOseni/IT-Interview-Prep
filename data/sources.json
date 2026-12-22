@@ -532,7 +532,7 @@
   "entra-lifecycle": {
     "title": "Lifecycle workflows in Microsoft Entra ID",
     "publisher": "Microsoft Learn",
-    "url": "https://learn.microsoft.com/en-us/entra/id-governance/what-is-lifecycle-workflows"
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows"
   },
   "entra-reviews": {
     "title": "Access reviews in Microsoft Entra ID",
@@ -557,7 +557,7 @@
   "intune-baselines": {
     "title": "Security baselines in Microsoft Intune",
     "publisher": "Microsoft Learn",
-    "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines"
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview"
   },
   "windows-laps": {
     "title": "Windows LAPS overview",

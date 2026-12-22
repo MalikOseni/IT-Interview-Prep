@@ -433,7 +433,7 @@ Avoid overlapping policies that configure the same setting inconsistently. Compl
 
 ### Sources
 
-- [Security baselines in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/security-baselines) (Microsoft Learn)
+- [Security baselines in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview) (Microsoft Learn)
 - [Device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview) (Microsoft Learn)
 - [Create a device compliance policy in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy) (Microsoft Learn)
 

@@ -118,30 +118,6 @@
       "file": "infrastructure.json",
       "name": "Infrastructure, networking and automation",
       "description": "DHCP, VPN, Azure networking, Linux operations, PowerShell and Terraform."
-    },
-    {
-      "key": "identity",
-      "file": "identity.json",
-      "name": "Identity and Entra ID",
-      "description": "Sign-in troubleshooting, Conditional Access, authentication, SSO and lifecycle."
-    },
-    {
-      "key": "endpoint",
-      "file": "endpoint.json",
-      "name": "Endpoint management and Intune",
-      "description": "Autopilot, ESP, Win32 apps, compliance, update rings and endpoint security."
-    },
-    {
-      "key": "m365",
-      "file": "m365.json",
-      "name": "Microsoft 365 administration",
-      "description": "Service health, Exchange Online, Teams, SharePoint, OneDrive and Purview."
-    },
-    {
-      "key": "infrastructure",
-      "file": "infrastructure.json",
-      "name": "Infrastructure, networking and automation",
-      "description": "DHCP, VPN, Azure networking, Linux, PowerShell and Terraform."
     }
   ]
 }
