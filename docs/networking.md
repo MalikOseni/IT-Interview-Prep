@@ -1,6 +1,6 @@
 # Networking
 
-DHCP, DNS, VPN and core protocols.
+IP addressing, DHCP, DNS, routing, VPN, firewalls and Azure hybrid networking.
 
 [Back to all topics](README.md)
 
@@ -10,8 +10,12 @@ DHCP, DNS, VPN and core protocols.
 | 2 | Foundation | [Users can reach websites by IP address but not by name. Walk me through it.](#net-02) |
 | 3 | Foundation | [Explain how DHCP gives a device its IP address.](#net-03) |
 | 4 | Foundation | [What happens when you type a website address into a browser and press Enter?](#net-04) |
-| 5 | Practitioner | [A user's VPN connects, but they can't reach the file server. How do you troubleshoot?](#net-05) |
-| 6 | Practitioner | [One user says 'the network is slow'. How do you narrow it down?](#net-06) |
+| 5 | Foundation | [How do subnet masks and default gateways affect connectivity?](#net-07) |
+| 6 | Practitioner | [A user's VPN connects, but they can't reach the file server. How do you troubleshoot?](#net-05) |
+| 7 | Practitioner | [One user says 'the network is slow'. How do you narrow it down?](#net-06) |
+| 8 | Practitioner | [A user connects to VPN but cannot access internal applications. How do you troubleshoot?](#net-08) |
+| 9 | Practitioner | [A new office cannot obtain IP addresses, while existing devices still work. What might be wrong?](#net-09) |
+| 10 | Senior | [How would you design private connectivity between on-premises and Azure?](#net-10) |
 
 <a id="net-01"></a>
 ## A laptop says 'No internet' and has a 169.254.x.x address, while the user's phone works fine. What's going on?
@@ -212,6 +216,49 @@ TCP, TLS 1.3 and HTTP semantics are defined in IETF RFCs 9293, 8446 and 9110. Li
 
 ---
 
+<a id="net-07"></a>
+## How do subnet masks and default gateways affect connectivity?
+
+**Level:** Foundation  
+**What they're testing:** IP addressing and local versus remote traffic.
+
+### Key points the interviewer listens for
+
+- Subnet mask/prefix identifies the local network range
+- Local traffic is sent directly on the network
+- Remote traffic is sent to the default gateway
+- Incorrect mask or gateway causes partial connectivity
+
+### Model answer
+
+> The IP address identifies a device, while the subnet mask tells it which addresses are local. When the destination is local, the device sends traffic directly. When it is outside its subnet, the device sends traffic to the default gateway so a router can forward it. A wrong mask can cause it to misidentify local and remote addresses.
+
+### Explain it like I'm 10
+
+The subnet is like your street. You can walk to nearby houses directly, but you need the main road to reach another town.
+
+### In practice
+
+Use ipconfig or ip addr to inspect configuration, then verify routes and test local and remote destinations.
+
+### Common mistakes
+
+- Saying the gateway is the DNS server
+- Assuming an IP address proves end-to-end connectivity
+
+### Likely follow-up questions
+
+- What does a /24 prefix mean?
+- What if two devices share an IP address?
+
+### Sources
+
+- [ipconfig command reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig) (Microsoft Learn)
+- [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) (Microsoft Learn)
+- [RFC 2131: Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131) (IETF)
+
+---
+
 <a id="net-05"></a>
 ## A user's VPN connects, but they can't reach the file server. How do you troubleshoot?
 
@@ -309,5 +356,134 @@ Most 'slow network' tickets turn out to be one specific app, one location or one
 
 - [ipconfig command reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig) (Microsoft Learn)
 - [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) (Microsoft Learn)
+
+---
+
+<a id="net-08"></a>
+## A user connects to VPN but cannot access internal applications. How do you troubleshoot?
+
+**Level:** Practitioner  
+**What they're testing:** VPN tunnel, routes, DNS and access policy diagnosis.
+
+### Key points the interviewer listens for
+
+- Inspect assigned IP, DNS servers and route table
+- Check split-tunnel routes and internal DNS suffix
+- Test hostname resolution and required TCP port separately
+- Check firewall and application listener
+
+### Model answer
+
+> I would confirm the VPN is connected and inspect the assigned IP, DNS servers and routes. A connected tunnel does not prove that the correct internal routes or DNS settings are present. I would test an internal hostname and its IP separately, then test the required port with Test-NetConnection. If the IP works but the name does not, I would focus on internal DNS. If neither works, I would check routes, firewall rules and the server listener.
+
+### Explain it like I'm 10
+
+The tunnel may be open, but the road signs or route to the destination can still be wrong.
+
+### In practice
+
+Separate tunnel connectivity, routing, DNS, firewall and application health into different tests.
+
+### Common mistakes
+
+- Treating a connected VPN icon as proof of end-to-end access
+- Changing several settings before isolating the failing layer
+
+### Likely follow-up questions
+
+- What is split tunnelling?
+- How would you identify a route conflict?
+
+### Sources
+
+- [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) (Microsoft Learn)
+- [ipconfig command reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig) (Microsoft Learn)
+- [Troubleshoot DNS Client Name Resolution Issues](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues) (Microsoft Learn)
+- [About VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) (Microsoft Learn)
+
+---
+
+<a id="net-09"></a>
+## A new office cannot obtain IP addresses, while existing devices still work. What might be wrong?
+
+**Level:** Practitioner  
+**What they're testing:** DHCP scope, relay and address allocation diagnosis.
+
+### Key points the interviewer listens for
+
+- Check scope utilisation and free leases
+- Verify DHCP relay/IP helper on routed VLANs
+- Check server authorisation and failover state
+- Inspect VLAN tagging and helper configuration
+
+### Model answer
+
+> I would compare a new device on the affected VLAN with an existing working device. The scope may be exhausted, a new VLAN may lack a DHCP relay/IP helper, or the lease process may fail only on that subnet. I would inspect scope utilisation, DHCP service and failover state, server authorisation and relay configuration. I would use DHCP logs or a packet capture to check Discover, Offer, Request and Acknowledge messages.
+
+### Explain it like I'm 10
+
+The office already has people with desks, but the receptionist is not assigning desks to new arrivals. Check the desk list and the route from the new floor to reception.
+
+### In practice
+
+DHCP relay is needed when clients and the DHCP server are on different subnets.
+
+### Common mistakes
+
+- Restarting DHCP before checking scope exhaustion or relay
+- Creating an overlapping scope
+
+### Likely follow-up questions
+
+- What are the four DHCP exchange messages?
+- What does DHCP failover protect against?
+
+### Sources
+
+- [RFC 2131: Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131) (IETF)
+
+---
+
+<a id="net-10"></a>
+## How would you design private connectivity between on-premises and Azure?
+
+**Level:** Senior  
+**What they're testing:** Hybrid cloud networking architecture.
+
+### Key points the interviewer listens for
+
+- Avoid overlapping IP address spaces
+- Choose VPN Gateway or ExpressRoute based on requirements
+- Define routes, DNS and segmentation
+- Use NSGs for scoped network filtering
+- Monitor tunnel health and failover
+
+### Model answer
+
+> I would establish requirements for bandwidth, latency, availability, recovery and data sensitivity. I would confirm address spaces do not overlap, then select VPN Gateway or ExpressRoute based on connectivity and performance needs. I would define routes, DNS forwarding and segmentation, apply narrowly scoped NSG rules, monitor tunnel health and test failover.
+
+### Explain it like I'm 10
+
+It is like building a private road between the office and a new campus, with gates and traffic rules at each entrance.
+
+### In practice
+
+A successful tunnel is only one part of the design. Addressing, routes, DNS, security and monitoring must work together.
+
+### Common mistakes
+
+- Ignoring overlapping CIDR ranges
+- Using broad NSG allow rules
+
+### Likely follow-up questions
+
+- What is the role of a hub VNet?
+- How do NSGs differ from Azure Firewall?
+
+### Sources
+
+- [What is Azure Virtual Network?](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview) (Microsoft Learn)
+- [About VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) (Microsoft Learn)
+- [Network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview) (Microsoft Learn)
 
 ---

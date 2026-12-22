@@ -518,5 +518,110 @@
     "title": "Behavioral Detection of DNS Tunneling and Application Layer Abuse",
     "publisher": "MITRE ATT&CK",
     "url": "https://attack.mitre.org/detectionstrategies/DET0400/"
+  },
+  "entra-signinlogs": {
+    "title": "Sign-in logs in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins"
+  },
+  "entra-sso": {
+    "title": "Single sign-on in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on"
+  },
+  "entra-lifecycle": {
+    "title": "Lifecycle workflows in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows"
+  },
+  "entra-reviews": {
+    "title": "Access reviews in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+  },
+  "entra-auth-methods": {
+    "title": "Authentication methods in Microsoft Entra ID",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods"
+  },
+  "intune-autopilot": {
+    "title": "Windows Autopilot overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/autopilot/overview"
+  },
+  "intune-autopilot-troubleshoot": {
+    "title": "Troubleshoot Windows Autopilot",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/autopilot/troubleshooting"
+  },
+  "intune-baselines": {
+    "title": "Security baselines in Microsoft Intune",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview"
+  },
+  "windows-laps": {
+    "title": "Windows LAPS overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+  },
+  "sharepoint-sharing": {
+    "title": "Manage sharing settings for SharePoint and OneDrive",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off"
+  },
+  "onedrive-sync": {
+    "title": "Fix OneDrive sync problems",
+    "publisher": "Microsoft Support",
+    "url": "https://support.microsoft.com/en-us/office/fix-onedrive-sync-problems-0899b115-05f7-45ec-95b2-e4cc8c4670b2"
+  },
+  "purview-retention": {
+    "title": "Retention policies and retention labels",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/purview/retention"
+  },
+  "azure-vnet": {
+    "title": "What is Azure Virtual Network?",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
+  },
+  "azure-nsg": {
+    "title": "Network security groups",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+  },
+  "azure-vpn": {
+    "title": "About VPN Gateway",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways"
+  },
+  "azure-monitor": {
+    "title": "Azure Monitor overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+  },
+  "azure-rbac": {
+    "title": "Azure role-based access control",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+  },
+  "powershell-graph": {
+    "title": "Microsoft Graph PowerShell overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview"
+  },
+  "powershell-error": {
+    "title": "PowerShell try, catch and finally",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally"
+  },
+  "terraform-azurerm": {
+    "title": "AzureRM provider documentation",
+    "publisher": "HashiCorp Developer",
+    "url": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs"
+  },
+  "teams-admin": {
+    "title": "Manage Microsoft Teams",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/microsoftteams/manage-teams-overview"
   }
 }

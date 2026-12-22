@@ -9,9 +9,10 @@ Why us, why now, salary and closing questions.
 | 1 | Foundation | [Why do you want to work here?](#fit-01) |
 | 2 | Foundation | [Why are you leaving your current role?](#fit-02) |
 | 3 | Foundation | [Do you have any questions for us?](#fit-03) |
-| 4 | Practitioner | [What are your salary expectations?](#fit-04) |
-| 5 | Practitioner | [You seem overqualified for this role. Why should we hire you?](#fit-05) |
-| 6 | Practitioner | [Where do you see yourself in three to five years?](#fit-06) |
+| 4 | Foundation | [Why are you targeting Modern Workplace, Infrastructure or Cloud Operations roles?](#fit-07) |
+| 5 | Practitioner | [What are your salary expectations?](#fit-04) |
+| 6 | Practitioner | [You seem overqualified for this role. Why should we hire you?](#fit-05) |
+| 7 | Practitioner | [Where do you see yourself in three to five years?](#fit-06) |
 
 <a id="fit-01"></a>
 ## Why do you want to work here?
@@ -141,6 +142,44 @@ Write your questions down before the interview, and pick the ones that weren't a
 
 - Saying 'no, I think you covered everything'
 - Asking only about pay and perks in a first interview
+
+---
+
+<a id="fit-07"></a>
+## Why are you targeting Modern Workplace, Infrastructure or Cloud Operations roles?
+
+**Level:** Foundation  
+**What they're testing:** Career direction aligned to business needs.
+
+### Key points the interviewer listens for
+
+- Connect identity, endpoint and M365 experience to the role
+- Show interest in reliable and secure services
+- Mention automation and troubleshooting strengths
+- Explain the next technical capability you are developing
+- Tailor the answer to the vacancy
+
+### Model answer
+
+> I enjoy roles where identity, devices, cloud services and infrastructure come together to keep people productive and systems secure. My experience has given me a strong operational foundation across Microsoft environments, and I want to build on that in a role where I can own improvements as well as resolve incidents. I am particularly interested in automation, endpoint security and cloud operations because they reduce repetitive work and make services more consistent.
+
+### Explain it like I'm 10
+
+You enjoy keeping the whole workplace running, not just fixing one laptop at a time.
+
+### In practice
+
+Adapt the emphasis to the advert: a workplace role needs Intune and M365, while a cloud role needs Azure, networking and automation.
+
+### Common mistakes
+
+- Listing every technology without explaining your direction
+- Making the answer about what you want to learn only
+
+### Likely follow-up questions
+
+- Which part of this role could you own immediately?
+- What technical area are you developing next?
 
 ---
 

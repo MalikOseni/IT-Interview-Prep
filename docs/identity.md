@@ -1,6 +1,6 @@
 # Identity and security
 
-Entra ID, Conditional Access, MFA, PIM and governance.
+Entra ID, Conditional Access, authentication, SSO, identity lifecycle and privileged access.
 
 [Back to all topics](README.md)
 
@@ -12,8 +12,13 @@ Entra ID, Conditional Access, MFA, PIM and governance.
 | 4 | Practitioner | [A user's sign-in fails with AADSTS53000. What does it mean and what do you check?](#id-04) |
 | 5 | Practitioner | [What is a Temporary Access Pass, and when would you use one?](#id-05) |
 | 6 | Practitioner | [What are access packages in Entra ID, and how have you used or would you use them?](#id-06) |
-| 7 | Senior | [How would you design a baseline set of Conditional Access policies for a 400-person organisation?](#id-07) |
-| 8 | Senior | [What is Privileged Identity Management, and how would you roll it out alongside emergency access accounts?](#id-08) |
+| 7 | Practitioner | [A user receives repeated MFA prompts they did not initiate. What would you do?](#id-09) |
+| 8 | Practitioner | [A user can sign in to Microsoft 365 but is blocked from one enterprise application. How do you investigate?](#id-10) |
+| 9 | Practitioner | [What is the difference between SAML, OpenID Connect and SCIM in a SaaS integration?](#id-11) |
+| 10 | Practitioner | [How would you design a joiner, mover and leaver process across Entra ID and Microsoft 365?](#id-12) |
+| 11 | Senior | [How would you design a baseline set of Conditional Access policies for a 400-person organisation?](#id-07) |
+| 12 | Senior | [What is Privileged Identity Management, and how would you roll it out alongside emergency access accounts?](#id-08) |
+| 13 | Senior | [How would you secure privileged administrator access in a hybrid Microsoft environment?](#id-13) |
 
 <a id="id-01"></a>
 ## What is Conditional Access, in simple terms, and why do organisations use it?
@@ -308,6 +313,177 @@ Microsoft says access packages suit time-limited access, access that needs a man
 
 ---
 
+<a id="id-09"></a>
+## A user receives repeated MFA prompts they did not initiate. What would you do?
+
+**Level:** Practitioner  
+**What they're testing:** MFA fatigue and identity incident response.
+
+### Key points the interviewer listens for
+
+- Tell the user not to approve unexpected prompts
+- Review Entra sign-in logs for unfamiliar IPs, locations, devices and successful sign-ins
+- Revoke sessions and reset or re-register credentials if compromise is suspected
+- Check mailbox rules, app consent and privilege changes
+
+### Model answer
+
+> I would tell the user not to approve the prompt and record its time and method. I would inspect Entra sign-in logs for unfamiliar devices, locations, IPs and successful sign-ins. If compromise is suspected, I would follow the incident process to restrict the account, revoke sessions, reset credentials and re-register authentication methods. I would also check for suspicious mailbox rules, app consent and role changes.
+
+### Explain it like I'm 10
+
+It is like someone repeatedly ringing your doorbell hoping you eventually let them in. Do not buzz them in.
+
+### In practice
+
+Use the sign-in evidence and incident process. Longer term, consider phishing-resistant methods such as FIDO2 security keys or passkeys.
+
+### Common mistakes
+
+- Telling the user to approve one prompt
+- Resetting a password but leaving sessions active
+
+### Likely follow-up questions
+
+- What is phishing-resistant MFA?
+- What would you check after revoking sessions?
+
+### Sources
+
+- [Sign-in logs in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins) (Microsoft Learn)
+- [Authentication methods in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods) (Microsoft Learn)
+- [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST)
+
+---
+
+<a id="id-10"></a>
+## A user can sign in to Microsoft 365 but is blocked from one enterprise application. How do you investigate?
+
+**Level:** Practitioner  
+**What they're testing:** Entra sign-in logs and Conditional Access troubleshooting.
+
+### Key points the interviewer listens for
+
+- Capture exact time, user, app and correlation ID
+- Inspect interactive and non-interactive sign-in logs
+- Review Conditional Access results and grant controls
+- Check authentication details, device state, location and risk
+
+### Model answer
+
+> I would capture the application, client, time and error, then inspect the sign-in logs and match the attempt by timestamp and correlation ID. I would review the Conditional Access result to identify which policy applied and which grant control failed. I would check device identity and compliance, authentication details, location and sign-in risk. I would compare with a successful sign-in before changing a policy, and use What If only as a simulation.
+
+### Explain it like I'm 10
+
+A person may pass the main entrance but still be refused at the server room door because that door has extra rules.
+
+### In practice
+
+The sign-in event is the evidence for the real attempt. Use report-only mode and controlled test groups before enforcement.
+
+### Common mistakes
+
+- Disabling all Conditional Access policies as the first step
+- Looking only at the password error
+
+### Likely follow-up questions
+
+- How would you identify a policy conflict?
+- What is the difference between authentication failure and Conditional Access block?
+
+### Sources
+
+- [Sign-in logs in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins) (Microsoft Learn)
+- [Troubleshoot sign-in problems with Conditional Access](https://learn.microsoft.com/entra/identity/conditional-access/troubleshoot-conditional-access) (Microsoft Learn)
+- [Use the What If tool to troubleshoot Conditional Access policies](https://learn.microsoft.com/entra/identity/conditional-access/what-if-tool) (Microsoft Learn)
+- [Analyze Conditional Access policy impact (report-only mode)](https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-report-only) (Microsoft Learn)
+
+---
+
+<a id="id-11"></a>
+## What is the difference between SAML, OpenID Connect and SCIM in a SaaS integration?
+
+**Level:** Practitioner  
+**What they're testing:** Enterprise SSO and user lifecycle provisioning.
+
+### Key points the interviewer listens for
+
+- SAML is a federation protocol for browser SSO
+- OpenID Connect adds an authentication layer on OAuth 2.0
+- SCIM provisions, updates and deprovisions users and groups
+- SSO does not automatically configure account provisioning
+
+### Model answer
+
+> SAML and OpenID Connect authenticate users to applications. SAML commonly exchanges signed assertions for browser-based SSO. OpenID Connect is an authentication layer on OAuth 2.0 and commonly uses ID tokens. SCIM is different: it standardises user and group provisioning, including creating, updating and disabling accounts. I would test SSO separately from provisioning and document certificate, secret and app ownership.
+
+### Explain it like I'm 10
+
+SSO is the pass that proves who you are. SCIM is the staff list that tells the other company who should have an account.
+
+### In practice
+
+Do not assume SSO automatically removes a SaaS account when an employee leaves.
+
+### Common mistakes
+
+- Calling SCIM an authentication protocol
+- Forgetting certificate or secret expiry
+
+### Likely follow-up questions
+
+- How would you diagnose an invalid SAML audience?
+- How would you prevent orphaned app accounts?
+
+### Sources
+
+- [Single sign-on in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on) (Microsoft Learn)
+- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows) (Microsoft Learn)
+
+---
+
+<a id="id-12"></a>
+## How would you design a joiner, mover and leaver process across Entra ID and Microsoft 365?
+
+**Level:** Practitioner  
+**What they're testing:** Identity lifecycle governance.
+
+### Key points the interviewer listens for
+
+- Use an authoritative HR or approved request source
+- Define role-based access and attribute mappings
+- Automate account creation, group/app assignment and notifications
+- On leaver, block access, revoke sessions and remove downstream access
+
+### Model answer
+
+> I would agree the authoritative source for employment status and define the roles that drive access. Joiner workflows create identities, populate attributes and assign approved groups, licences and applications. Movers need access to be re-evaluated so old permissions do not accumulate. Leavers need sign-in blocked, sessions revoked, app access removed and licences reclaimed while retaining data according to policy. I would log actions and test connected-app deprovisioning.
+
+### Explain it like I'm 10
+
+It is digital onboarding and offboarding: give people the keys they need on day one and collect every key when employment ends.
+
+### In practice
+
+Map downstream application dependencies. Disabling Entra alone may not disable an app-local account.
+
+### Common mistakes
+
+- Treating a department change as only a title update
+- Deleting an account before data-retention decisions
+
+### Likely follow-up questions
+
+- How would you handle an urgent termination?
+- How would you prove a downstream app was deprovisioned?
+
+### Sources
+
+- [Lifecycle workflows in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/id-governance/understanding-lifecycle-workflows) (Microsoft Learn)
+- [What is entitlement management?](https://learn.microsoft.com/entra/id-governance/entitlement-management-overview) (Microsoft Learn)
+
+---
+
 <a id="id-07"></a>
 ## How would you design a baseline set of Conditional Access policies for a 400-person organisation?
 
@@ -401,6 +577,50 @@ PIM requires Microsoft Entra ID P2 or ID Governance licences. Microsoft recommen
 
 - How often would you test the emergency accounts?
 - What's PIM for Groups?
+
+### Sources
+
+- [What is Microsoft Entra Privileged Identity Management?](https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure) (Microsoft Learn)
+- [Plan a Privileged Identity Management deployment](https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-deployment-plan) (Microsoft Learn)
+- [Manage emergency access accounts in Microsoft Entra ID](https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access) (Microsoft Learn)
+
+---
+
+<a id="id-13"></a>
+## How would you secure privileged administrator access in a hybrid Microsoft environment?
+
+**Level:** Senior  
+**What they're testing:** Privileged access design and operational risk.
+
+### Key points the interviewer listens for
+
+- Use separate standard and admin identities
+- Assign least-privilege roles and narrow scopes
+- Use PIM for eligible just-in-time activation and approval
+- Require strong authentication and managed admin workstations
+- Maintain monitored, tested emergency access accounts
+
+### Model answer
+
+> I would reduce standing privilege, use separate standard and admin identities and assign only the narrowest role and scope required. Where supported, I would use PIM with strong authentication, justification, approval and short activation windows. I would require administration from hardened devices and review privileged sign-in activity. I would maintain independent emergency access accounts with alerting and tested recovery procedures.
+
+### Explain it like I'm 10
+
+A master key should not be carried by everybody all day. Keep it secured, check it out only when needed and record who used it.
+
+### In practice
+
+Treat emergency access as an exception: protect it, monitor it and test recovery regularly.
+
+### Common mistakes
+
+- Making all IT staff Global Administrators
+- Using PIM without monitoring activations
+
+### Likely follow-up questions
+
+- How would you handle a PIM request during an outage?
+- What would you alert on for emergency account usage?
 
 ### Sources
 

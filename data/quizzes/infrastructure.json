@@ -1,0 +1,153 @@
+[
+  {
+    "id": "infra-q01",
+    "level": 1,
+    "area": "DHCP",
+    "type": "single",
+    "question": "A Windows device has a 169.254.x.x IPv4 address. What is likely?",
+    "options": [
+      {
+        "value": "A",
+        "label": "It did not obtain a DHCP lease",
+        "feedback": "Correct. A 169.254 address is self-assigned when DHCP configuration is unavailable."
+      },
+      {
+        "value": "B",
+        "label": "DNSSEC key expired",
+        "feedback": "Not quite. A 169.254 address is self-assigned when DHCP configuration is unavailable."
+      },
+      {
+        "value": "C",
+        "label": "It is Entra joined twice",
+        "feedback": "Not quite. A 169.254 address is self-assigned when DHCP configuration is unavailable."
+      },
+      {
+        "value": "D",
+        "label": "Mailbox is over quota",
+        "feedback": "Not quite. A 169.254 address is self-assigned when DHCP configuration is unavailable."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "This is IPv4 link-local addressing.",
+    "explanation": "A 169.254 address is self-assigned when DHCP configuration is unavailable.",
+    "sources": [
+      "rfc3927",
+      "rfc2131"
+    ]
+  },
+  {
+    "id": "infra-q02",
+    "level": 2,
+    "area": "VPN",
+    "type": "single",
+    "question": "A VPN connects, but an internal hostname does not resolve. What should you test?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Internal DNS resolver and suffix",
+        "feedback": "Correct. A connected VPN does not guarantee that the correct internal DNS servers or suffixes were applied."
+      },
+      {
+        "value": "B",
+        "label": "Factory reset laptop",
+        "feedback": "Not quite. A connected VPN does not guarantee that the correct internal DNS servers or suffixes were applied."
+      },
+      {
+        "value": "C",
+        "label": "Allow all firewall traffic",
+        "feedback": "Not quite. A connected VPN does not guarantee that the correct internal DNS servers or suffixes were applied."
+      },
+      {
+        "value": "D",
+        "label": "Rebuild tenant",
+        "feedback": "Not quite. A connected VPN does not guarantee that the correct internal DNS servers or suffixes were applied."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The tunnel can work while internal name resolution is wrong.",
+    "explanation": "A connected VPN does not guarantee that the correct internal DNS servers or suffixes were applied.",
+    "sources": [
+      "dns-client-troubleshooting",
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "infra-q03",
+    "level": 2,
+    "area": "TCP connectivity",
+    "type": "single",
+    "question": "Which PowerShell cmdlet tests TCP connectivity to a host and port?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Test-NetConnection",
+        "feedback": "Correct. Test-NetConnection supports port tests and network diagnostics."
+      },
+      {
+        "value": "B",
+        "label": "Get-Process",
+        "feedback": "Not quite. Test-NetConnection supports port tests and network diagnostics."
+      },
+      {
+        "value": "C",
+        "label": "Get-DnsServerZone",
+        "feedback": "Not quite. Test-NetConnection supports port tests and network diagnostics."
+      },
+      {
+        "value": "D",
+        "label": "Get-Mailbox",
+        "feedback": "Not quite. Test-NetConnection supports port tests and network diagnostics."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It can test a remote TCP port.",
+    "explanation": "Test-NetConnection supports port tests and network diagnostics.",
+    "sources": [
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "infra-q04",
+    "level": 3,
+    "area": "Azure networking",
+    "type": "single",
+    "question": "Why avoid overlapping on-premises and Azure VNet address spaces?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Overlapping ranges create ambiguous routing",
+        "feedback": "Correct. Non-overlapping ranges are a basic prerequisite for reliable hybrid routing."
+      },
+      {
+        "value": "B",
+        "label": "It prevents MFA registration",
+        "feedback": "Not quite. Non-overlapping ranges are a basic prerequisite for reliable hybrid routing."
+      },
+      {
+        "value": "C",
+        "label": "It changes mailbox quotas",
+        "feedback": "Not quite. Non-overlapping ranges are a basic prerequisite for reliable hybrid routing."
+      },
+      {
+        "value": "D",
+        "label": "It disables Autopilot",
+        "feedback": "Not quite. Non-overlapping ranges are a basic prerequisite for reliable hybrid routing."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Routers need distinct destinations to select the correct path.",
+    "explanation": "Non-overlapping ranges are a basic prerequisite for reliable hybrid routing.",
+    "sources": [
+      "azure-vnet",
+      "azure-vpn"
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Linux and automation
 
-Linux troubleshooting, scripting and safe automation.
+Linux troubleshooting, systemd, logs, permissions, cron, PowerShell and safe automation.
 
 [Back to all topics](README.md)
 
@@ -8,11 +8,14 @@ Linux troubleshooting, scripting and safe automation.
 |---|---|---|
 | 1 | Foundation | [You need to find the errors in a large log from the last hour. How do you do it?](#lin-01) |
 | 2 | Foundation | [On a Linux server, how do you find what's using the most CPU and deal with it safely?](#lin-02) |
-| 3 | Practitioner | [A Linux server's disk is almost full and an application is failing. How do you find what's using the space and fix it safely?](#lin-03) |
-| 4 | Practitioner | [A service on a Linux server won't start after a reboot. How do you troubleshoot?](#lin-04) |
-| 5 | Practitioner | [What does idempotent mean in automation, and why does it matter?](#lin-05) |
-| 6 | Practitioner | [An application fails to start because 'the address is already in use'. How do you find and fix the conflict?](#lin-06) |
-| 7 | Senior | [A recurring issue keeps coming back. How would you design an automated fix that's safe to run across the whole estate?](#lin-07) |
+| 3 | Foundation | [What is the difference between systemctl, journalctl and ps?](#lin-08) |
+| 4 | Practitioner | [A Linux server's disk is almost full and an application is failing. How do you find what's using the space and fix it safely?](#lin-03) |
+| 5 | Practitioner | [A service on a Linux server won't start after a reboot. How do you troubleshoot?](#lin-04) |
+| 6 | Practitioner | [What does idempotent mean in automation, and why does it matter?](#lin-05) |
+| 7 | Practitioner | [An application fails to start because 'the address is already in use'. How do you find and fix the conflict?](#lin-06) |
+| 8 | Practitioner | [A cron job works manually but fails when scheduled. What do you check?](#lin-09) |
+| 9 | Senior | [A recurring issue keeps coming back. How would you design an automated fix that's safe to run across the whole estate?](#lin-07) |
+| 10 | Senior | [What makes a PowerShell or infrastructure automation script safe for production?](#lin-10) |
 
 <a id="lin-01"></a>
 ## You need to find the errors in a large log from the last hour. How do you do it?
@@ -108,6 +111,49 @@ kill sends SIGTERM by default, which lets a process exit cleanly. SIGKILL (-9) c
 - [top(1) manual page](https://man7.org/linux/man-pages/man1/top.1.html) (man7.org)
 - [ps(1) manual page](https://man7.org/linux/man-pages/man1/ps.1.html) (man7.org)
 - [kill(1) manual page](https://man7.org/linux/man-pages/man1/kill.1.html) (man7.org)
+
+---
+
+<a id="lin-08"></a>
+## What is the difference between systemctl, journalctl and ps?
+
+**Level:** Foundation  
+**What they're testing:** Linux service, log and process fundamentals.
+
+### Key points the interviewer listens for
+
+- systemctl inspects and manages systemd units
+- journalctl reads the systemd journal
+- ps displays running processes
+- Read service status and logs before restarting
+
+### Model answer
+
+> systemctl inspects and manages services, journalctl reads their logs and ps displays running processes. For a service problem I would start with systemctl status service-name, read output with journalctl -u service-name and inspect processes with ps if needed. I would check the actual error before restarting anything.
+
+### Explain it like I'm 10
+
+One tool checks whether the shop is open, one reads the incident diary and one shows who is working inside.
+
+### In practice
+
+These tools answer different questions: service state, logs and process state.
+
+### Common mistakes
+
+- Using kill before checking service ownership
+- Restarting a service without reading its failure reason
+
+### Likely follow-up questions
+
+- How do you follow a service log live?
+- What is the difference between enable and start?
+
+### Sources
+
+- [systemctl(1) manual page](https://man7.org/linux/man-pages/man1/systemctl.1.html) (man7.org)
+- [journalctl(1) manual page](https://man7.org/linux/man-pages/man1/journalctl.1.html) (man7.org)
+- [ps(1) manual page](https://man7.org/linux/man-pages/man1/ps.1.html) (man7.org)
 
 ---
 
@@ -314,6 +360,48 @@ ss replaced netstat on most modern Linux distributions. The -t, -u, -l, -p and -
 
 ---
 
+<a id="lin-09"></a>
+## A cron job works manually but fails when scheduled. What do you check?
+
+**Level:** Practitioner  
+**What they're testing:** Scheduled task environment and operational logging.
+
+### Key points the interviewer listens for
+
+- Cron has a limited environment and PATH may differ
+- Use absolute paths and explicit environment variables
+- Check permissions and working directory
+- Redirect standard output and errors to a log
+
+### Model answer
+
+> I would compare the scheduled context with the interactive shell. Cron often has a limited PATH and different environment variables, so I would use absolute command paths and set the required environment explicitly. I would confirm permissions and working directory, capture stdout and stderr in a log and test with the same account cron uses.
+
+### Explain it like I'm 10
+
+A recipe works in your kitchen because all the ingredients are on the counter. In a different kitchen, the tools and ingredients may not be there.
+
+### In practice
+
+Scheduled jobs need explicit environment, logging, ownership and failure handling.
+
+### Common mistakes
+
+- Assuming cron inherits the user's interactive PATH
+- Not capturing stderr
+
+### Likely follow-up questions
+
+- How do you list a user's crontab?
+- How would you prevent overlapping runs?
+
+### Sources
+
+- [journalctl(1) manual page](https://man7.org/linux/man-pages/man1/journalctl.1.html) (man7.org)
+- [logrotate(8) manual page](https://man7.org/linux/man-pages/man8/logrotate.8.html) (man7.org)
+
+---
+
 <a id="lin-07"></a>
 ## A recurring issue keeps coming back. How would you design an automated fix that's safe to run across the whole estate?
 
@@ -362,5 +450,50 @@ Detect-then-remediate scripts are common in endpoint management tools, and idemp
 ### Sources
 
 - [about_DesiredStateConfiguration (idempotent configuration)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_desiredstateconfiguration) (Microsoft Learn)
+
+---
+
+<a id="lin-10"></a>
+## What makes a PowerShell or infrastructure automation script safe for production?
+
+**Level:** Senior  
+**What they're testing:** Automation design, least privilege and recoverability.
+
+### Key points the interviewer listens for
+
+- Validate inputs and confirm target tenant/environment
+- Use least-privilege Graph or cloud permissions
+- Support dry-run/preview and idempotent operations
+- Use try/catch, structured logging and clear exit codes
+- Protect secrets and state, review changes and plan rollback
+
+### Model answer
+
+> I would validate inputs and target environment, use least-privilege permissions and support a dry-run or preview mode. Automation should be safe to rerun, log actions, handle partial failures and return clear exit codes. Secrets must come from an approved vault or managed identity rather than code. For infrastructure changes I would use source control, peer review and a plan before apply, with state protection and a recovery procedure.
+
+### Explain it like I'm 10
+
+A reliable robot follows an approved checklist, records what it changed and stops safely when something unexpected happens.
+
+### In practice
+
+Automation should reduce manual errors without creating a bigger blast radius.
+
+### Common mistakes
+
+- Committing secrets or state files to Git
+- Running unreviewed changes against production
+
+### Likely follow-up questions
+
+- What makes a script idempotent?
+- Why is Terraform state sensitive?
+
+### Sources
+
+- [Microsoft Graph PowerShell overview](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) (Microsoft Learn)
+- [PowerShell try, catch and finally](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally) (Microsoft Learn)
+- [AzureRM provider documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs) (HashiCorp Developer)
+- [Azure role-based access control](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) (Microsoft Learn)
 
 ---

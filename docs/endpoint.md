@@ -1,6 +1,6 @@
 # Endpoint and devices
 
-Intune, Autopilot, Windows, macOS and mobile.
+Intune, Autopilot, ESP, app delivery, compliance, Defender and endpoint security.
 
 [Back to all topics](README.md)
 
@@ -9,11 +9,16 @@ Intune, Autopilot, Windows, macOS and mobile.
 | 1 | Foundation | [What's the difference between a compliance policy and a configuration profile in Intune?](#end-01) |
 | 2 | Foundation | [In Intune, what's the difference between retire and wipe, and when do you use each?](#end-02) |
 | 3 | Foundation | [A user is stuck on a BitLocker recovery screen. What do you do?](#end-03) |
-| 4 | Practitioner | [A Win32 app shows as failed in Intune, but the user says it installed fine. Why might that be?](#end-04) |
-| 5 | Practitioner | [A new Windows laptop gets stuck during the Device Setup phase of the Enrollment Status Page in Autopilot. How do you troubleshoot it?](#end-05) |
-| 6 | Practitioner | [How do you manage macOS devices at scale? How does Jamf compare with Intune for Mac?](#end-06) |
-| 7 | Senior | [How would you manage Windows updates across around 500 devices?](#end-07) |
-| 8 | Senior | [Staff want work email on personal phones but refuse to enroll them. How would you protect company data?](#end-08) |
+| 4 | Foundation | [What happens during a Windows Autopilot deployment?](#end-09) |
+| 5 | Practitioner | [A Win32 app shows as failed in Intune, but the user says it installed fine. Why might that be?](#end-04) |
+| 6 | Practitioner | [A new Windows laptop gets stuck during the Device Setup phase of the Enrollment Status Page in Autopilot. How do you troubleshoot it?](#end-05) |
+| 7 | Practitioner | [How do you manage macOS devices at scale? How does Jamf compare with Intune for Mac?](#end-06) |
+| 8 | Practitioner | [Autopilot ESP is stuck while installing required apps. How do you troubleshoot it?](#end-10) |
+| 9 | Practitioner | [How do compliance policies, configuration profiles and security baselines work together?](#end-11) |
+| 10 | Practitioner | [What is the difference between Defender Antivirus and Endpoint Detection and Response?](#end-12) |
+| 11 | Senior | [How would you manage Windows updates across around 500 devices?](#end-07) |
+| 12 | Senior | [Staff want work email on personal phones but refuse to enroll them. How would you protect company data?](#end-08) |
+| 13 | Senior | [How would you reduce local administrator risk across a Windows endpoint estate?](#end-13) |
 
 <a id="end-01"></a>
 ## What's the difference between a compliance policy and a configuration profile in Intune?
@@ -156,6 +161,48 @@ Microsoft's helpdesk recovery checklist starts with verifying the user's identit
 
 - [BitLocker recovery process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process) (Microsoft Learn)
 - [Device action: BitLocker key rotation](https://learn.microsoft.com/en-us/intune/device-management/actions/rotate-bitlocker-keys) (Microsoft Learn)
+
+---
+
+<a id="end-09"></a>
+## What happens during a Windows Autopilot deployment?
+
+**Level:** Foundation  
+**What they're testing:** Modern cloud-managed Windows provisioning.
+
+### Key points the interviewer listens for
+
+- Device hardware identity is registered and assigned an Autopilot profile
+- User signs in and device joins Entra ID
+- Device enrolls into Intune and receives assigned apps and policies
+- ESP tracks selected required apps and policies
+
+### Model answer
+
+> Autopilot lets an organisation configure a new or reset Windows device through cloud services. The device is registered with the organisation, receives a deployment profile, connects to the internet and the user signs in. It joins Entra ID, enrolls in Intune and receives assigned applications and policies. ESP can hold the user at setup while selected apps and settings are applied.
+
+### Explain it like I'm 10
+
+A new laptop opens its first-day checklist, contacts the company and downloads the tools it needs.
+
+### In practice
+
+Validate the complete flow with representative users and networks, not just whether the desktop appears.
+
+### Common mistakes
+
+- Describing Autopilot as just a Windows image
+- Assuming the device is ready as soon as the desktop appears
+
+### Likely follow-up questions
+
+- What does ESP block the user from doing?
+- What is pre-provisioned deployment?
+
+### Sources
+
+- [Windows Autopilot overview](https://learn.microsoft.com/en-us/autopilot/overview) (Microsoft Learn)
+- [Set up the Enrollment Status Page](https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page) (Microsoft Learn)
 
 ---
 
@@ -305,6 +352,136 @@ Intune supports BYOD enrollment, automated device enrollment through Apple Busin
 
 ---
 
+<a id="end-10"></a>
+## Autopilot ESP is stuck while installing required apps. How do you troubleshoot it?
+
+**Level:** Practitioner  
+**What they're testing:** Autopilot, ESP and Win32 application diagnosis.
+
+### Key points the interviewer listens for
+
+- Capture device, user, profile and exact ESP stage/error
+- Check network, DNS, time, proxy and required endpoints
+- Verify device assignment, enrollment and required-app targeting
+- Inspect Intune Management Extension logs and app detection rules
+
+### Model answer
+
+> I would record the device, user, deployment profile, exact ESP stage and error. I would confirm network access, DNS, time, proxy and firewall access to required services. In Intune I would verify the profile, group membership, enrollment and required app assignments. For Win32 apps I would inspect IME logs and review install commands, exit codes, detection rules, dependencies and system versus user context. I would validate the fix on a pilot device.
+
+### Explain it like I'm 10
+
+The checklist is waiting for one item. Find which item is failing instead of restarting the whole process.
+
+### In practice
+
+Separate app deployment failure from enrollment or network failure.
+
+### Common mistakes
+
+- Deleting device objects without understanding the fault
+- Making every ESP app non-blocking to hide failures
+
+### Likely follow-up questions
+
+- Where are IME logs stored?
+- How can a detection rule make a successful install appear failed?
+
+### Sources
+
+- [Troubleshoot the Enrollment Status Page (ESP)](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp) (Microsoft Learn)
+- [Troubleshoot Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/troubleshooting) (Microsoft Learn)
+- [Understanding the flow behind Win32 app delivery through Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/develop-deliver-working-win32-app-via-intune) (Microsoft Learn)
+- [Add, assign and monitor a Win32 app in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32) (Microsoft Learn)
+
+---
+
+<a id="end-11"></a>
+## How do compliance policies, configuration profiles and security baselines work together?
+
+**Level:** Practitioner  
+**What they're testing:** Endpoint configuration governance.
+
+### Key points the interviewer listens for
+
+- Profiles configure device settings
+- Compliance policies evaluate whether requirements are met
+- Security baselines provide recommended security settings
+- Conditional Access can use compliance state as a signal
+
+### Model answer
+
+> Configuration profiles push device settings, compliance policies evaluate whether devices meet requirements, and security baselines provide a curated security starting point. Conditional Access can use the compliance result when deciding access. I would map overlapping settings, define ownership, scope assignments and pilot the configuration on representative devices. I would review reports for conflicts and document exceptions.
+
+### Explain it like I'm 10
+
+A profile sets the rules, a baseline gives a recommended rulebook, and compliance checks whether the device follows the required rules.
+
+### In practice
+
+Avoid overlapping policies that configure the same setting inconsistently. Compliance is not proof that a device is uncompromised.
+
+### Common mistakes
+
+- Assuming a baseline automatically makes every device compliant
+- Ignoring conflicts between management tools
+
+### Likely follow-up questions
+
+- What can happen when two profiles configure the same setting?
+- Can a compliant device still be compromised?
+
+### Sources
+
+- [Security baselines in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview) (Microsoft Learn)
+- [Device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview) (Microsoft Learn)
+- [Create a device compliance policy in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/create-policy) (Microsoft Learn)
+
+---
+
+<a id="end-12"></a>
+## What is the difference between Defender Antivirus and Endpoint Detection and Response?
+
+**Level:** Practitioner  
+**What they're testing:** Endpoint protection and investigation fundamentals.
+
+### Key points the interviewer listens for
+
+- Antivirus prevents and detects threats on the device
+- EDR collects telemetry and supports investigation and response
+- Investigate alert timeline, evidence and device scope
+- Isolation can contain a device while preserving management connectivity
+
+### Model answer
+
+> Defender Antivirus provides preventive and detection capabilities. EDR adds telemetry and investigation tools so analysts can understand activity over time and take response actions. Device isolation can contain a suspected compromised endpoint while retaining the management channel needed for investigation. I would validate the alert and scope, inspect the device timeline and follow the incident procedure before containment.
+
+### Explain it like I'm 10
+
+Antivirus is the alarm. EDR is the security camera and investigation team. Isolation is closing the door to stop the problem spreading.
+
+### In practice
+
+Do not assume an alert equals confirmed compromise. Preserve evidence and validate remediation before release.
+
+### Common mistakes
+
+- Wiping a device before collecting evidence
+- Isolating a critical device without coordination
+
+### Likely follow-up questions
+
+- What telemetry would you inspect first?
+- How would you validate remediation?
+
+### Sources
+
+- [Investigate devices in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines) (Microsoft Learn)
+- [Overview of endpoint detection and response](https://learn.microsoft.com/en-us/defender-endpoint/overview-endpoint-detection-response) (Microsoft Learn)
+- [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (NIST)
+
+---
+
 <a id="end-07"></a>
 ## How would you manage Windows updates across around 500 devices?
 
@@ -401,5 +578,46 @@ Microsoft describes app protection policies as rules that keep organisational da
 
 - [App protection policies overview](https://learn.microsoft.com/en-us/intune/app-management/protection/overview) (Microsoft Learn)
 - [Control access from unmanaged devices (SharePoint and OneDrive)](https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices) (Microsoft Learn)
+
+---
+
+<a id="end-13"></a>
+## How would you reduce local administrator risk across a Windows endpoint estate?
+
+**Level:** Senior  
+**What they're testing:** Endpoint privilege management.
+
+### Key points the interviewer listens for
+
+- Remove routine users from local Administrators
+- Use Windows LAPS for unique, rotated local admin passwords
+- Use controlled elevation where available
+- Audit privileged group membership and password retrieval
+
+### Model answer
+
+> I would remove permanent local admin rights from standard users and inventory the tasks and apps that genuinely require elevation. Windows LAPS can manage and rotate unique local administrator passwords, with access restricted and audited. Where available, I would use controlled elevation so approved tasks can run without permanent administrator rights. I would pilot with IT and representative users, monitor support demand and document recovery.
+
+### Explain it like I'm 10
+
+Instead of giving everyone the master key, each device gets its own managed emergency key and only approved people can retrieve it.
+
+### In practice
+
+LAPS reduces shared-password risk but does not replace least privilege, patching or monitoring.
+
+### Common mistakes
+
+- Using one local admin password on every laptop
+- Giving broad LAPS password-read permissions
+
+### Likely follow-up questions
+
+- How would you audit LAPS access?
+- What would you do about apps that genuinely need elevation?
+
+### Sources
+
+- [Windows LAPS overview](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview) (Microsoft Learn)
 
 ---

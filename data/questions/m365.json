@@ -4,77 +4,280 @@
     "level": 1,
     "question": "Users report Teams and Outlook are slow. How do you quickly tell whether it's Microsoft or you?",
     "tests": "Checking vendor health before deep troubleshooting.",
-    "keyPoints": ["Microsoft 365 admin center: Health, Service health", "Look for active incidents and advisories", "Public status page if you can't sign in to the admin center", "Check scope: one user, one site, everyone", "Check your own network and recent changes"],
+    "keyPoints": [
+      "Microsoft 365 admin center: Health, Service health",
+      "Look for active incidents and advisories",
+      "Public status page if you can't sign in to the admin center",
+      "Check scope: one user, one site, everyone",
+      "Check your own network and recent changes"
+    ],
     "answer": "First I check Service health in the Microsoft 365 admin center, under Health. It lists active incidents and advisories for Exchange, Teams, SharePoint and the rest. If there's an incident that matches, I link our tickets to it, tell users and follow Microsoft's updates.\n\nIf I can't get into the admin center, Microsoft has a public status page as a fallback.\n\nIf Microsoft looks healthy, I check the scope. One user points to their device or account. One office points to our network or internet link. Everyone, everywhere, with nothing on Service health, points to a recent change on our side, such as a proxy, firewall or Conditional Access change.",
     "eli10": "Before calling a plumber because your tap is weak, you check whether the water company has posted 'low pressure in your area today'. If they have, you wait. If they haven't, you check whether it's just your kitchen tap or the whole house.",
     "inPractice": "Microsoft advises checking Service health to find known issues before calling support or spending time troubleshooting. Service Support and Helpdesk admin roles can view it.",
-    "pitfalls": ["Reinstalling Office for users during a Microsoft outage", "Not linking duplicate tickets to one incident"],
-    "followUps": ["Which admin roles can view Service health?", "How would you get alerts automatically?"],
-    "sources": ["service-health"]
+    "pitfalls": [
+      "Reinstalling Office for users during a Microsoft outage",
+      "Not linking duplicate tickets to one incident"
+    ],
+    "followUps": [
+      "Which admin roles can view Service health?",
+      "How would you get alerts automatically?"
+    ],
+    "sources": [
+      "service-health"
+    ]
   },
   {
     "id": "m365-02",
     "level": 1,
     "question": "A user says emails from an external company aren't arriving. How do you troubleshoot?",
     "tests": "Mail flow troubleshooting method.",
-    "keyPoints": ["Message trace in the Exchange admin center", "Check quarantine and spam filtering", "Check mail flow rules and connectors", "Ask the sender for the bounce message", "Sender-side SPF, DKIM, DMARC problems", "Mailbox full or blocked sender lists"],
+    "keyPoints": [
+      "Message trace in the Exchange admin center",
+      "Check quarantine and spam filtering",
+      "Check mail flow rules and connectors",
+      "Ask the sender for the bounce message",
+      "Sender-side SPF, DKIM, DMARC problems",
+      "Mailbox full or blocked sender lists"
+    ],
     "answer": "I start with a message trace in the Exchange admin center for that sender. It shows whether the message reached us and whether it was delivered, rejected, deferred or filtered.\n\nIf we received it but it wasn't delivered, I check quarantine, spam filtering, the user's blocked senders and any mail flow rules that might have caught it. If it never reached us, I ask the sender for the bounce message, which usually points to the cause, such as a DNS or authentication problem on their side.\n\nI'd also confirm the mailbox isn't full. Once I've found the cause, I release the message if it's in quarantine and adjust the rule or allow list carefully, so I don't open a gap for spam.",
     "eli10": "A parcel hasn't arrived. You check the tracking number. If it says 'delivered to the depot', the problem is inside your building, maybe the post room put it aside. If the tracking never shows it leaving the sender, the sender needs to check their end.",
     "inPractice": "Message trace follows messages through your Microsoft 365 organisation and shows whether the service received, rejected, deferred or delivered each message, and what actions were taken on it.",
-    "pitfalls": ["Allow-listing the whole sender domain as a first move", "Forgetting the sender's bounce message is evidence"],
-    "followUps": ["How long does message trace data take to appear?", "What would an SPF failure look like?"],
-    "sources": ["message-trace", "mail-delivery"]
+    "pitfalls": [
+      "Allow-listing the whole sender domain as a first move",
+      "Forgetting the sender's bounce message is evidence"
+    ],
+    "followUps": [
+      "How long does message trace data take to appear?",
+      "What would an SPF failure look like?"
+    ],
+    "sources": [
+      "message-trace",
+      "mail-delivery"
+    ]
   },
   {
     "id": "m365-03",
     "level": 2,
     "question": "A team of people work out of one senior person's personal mailbox, and his profile has become huge and slow. How would you fix it?",
     "tests": "Exchange delegation, profile management and handling a senior stakeholder.",
-    "keyPoints": ["Root cause: personal mailbox used as a team mailbox", "Move team work to a shared mailbox", "Proper permissions: Full Access, Send As or Send on Behalf", "Reduce cached mail where needed", "Clean up or rebuild oversized profile containers in VDI", "Agree changes with the stakeholder, set simple rules"],
+    "keyPoints": [
+      "Root cause: personal mailbox used as a team mailbox",
+      "Move team work to a shared mailbox",
+      "Proper permissions: Full Access, Send As or Send on Behalf",
+      "Reduce cached mail where needed",
+      "Clean up or rebuild oversized profile containers in VDI",
+      "Agree changes with the stakeholder, set simple rules"
+    ],
     "answer": "The root issue is a personal mailbox being used as a team mailbox. With many people working in it, plus habits like copying himself into everything, it grows fast and makes his profile heavy, especially on VDI where the profile lives in a container.\n\nI'd move the team's work into a shared mailbox, with Full Access and Send As or Send on Behalf for the people who need it, so his own mailbox becomes his again.\n\nI'd reduce how much mail is cached locally where it makes sense, and clean up or rebuild the oversized profile container.\n\nWith a senior stakeholder, how you raise it matters. I'd explain what he gains, a faster mailbox and clearer accountability for the team's work, agree the change with him, then write down a few simple rules for how the shared mailbox is used.",
     "eli10": "If the whole class keeps stuffing their work into one teacher's personal desk drawer, the drawer gets jammed. You give the class its own shared cupboard, give the right people keys, and the teacher's drawer works again.",
     "inPractice": "Shared mailboxes let a group monitor and send from a common address. In VDI, FSLogix profile containers store the whole user profile, including Microsoft 365 app data, in a virtual disk, so a bloated mailbox cache directly enlarges the container.",
-    "pitfalls": ["Blaming the user instead of fixing the structure", "Making the change without the stakeholder's agreement"],
-    "followUps": ["What's the difference between Send As and Send on Behalf?", "Do shared mailboxes need a licence?"],
-    "sources": ["shared-mailbox", "fslogix-profile"]
+    "pitfalls": [
+      "Blaming the user instead of fixing the structure",
+      "Making the change without the stakeholder's agreement"
+    ],
+    "followUps": [
+      "What's the difference between Send As and Send on Behalf?",
+      "Do shared mailboxes need a licence?"
+    ],
+    "sources": [
+      "shared-mailbox",
+      "fslogix-profile"
+    ]
   },
   {
     "id": "m365-04",
     "level": 2,
     "question": "You need to create a mail flow rule to block a phishing pattern. How do you roll it out without blocking legitimate mail?",
     "tests": "Change safety and learning from false positives.",
-    "keyPoints": ["Make the rule as specific as possible", "Use test mode first", "Check message trace for matches", "Pilot scope before org-wide", "Monitor quarantine for false positives", "Prefer built-in protections, such as impersonation protection, over broad keyword rules"],
+    "keyPoints": [
+      "Make the rule as specific as possible",
+      "Use test mode first",
+      "Check message trace for matches",
+      "Pilot scope before org-wide",
+      "Monitor quarantine for false positives",
+      "Prefer built-in protections, such as impersonation protection, over broad keyword rules"
+    ],
     "answer": "I'd write the rule as narrowly as possible, then turn it on in test mode rather than enforcing straight away. Test mode lets me see what the rule would match without affecting mail flow.\n\nI'd check the message trace for matched messages and look for anything legitimate getting caught. If the results look right, I'd enforce it for a smaller scope first, then the whole organisation, and check quarantine daily for the first week.\n\nFor something like CEO impersonation, I'd also look at built-in protections, such as impersonation protection in the anti-phishing policy, which are designed for this and usually produce fewer false positives than broad keyword matching.",
     "eli10": "Before putting up a sign that says 'no footballs in the playground', you first watch for a day to see who it would affect. You might find the PE teacher needs footballs, so you change the sign before it goes up for real.",
     "inPractice": "Exchange Online lets you configure a mail flow rule in test mode to evaluate its conditions without affecting mail flow. Message trace shows an entry for each rule matched and each action taken.",
-    "pitfalls": ["Enforcing a broad keyword rule on day one", "Not checking quarantine after go-live"],
-    "followUps": ["How would you notify senders whose mail was blocked?", "What's the difference between a mail flow rule and an anti-phishing policy?"],
-    "sources": ["mailflow-rule-test", "message-trace"]
+    "pitfalls": [
+      "Enforcing a broad keyword rule on day one",
+      "Not checking quarantine after go-live"
+    ],
+    "followUps": [
+      "How would you notify senders whose mail was blocked?",
+      "What's the difference between a mail flow rule and an anti-phishing policy?"
+    ],
+    "sources": [
+      "mailflow-rule-test",
+      "message-trace"
+    ]
   },
   {
     "id": "m365-05",
     "level": 3,
     "question": "What is Data Loss Prevention in Microsoft Purview, and how would you roll it out?",
     "tests": "Compliance tooling and careful, incremental rollout.",
-    "keyPoints": ["Detects sensitive information like card or ID numbers", "Covers Exchange, SharePoint, OneDrive, Teams, endpoints", "Start in simulation mode", "Then simulation with policy tips", "Then enforce with override, then strict blocking for highest risk", "Tune false positives continuously"],
+    "keyPoints": [
+      "Detects sensitive information like card or ID numbers",
+      "Covers Exchange, SharePoint, OneDrive, Teams, endpoints",
+      "Start in simulation mode",
+      "Then simulation with policy tips",
+      "Then enforce with override, then strict blocking for highest risk",
+      "Tune false positives continuously"
+    ],
     "answer": "DLP in Purview detects sensitive information, such as card numbers, ID numbers or client data, and controls how it can be shared across email, SharePoint, OneDrive, Teams and devices.\n\nI'd never switch it straight to blocking. I'd start in simulation mode to see what would match without affecting anyone, then turn on policy tips so users get a warning and learn. After that, enforcement with an override and justification, and full blocking only for the highest-risk data.\n\nThroughout, I'd review alerts and tune false positives. A DLP rollout that blocks legitimate work loses trust quickly, so the incremental approach matters as much as the policy itself.",
     "eli10": "It's like a teacher who checks bags at the gate for things that shouldn't leave school, like exam papers. At first the teacher just watches and writes notes. Then they give a gentle warning. Only after they know they're catching the right things do they actually stop people at the gate.",
     "inPractice": "Microsoft recommends an incremental approach using three axes, scope, state and actions, starting from simulation mode through to full enforcement. Simulation mode reports matches in a separate dashboard without enforcing anything.",
-    "pitfalls": ["Turning on blocking first", "Scoping everything at once with no pilot"],
-    "followUps": ["How do sensitivity labels relate to DLP?", "How would you handle a false positive complaint from finance?"],
-    "sources": ["dlp-simulation", "dlp-deploy"]
+    "pitfalls": [
+      "Turning on blocking first",
+      "Scoping everything at once with no pilot"
+    ],
+    "followUps": [
+      "How do sensitivity labels relate to DLP?",
+      "How would you handle a false positive complaint from finance?"
+    ],
+    "sources": [
+      "dlp-simulation",
+      "dlp-deploy"
+    ]
   },
   {
     "id": "m365-06",
     "level": 3,
     "question": "Users on a virtual desktop platform complain of slow logons and growing profiles. What is FSLogix, and how would you investigate?",
     "tests": "VDI profile management knowledge and structured diagnosis.",
-    "keyPoints": ["FSLogix profile container redirects the whole profile to a VHD(X) on a file share", "Attached at sign-in, so container size and storage performance matter", "Check container sizes and growth, find the biggest users", "Check storage latency and network", "Common bloat: mailbox cache, Teams and browser caches", "Fixes: reduce caching, exclusions, size limits, storage tier"],
+    "keyPoints": [
+      "FSLogix profile container redirects the whole profile to a VHD(X) on a file share",
+      "Attached at sign-in, so container size and storage performance matter",
+      "Check container sizes and growth, find the biggest users",
+      "Check storage latency and network",
+      "Common bloat: mailbox cache, Teams and browser caches",
+      "Fixes: reduce caching, exclusions, size limits, storage tier"
+    ],
     "answer": "FSLogix redirects a user's whole Windows profile into a virtual disk file stored on a file share. At sign-in that disk is attached to the session, so the user gets a consistent profile on any host.\n\nFor slow logons, I'd look at two things: container size and storage performance. I'd list container sizes to find the biggest and fastest-growing profiles, and check the storage and network latency to the file share during busy logon times.\n\nCommon causes of bloat are a large mailbox cache, Teams and browser caches, and users storing files in their profile. Fixes include reducing cached mail, excluding cache folders where supported, setting sensible size limits, and moving the share to faster storage if latency is the bottleneck.",
     "eli10": "Each person's stuff is kept in their own suitcase in a storeroom. When they arrive, the suitcase is brought to their desk. If some suitcases are stuffed full and the corridor to the storeroom is slow, everyone waits longer. You find the heaviest suitcases and help people stop carrying things they don't need.",
     "inPractice": "Microsoft describes FSLogix profile containers as a complete roaming profile solution for virtual desktops, typically stored on an SMB file share, and the profile container includes Microsoft 365 app data.",
-    "pitfalls": ["Only adding storage without finding the cause", "Ignoring logon-time storage latency"],
-    "followUps": ["What's the difference between a profile container and an ODFC container?", "What is Cloud Cache?"],
-    "sources": ["fslogix-profile", "fslogix-containers"]
+    "pitfalls": [
+      "Only adding storage without finding the cause",
+      "Ignoring logon-time storage latency"
+    ],
+    "followUps": [
+      "What's the difference between a profile container and an ODFC container?",
+      "What is Cloud Cache?"
+    ],
+    "sources": [
+      "fslogix-profile",
+      "fslogix-containers"
+    ]
+  },
+  {
+    "id": "m365-07",
+    "level": 1,
+    "question": "Teams is unavailable for one user, but other Microsoft 365 services work. What do you check?",
+    "tests": "Service health, licensing and client-side triage.",
+    "keyPoints": [
+      "Establish whether one user, one device or multiple users are affected",
+      "Check Microsoft 365 Service health",
+      "Verify licence and Teams service plan",
+      "Compare web client with desktop/mobile client"
+    ],
+    "answer": "I would establish the scope and check Microsoft 365 Service health for a Teams incident. If there is no advisory, I would confirm the user's licence and Teams service plan, then test the web client to separate an account or service issue from a desktop problem. I would capture the error, time, client version and network context before clearing cache or reinstalling anything.",
+    "eli10": "Before repairing one person's phone, check whether the phone network is down for the whole neighbourhood.",
+    "inPractice": "Check service health and licensing before making local client changes.",
+    "pitfalls": [
+      "Reinstalling Teams during a tenant incident",
+      "Ignoring licence or service plan assignment"
+    ],
+    "followUps": [
+      "Which admin centre shows Teams service health?",
+      "What would you compare between web and desktop?"
+    ],
+    "sources": [
+      "service-health",
+      "teams-admin"
+    ]
+  },
+  {
+    "id": "m365-08",
+    "level": 2,
+    "question": "A user can open a SharePoint site but cannot access one document library. How do you diagnose it?",
+    "tests": "SharePoint permissions and inheritance troubleshooting.",
+    "keyPoints": [
+      "Check site, library, folder and item-level permissions",
+      "Inspect membership and sharing links",
+      "Check whether inheritance is broken at a lower level",
+      "Confirm unmanaged-device and external-sharing controls"
+    ],
+    "answer": "I would identify whether access fails at the site, library, folder or item level. Permissions may be inherited or uniquely assigned, so a user can have site access but not a specific library. I would inspect group membership, sharing links and effective access, then check whether an inheritance break or access policy is involved. I would grant access through the correct group instead of adding many direct permissions.",
+    "eli10": "Being allowed into the building does not mean you have a key to every room inside it.",
+    "inPractice": "Trace effective access through groups, inheritance and sharing links before changing permissions.",
+    "pitfalls": [
+      "Making the whole site public to solve one user's issue",
+      "Ignoring item-level permissions or link expiry"
+    ],
+    "followUps": [
+      "What happens when permission inheritance is broken?",
+      "How would you remove external sharing safely?"
+    ],
+    "sources": [
+      "sharepoint-sharing",
+      "sharepoint-unmanaged"
+    ]
+  },
+  {
+    "id": "m365-09",
+    "level": 2,
+    "question": "OneDrive shows sync errors and files are missing from File Explorer. What is your approach?",
+    "tests": "OneDrive sync diagnosis and safe data handling.",
+    "keyPoints": [
+      "Check service health and sync client status",
+      "Verify account, storage quota and sync location",
+      "Check permissions, path/filename restrictions and Files On-Demand",
+      "Compare local status with files on the web"
+    ],
+    "answer": "I would check for a service incident and confirm the user is signed in to the right work account. I would compare local sync status with OneDrive on the web to determine whether the files exist in the cloud. Then I would check quota, permissions, path or filename restrictions and Files On-Demand. Before unlinking or resetting the client, I would protect unsynced local files and verify that local and cloud versions match.",
+    "eli10": "Check whether the parcel arrived at the warehouse before replacing the delivery truck.",
+    "inPractice": "Compare cloud and local state first. Protect unsynced data before resetting the client.",
+    "pitfalls": [
+      "Resetting OneDrive without checking unsynced content",
+      "Assuming missing locally means deleted in the cloud"
+    ],
+    "followUps": [
+      "How does Files On-Demand affect disk usage?",
+      "How would you investigate a sync conflict?"
+    ],
+    "sources": [
+      "onedrive-sync",
+      "service-health"
+    ]
+  },
+  {
+    "id": "m365-10",
+    "level": 3,
+    "question": "How would you introduce Microsoft Purview retention and DLP controls without disrupting collaboration?",
+    "tests": "Information protection and compliance change management.",
+    "keyPoints": [
+      "Classify data and identify legal/business obligations",
+      "Use retention policies/labels for preservation and lifecycle",
+      "Use DLP to detect or restrict risky data movement",
+      "Pilot policies and tune false positives"
+    ],
+    "answer": "I would work with legal, compliance and data owners to classify information and define how long it must be retained. Retention policies and labels manage lifecycle and preservation, while DLP detects or restricts defined sensitive information being shared or moved. I would start with discovery or simulation where supported, tune conditions against real workflows, communicate user impact and stage enforcement after the business owners accept the impact.",
+    "eli10": "Retention is how long the company must keep a document. DLP is the guardrail that stops sensitive information going somewhere it should not.",
+    "inPractice": "Do not treat DLP as a substitute for classification, retention or access control.",
+    "pitfalls": [
+      "Blocking sharing before measuring false positives",
+      "Using retention to solve an access-permission problem"
+    ],
+    "followUps": [
+      "How do retention and DLP differ?",
+      "What would you monitor during a DLP pilot?"
+    ],
+    "sources": [
+      "purview-retention",
+      "dlp-simulation",
+      "dlp-deploy"
+    ]
   }
 ]

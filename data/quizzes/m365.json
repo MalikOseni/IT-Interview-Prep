@@ -1,0 +1,150 @@
+[
+  {
+    "id": "m365-q01",
+    "level": 1,
+    "area": "Service operations",
+    "type": "single",
+    "question": "What should you check before local troubleshooting of a widespread Teams incident?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Microsoft 365 Service health",
+        "feedback": "Correct. Service health identifies known incidents and advisories."
+      },
+      {
+        "value": "B",
+        "label": "Desktop wallpaper",
+        "feedback": "Not quite. Service health identifies known incidents and advisories."
+      },
+      {
+        "value": "C",
+        "label": "Laptop battery",
+        "feedback": "Not quite. Service health identifies known incidents and advisories."
+      },
+      {
+        "value": "D",
+        "label": "DNS PTR record only",
+        "feedback": "Not quite. Service health identifies known incidents and advisories."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Check for a vendor incident first.",
+    "explanation": "Service health identifies known incidents and advisories.",
+    "sources": [
+      "service-health"
+    ]
+  },
+  {
+    "id": "m365-q02",
+    "level": 2,
+    "area": "Exchange Online",
+    "type": "single",
+    "question": "Which tool shows whether a message was received, rejected, deferred or delivered?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Message trace",
+        "feedback": "Correct. Message trace records processing and delivery status."
+      },
+      {
+        "value": "B",
+        "label": "Autopilot ESP",
+        "feedback": "Not quite. Message trace records processing and delivery status."
+      },
+      {
+        "value": "C",
+        "label": "Endpoint analytics",
+        "feedback": "Not quite. Message trace records processing and delivery status."
+      },
+      {
+        "value": "D",
+        "label": "PIM",
+        "feedback": "Not quite. Message trace records processing and delivery status."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "It follows the message through the mail service.",
+    "explanation": "Message trace records processing and delivery status.",
+    "sources": [
+      "message-trace"
+    ]
+  },
+  {
+    "id": "m365-q03",
+    "level": 1,
+    "area": "Shared mailboxes",
+    "type": "single",
+    "question": "Does Full Access automatically grant Send As?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Yes, always",
+        "feedback": "Not quite. Full Access, Send As and Send on Behalf are distinct permissions."
+      },
+      {
+        "value": "B",
+        "label": "No, Send As is a separate permission",
+        "feedback": "Correct. Full Access, Send As and Send on Behalf are distinct permissions."
+      },
+      {
+        "value": "C",
+        "label": "Only on mobile",
+        "feedback": "Not quite. Full Access, Send As and Send on Behalf are distinct permissions."
+      },
+      {
+        "value": "D",
+        "label": "Only when DNS fails",
+        "feedback": "Not quite. Full Access, Send As and Send on Behalf are distinct permissions."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Opening a mailbox and sending as it are separate capabilities.",
+    "explanation": "Full Access, Send As and Send on Behalf are distinct permissions.",
+    "sources": [
+      "shared-mailbox"
+    ]
+  },
+  {
+    "id": "m365-q04",
+    "level": 2,
+    "area": "SharePoint",
+    "type": "single",
+    "question": "A user can access a site but not one library. What should you inspect?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Library, folder or item permissions and inheritance",
+        "feedback": "Correct. SharePoint permissions may be inherited or uniquely assigned at lower levels."
+      },
+      {
+        "value": "B",
+        "label": "Only Windows update ring",
+        "feedback": "Not quite. SharePoint permissions may be inherited or uniquely assigned at lower levels."
+      },
+      {
+        "value": "C",
+        "label": "DHCP scope",
+        "feedback": "Not quite. SharePoint permissions may be inherited or uniquely assigned at lower levels."
+      },
+      {
+        "value": "D",
+        "label": "Autopilot hardware hash",
+        "feedback": "Not quite. SharePoint permissions may be inherited or uniquely assigned at lower levels."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Permissions can be unique below the site.",
+    "explanation": "SharePoint permissions may be inherited or uniquely assigned at lower levels.",
+    "sources": [
+      "sharepoint-sharing"
+    ]
+  }
+]

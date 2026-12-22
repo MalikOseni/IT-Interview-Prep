@@ -4,12 +4,23 @@
     "level": 1,
     "question": "Why do you want to work here?",
     "tests": "Research and genuine fit.",
-    "keyPoints": ["Something specific about the company: customers, way of working, technology", "Link it to what you do best", "What you'd bring", "About 45 seconds"],
+    "keyPoints": [
+      "Something specific about the company: customers, way of working, technology",
+      "Link it to what you do best",
+      "What you'd bring",
+      "About 45 seconds"
+    ],
     "answer": "Build this answer for each company. A structure that works:\n\nStart with something specific you learned about them, such as the critical environments they run, how their teams own customers end to end, or a technology shift they're going through.\n\nConnect it to you, for example: 'That matches how I like to work, owning problems properly and automating repeat issues so they don't come back.'\n\nFinish with what you'd bring, such as deep identity and device management experience from a regulated, multi-site environment.\n\nAvoid lines that would fit any company, like 'you're a great company with good growth'.",
     "eli10": "If you're asked why you want to join a football team, 'because I like football' isn't enough. 'Because you play a passing game and I'm a midfielder who loves passing' shows you know the team and why you fit.",
     "inPractice": "Read the job advert, the company's careers page and any recent news before the interview, and note one or two specifics you genuinely find interesting.",
-    "pitfalls": ["A generic answer", "Talking only about what you want, not what you'd bring"],
-    "followUps": ["What do you know about our customers?", "What would you want to learn here?"],
+    "pitfalls": [
+      "A generic answer",
+      "Talking only about what you want, not what you'd bring"
+    ],
+    "followUps": [
+      "What do you know about our customers?",
+      "What would you want to learn here?"
+    ],
     "sources": []
   },
   {
@@ -17,12 +28,23 @@
     "level": 1,
     "question": "Why are you leaving your current role?",
     "tests": "Positivity and honest framing.",
-    "keyPoints": ["Stay positive, never criticise the employer", "Growth: the work outgrew the role", "Practical reasons such as relocation", "What you're looking for next"],
+    "keyPoints": [
+      "Stay positive, never criticise the employer",
+      "Growth: the work outgrew the role",
+      "Practical reasons such as relocation",
+      "What you're looking for next"
+    ],
     "answer": "Example answer. Adapt to your situation.\n\nI've learned a lot there, and over time the work grew well beyond the original role. I was handling identity, device management and escalations for the whole estate. I'm now looking for a role where that level of responsibility is part of the job from day one.\n\nIf relocation is part of it, say so simply: 'I've also moved to a new city, so it's the natural point to make the change.'",
     "eli10": "When you change schools, you talk about what you're excited about at the new one, not everything you hated about the old one.",
     "inPractice": "Interviewers are checking for red flags. Calm, forward-looking reasons are what they want to hear.",
-    "pitfalls": ["Criticising your manager or employer", "Making money the only reason"],
-    "followUps": ["What would make you stay?", "What did you enjoy most there?"],
+    "pitfalls": [
+      "Criticising your manager or employer",
+      "Making money the only reason"
+    ],
+    "followUps": [
+      "What would make you stay?",
+      "What did you enjoy most there?"
+    ],
     "sources": []
   },
   {
@@ -30,11 +52,20 @@
     "level": 1,
     "question": "Do you have any questions for us?",
     "tests": "Curiosity and engagement.",
-    "keyPoints": ["Always have two or three ready", "Ask how work actually happens on the team", "Ask what success looks like", "Ask about current challenges", "Keep salary and holidays for later rounds"],
+    "keyPoints": [
+      "Always have two or three ready",
+      "Ask how work actually happens on the team",
+      "Ask what success looks like",
+      "Ask about current challenges",
+      "Keep salary and holidays for later rounds"
+    ],
     "answer": "Good questions to keep ready:\n\nWhat would success look like in this role in the first three to six months?\n\nWhat are the biggest challenges the team is dealing with right now?\n\nHow does the team handle escalations and handovers between shifts or teams?\n\nWhat do you enjoy most about working here?\n\nIs there anything about my background you'd like me to expand on?\n\nThe last question gives you a chance to fix a weak answer before you leave. If they say no, that usually just means they have what they need to score you.",
     "eli10": "Asking good questions at the end is like asking the coach what the team needs most. It shows you're already thinking about how to help.",
     "inPractice": "Write your questions down before the interview, and pick the ones that weren't already answered during the conversation.",
-    "pitfalls": ["Saying 'no, I think you covered everything'", "Asking only about pay and perks in a first interview"],
+    "pitfalls": [
+      "Saying 'no, I think you covered everything'",
+      "Asking only about pay and perks in a first interview"
+    ],
     "followUps": [],
     "sources": []
   },
@@ -43,12 +74,23 @@
     "level": 2,
     "question": "What are your salary expectations?",
     "tests": "Negotiation readiness and market awareness.",
-    "keyPoints": ["Research the range for the role and location first", "Give a range, not one number", "Show flexibility on the total package", "Don't undersell"],
+    "keyPoints": [
+      "Research the range for the role and location first",
+      "Give a range, not one number",
+      "Show flexibility on the total package",
+      "Don't undersell"
+    ],
     "answer": "Research the range for the role and location before the interview, using salary surveys, job adverts and recruiters. Then answer like this:\n\n'Based on the role and my experience, I'm looking for something in the range of X to Y per year. I'm flexible depending on the full package, such as pension, training, holiday and hybrid working.'\n\nIf they ask first and you haven't seen their range, it's fine to ask what budget they have for the role. Never give a number you'd be unhappy with if they accepted it on the spot.",
     "eli10": "If you're selling your bike, you check what similar bikes sell for before someone asks your price, so you don't accidentally say a number that's far too low.",
     "inPractice": "Total package matters, not just base salary. Pension, training budget, holiday and travel costs can make a real difference.",
-    "pitfalls": ["Giving a single low number", "Refusing to answer at all"],
-    "followUps": ["What's your current salary?", "Is that negotiable?"],
+    "pitfalls": [
+      "Giving a single low number",
+      "Refusing to answer at all"
+    ],
+    "followUps": [
+      "What's your current salary?",
+      "Is that negotiable?"
+    ],
     "sources": []
   },
   {
@@ -56,12 +98,24 @@
     "level": 2,
     "question": "You seem overqualified for this role. Why should we hire you?",
     "tests": "Handling the overqualification concern calmly.",
-    "keyPoints": ["Acknowledge it calmly", "Why this role genuinely appeals", "You'll be productive quickly and support the team", "Commitment: you're not leaving in six months", "Short and confident"],
+    "keyPoints": [
+      "Acknowledge it calmly",
+      "Why this role genuinely appeals",
+      "You'll be productive quickly and support the team",
+      "Commitment: you're not leaving in six months",
+      "Short and confident"
+    ],
     "answer": "Example answer. Adapt to your situation.\n\nI understand why you'd ask. I'd see the experience as a benefit to you. I'd be productive quickly, I can handle escalations and help colleagues, and I'd look for ways to improve processes rather than just closing tickets.\n\nI applied because the role and the environment genuinely interest me, not just the title. I'm looking for somewhere to settle and grow over the long term, not a stepping stone.",
     "eli10": "If a strong swimmer joins a beginners' class, the coach might worry they'll get bored. The swimmer can explain they want to learn this coach's technique, and they'll happily help the others along the way.",
     "inPractice": "The real concerns behind this question are boredom, salary expectations and leaving quickly. Answer those directly.",
-    "pitfalls": ["Sounding defensive", "Agreeing that you'll probably get bored"],
-    "followUps": ["Would you be happy doing first-line work?", "Where do you want to be in two years?"],
+    "pitfalls": [
+      "Sounding defensive",
+      "Agreeing that you'll probably get bored"
+    ],
+    "followUps": [
+      "Would you be happy doing first-line work?",
+      "Where do you want to be in two years?"
+    ],
     "sources": []
   },
   {
@@ -69,12 +123,48 @@
     "level": 2,
     "question": "Where do you see yourself in three to five years?",
     "tests": "Ambition aligned with the role.",
-    "keyPoints": ["Deeper expertise in the role's core area", "Taking on more ownership, such as projects or mentoring", "Linked to the company's direction", "Realistic, not 'your job'"],
+    "keyPoints": [
+      "Deeper expertise in the role's core area",
+      "Taking on more ownership, such as projects or mentoring",
+      "Linked to the company's direction",
+      "Realistic, not 'your job'"
+    ],
     "answer": "Example answer. Adapt to your goals.\n\nI'd like to be the person the team relies on for identity and endpoint management, owning bigger projects end to end, such as a Conditional Access redesign or a move to cloud-native devices. I'd also like to be mentoring newer engineers.\n\nI'm keen to keep certifying along the way, but mostly I want to grow by doing real work at scale, and this role looks like a good place to do that.",
     "eli10": "If someone asks what you want to be good at by the end of secondary school, you name something real you're working towards, not 'the head teacher'.",
     "inPractice": "Interviewers want to know you'll grow with them and stay engaged. Linking your goals to the role and team is the strongest version.",
-    "pitfalls": ["Saying you want to leave IT", "Sounding like you'll outgrow the role in six months"],
-    "followUps": ["What certifications are you working towards?", "Do you want to manage people?"],
+    "pitfalls": [
+      "Saying you want to leave IT",
+      "Sounding like you'll outgrow the role in six months"
+    ],
+    "followUps": [
+      "What certifications are you working towards?",
+      "Do you want to manage people?"
+    ],
+    "sources": []
+  },
+  {
+    "id": "fit-07",
+    "level": 1,
+    "question": "Why are you targeting Modern Workplace, Infrastructure or Cloud Operations roles?",
+    "tests": "Career direction aligned to business needs.",
+    "keyPoints": [
+      "Connect identity, endpoint and M365 experience to the role",
+      "Show interest in reliable and secure services",
+      "Mention automation and troubleshooting strengths",
+      "Explain the next technical capability you are developing",
+      "Tailor the answer to the vacancy"
+    ],
+    "answer": "I enjoy roles where identity, devices, cloud services and infrastructure come together to keep people productive and systems secure. My experience has given me a strong operational foundation across Microsoft environments, and I want to build on that in a role where I can own improvements as well as resolve incidents. I am particularly interested in automation, endpoint security and cloud operations because they reduce repetitive work and make services more consistent.",
+    "eli10": "You enjoy keeping the whole workplace running, not just fixing one laptop at a time.",
+    "inPractice": "Adapt the emphasis to the advert: a workplace role needs Intune and M365, while a cloud role needs Azure, networking and automation.",
+    "pitfalls": [
+      "Listing every technology without explaining your direction",
+      "Making the answer about what you want to learn only"
+    ],
+    "followUps": [
+      "Which part of this role could you own immediately?",
+      "What technical area are you developing next?"
+    ],
     "sources": []
   }
 ]
