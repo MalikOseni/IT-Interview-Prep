@@ -72,3 +72,8 @@ New questions, better answers and fixes are very welcome. Read [CONTRIBUTING.md]
 ## Licence
 
 Code is under the [MIT licence](LICENSE). Question and answer content is under [CC BY 4.0](LICENSE-CONTENT.md), so you can share and adapt it with credit.
+
+
+## Advanced technical interview preparation
+
+The [advanced technical interview guide](docs/engineering-interviews.md) covers PowerShell and Microsoft Graph, Python and APIs, system design, Azure/cloud and DevOps, security operations, practical design exercises and interview readiness.
