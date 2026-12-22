@@ -403,5 +403,120 @@
     "title": "Troubleshoot DNS Client Name Resolution Issues",
     "publisher": "Microsoft Learn",
     "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"
+  },
+  "dns-rfc7766": {
+    "title": "RFC 7766: DNS Transport over TCP - Implementation Requirements",
+    "publisher": "IETF",
+    "url": "https://www.rfc-editor.org/rfc/rfc7766"
+  },
+  "dns-resolve-name": {
+    "title": "Resolve-DnsName (DnsClient)",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname"
+  },
+  "dns-dnsserver-module": {
+    "title": "DnsServer PowerShell Module Reference",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"
+  },
+  "dns-get-zone": {
+    "title": "Get-DnsServerZone",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/get-dnsserverzone"
+  },
+  "dns-get-record": {
+    "title": "Get-DnsServerResourceRecord",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/get-dnsserverresourcerecord"
+  },
+  "dns-add-record": {
+    "title": "Add-DnsServerResourceRecord",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecord"
+  },
+  "dns-secondary-zone": {
+    "title": "Add-DnsServerSecondaryZone",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserversecondaryzone"
+  },
+  "dns-server-troubleshoot": {
+    "title": "Troubleshooting DNS Servers",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-server"
+  },
+  "dns-guidance": {
+    "title": "DNS troubleshooting guidance",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance"
+  },
+  "dns-logging": {
+    "title": "Enable DNS Logging and Diagnostics in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-logging-and-diagnostics"
+  },
+  "dns-dnssec-overview": {
+    "title": "What is DNSSEC on DNS Server in Windows Server?",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview"
+  },
+  "dns-dnssec-validate": {
+    "title": "Validate and secure DNS responses using DNSSEC on DNS Server in Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/validate-dnssec-responses"
+  },
+  "dns-dnssec-sign": {
+    "title": "Sign DNS Zones with DNSSEC on Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"
+  },
+  "dns-doh-client": {
+    "title": "Secure DNS Client over HTTPS (DoH) on Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support"
+  },
+  "dns-doh-overview": {
+    "title": "DNS Encryption using DNS over HTTPS in Windows and Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-encryption-dns-over-https"
+  },
+  "dns-doh-server": {
+    "title": "Enable DNS over HTTPS in DNS Server on Windows Server",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/enable-dns-over-https-server"
+  },
+  "dns-azure-private-zone": {
+    "title": "Azure Private DNS Zone Overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone/"
+  },
+  "dns-azure-private-resolver": {
+    "title": "Azure DNS Private Resolver Overview",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/"
+  },
+  "dns-azure-security": {
+    "title": "DNS security and private name resolution",
+    "publisher": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/networking/design-guide/dns-security"
+  },
+  "dns-systemd-resolvectl": {
+    "title": "resolvectl manual",
+    "publisher": "freedesktop.org",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html"
+  },
+  "dns-resolv-conf": {
+    "title": "resolv.conf(5) Linux manual page",
+    "publisher": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+  },
+  "dns-mitre-tunnel": {
+    "title": "Application Layer Protocol: DNS (T1071.004)",
+    "publisher": "MITRE ATT&CK",
+    "url": "https://attack.mitre.org/techniques/T1071/004/"
+  },
+  "dns-mitre-detection": {
+    "title": "Behavioral Detection of DNS Tunneling and Application Layer Abuse",
+    "publisher": "MITRE ATT&CK",
+    "url": "https://attack.mitre.org/detectionstrategies/DET0400/"
   }
 }
