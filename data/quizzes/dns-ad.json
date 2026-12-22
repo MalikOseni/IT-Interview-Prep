@@ -1,0 +1,572 @@
+[
+  {
+    "id": "dnsa-01",
+    "level": 1,
+    "area": "Active Directory DNS",
+    "type": "single",
+    "question": "Which DNS record type does Active Directory use to advertise where clients can find LDAP and other domain-controller services?",
+    "options": [
+      {
+        "value": "A",
+        "label": "SRV",
+        "feedback": "Correct. SRV records advertise service targets and ports, including LDAP DC Locator records."
+      },
+      {
+        "value": "B",
+        "label": "MX",
+        "feedback": "MX records identify mail exchangers."
+      },
+      {
+        "value": "C",
+        "label": "PTR",
+        "feedback": "PTR records map addresses to names."
+      },
+      {
+        "value": "D",
+        "label": "TXT",
+        "feedback": "TXT records carry text data and are not the service-location record."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think of records that advertise a service's target host and port.",
+    "explanation": "Active Directory clients query SRV records such as _ldap._tcp.dc._msdcs.<domain> to locate domain controllers and services.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-02",
+    "level": 1,
+    "area": "Active Directory DNS",
+    "type": "single",
+    "question": "Which command asks Windows DC Locator to find a domain controller for a domain?",
+    "options": [
+      {
+        "value": "A",
+        "label": "nltest /dsgetdc:contoso.com",
+        "feedback": "Correct. nltest /dsgetdc tests domain-controller discovery for the specified domain."
+      },
+      {
+        "value": "B",
+        "label": "ipconfig /flushdns",
+        "feedback": "This clears the local DNS client cache."
+      },
+      {
+        "value": "C",
+        "label": "gpupdate /force",
+        "feedback": "This refreshes Group Policy; it does not directly test DC Locator."
+      },
+      {
+        "value": "D",
+        "label": "net use",
+        "feedback": "This manages network connections and does not test domain-controller discovery."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The command name begins with NLTEST and the switch refers to getting a DC.",
+    "explanation": "nltest /dsgetdc:<domain> is a useful client-side check when a computer cannot locate a domain controller.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-03",
+    "level": 1,
+    "area": "Active Directory DNS",
+    "type": "true-false",
+    "question": "A domain-joined Windows computer should normally use internal DNS servers that can resolve its Active Directory DNS namespace.",
+    "options": [
+      {
+        "value": "A",
+        "label": "True",
+        "feedback": "Correct. AD clients need access to internal DNS records, including DC Locator SRV records."
+      },
+      {
+        "value": "B",
+        "label": "False",
+        "feedback": "Public resolvers cannot be relied on to resolve private AD records, so this is not a sound client configuration."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Which DNS servers know the private SRV records published by your domain controllers?",
+    "explanation": "Domain-joined clients should use internal DNS infrastructure that hosts or resolves the AD zone. Internal DNS can forward external lookups to approved resolvers.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-04",
+    "level": 2,
+    "area": "Active Directory sites",
+    "type": "multi",
+    "question": "Which TWO configuration items are important for site-aware domain-controller discovery?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Accurate subnet objects mapped to the correct AD site",
+        "feedback": "Correct. AD uses subnet-to-site mapping to identify the client's site."
+      },
+      {
+        "value": "B",
+        "label": "Correct site links and domain-controller placement",
+        "feedback": "Correct. Site topology and domain-controller placement help clients discover an appropriate DC."
+      },
+      {
+        "value": "C",
+        "label": "Public DNS configured on every workstation",
+        "feedback": "Public DNS does not provide private AD site and DC locator data."
+      },
+      {
+        "value": "D",
+        "label": "An MX record for every domain controller",
+        "feedback": "MX records are for email routing."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "hint": "Think about how AD knows which office network a client is connected to.",
+    "explanation": "AD Sites and Services uses subnet mappings and site topology. Incorrect or missing subnet definitions can cause clients to locate unsuitable domain controllers or use remote sites.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-05",
+    "level": 2,
+    "area": "AD-integrated DNS",
+    "type": "single",
+    "question": "What is a key difference between an AD-integrated DNS zone and a standard file-backed primary zone?",
+    "options": [
+      {
+        "value": "A",
+        "label": "AD-integrated zone data is stored in AD DS and replicated through AD replication",
+        "feedback": "Correct. AD-integrated zone data is stored in the directory and replicated through AD DS."
+      },
+      {
+        "value": "B",
+        "label": "AD-integrated zones are always read-only",
+        "feedback": "AD-integrated primary zones support writable updates."
+      },
+      {
+        "value": "C",
+        "label": "AD-integrated zones cannot support dynamic updates",
+        "feedback": "AD-integrated zones support secure dynamic updates."
+      },
+      {
+        "value": "D",
+        "label": "Standard primary zones are replicated using AD replication automatically",
+        "feedback": "A standard file-backed primary zone does not automatically use AD replication."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Focus on where the zone data is stored and how it is replicated.",
+    "explanation": "AD-integrated zones store DNS data in AD DS and replicate through directory replication. They can support multi-master updates and secure dynamic updates.",
+    "sources": [
+      "dns-ad-integrated",
+      "dns-zone-types"
+    ]
+  },
+  {
+    "id": "dnsa-06",
+    "level": 2,
+    "area": "Domain join troubleshooting",
+    "type": "single",
+    "question": "A new workstation cannot join contoso.com. Its DNS server is configured as 1.1.1.1. What should you do first?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Configure it to use internal DNS that can resolve contoso.com and DC locator records",
+        "feedback": "Correct. Domain join needs to locate AD domain controllers through internal DNS records."
+      },
+      {
+        "value": "B",
+        "label": "Create a public MX record for contoso.com",
+        "feedback": "MX records do not locate domain controllers."
+      },
+      {
+        "value": "C",
+        "label": "Disable the firewall on all domain controllers",
+        "feedback": "Broadly disabling firewalls is unsafe and does not fix incorrect DNS."
+      },
+      {
+        "value": "D",
+        "label": "Add the workstation name to the hosts file",
+        "feedback": "A hosts entry does not replace AD's DNS-based service discovery."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The domain-join client needs to locate the AD domain controllers, not just resolve internet websites.",
+    "explanation": "Set the client's DNS server to the organisation's internal DNS resolver. Then test the AD SRV records and DC Locator before retrying the domain join.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad",
+      "dns-guidance"
+    ]
+  },
+  {
+    "id": "dnsa-07",
+    "level": 2,
+    "area": "DNS registration",
+    "type": "multi",
+    "question": "A newly promoted domain controller does not appear in client discovery. Which TWO checks are especially relevant?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Check Netlogon and its DNS registration activity",
+        "feedback": "Correct. Netlogon registers important domain-controller locator records."
+      },
+      {
+        "value": "B",
+        "label": "Run dcdiag /test:dns /DnsRecordRegistration /v",
+        "feedback": "Correct. dcdiag checks DNS configuration and registration."
+      },
+      {
+        "value": "C",
+        "label": "Create an MX record for the domain controller",
+        "feedback": "MX records do not publish LDAP or Kerberos locator services."
+      },
+      {
+        "value": "D",
+        "label": "Clear every client DHCP lease",
+        "feedback": "Clearing unrelated DHCP leases does not address missing DC locator registration."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "hint": "One check relates to the service that registers locator records; the other validates DNS registration.",
+    "explanation": "Check the DNS zone and client DNS configuration, then use Netlogon and dcdiag to investigate registration. Retest the SRV records and DC Locator after correcting the cause.",
+    "sources": [
+      "dns-verify-ad",
+      "dns-dcdiag",
+      "dns-dc-locator"
+    ]
+  },
+  {
+    "id": "dnsa-08",
+    "level": 2,
+    "area": "DNS and Group Policy",
+    "type": "single",
+    "question": "Users report that Group Policy is not applying and domain-controller discovery is failing. Which DNS dependency should you investigate?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DC Locator SRV records and access to the domain controller's SYSVOL/LDAP services",
+        "feedback": "Correct. Clients use DNS-based DC Locator to find domain controllers, then access directory and SYSVOL services."
+      },
+      {
+        "value": "B",
+        "label": "The domain's MX record preference",
+        "feedback": "MX records relate to mail delivery."
+      },
+      {
+        "value": "C",
+        "label": "PTR records for every printer",
+        "feedback": "Printer PTR records do not drive Group Policy discovery."
+      },
+      {
+        "value": "D",
+        "label": "The browser's DNS-over-HTTPS setting only",
+        "feedback": "DoH settings are not the only or most direct cause of DC locator and GPO failure."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Group Policy processing requires the client to locate and contact a domain controller.",
+    "explanation": "Test SRV discovery with nslookup and DC discovery with nltest. Then verify connectivity to the domain controller and SYSVOL. A DNS failure can prevent normal Group Policy processing.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-09",
+    "level": 2,
+    "area": "AD replication",
+    "type": "single",
+    "question": "An AD-integrated DNS record differs between two domain controllers. Which mechanism should you investigate first?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Active Directory replication and DNS application partition health",
+        "feedback": "Correct. AD-integrated DNS data is replicated through AD DS, so replication health and partition scope matter."
+      },
+      {
+        "value": "B",
+        "label": "AXFR zone transfer settings only",
+        "feedback": "AXFR is not the normal replication mechanism for AD-integrated zone data."
+      },
+      {
+        "value": "C",
+        "label": "The MX record for the domain",
+        "feedback": "MX records do not control AD-integrated DNS replication."
+      },
+      {
+        "value": "D",
+        "label": "The workstation's ARP table",
+        "feedback": "ARP maps IP addresses to MAC addresses and is unrelated."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Recall where an AD-integrated DNS zone stores its data.",
+    "explanation": "Check AD replication health and confirm the zone's replication scope. Do not manually edit each controller until the directory replication problem is understood.",
+    "sources": [
+      "dns-ad-integrated",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-10",
+    "level": 2,
+    "area": "Multi-homed domain controllers",
+    "type": "single",
+    "question": "A domain controller has two NICs, and clients sometimes resolve its name to an address that is not reachable from their network. What is the likely issue?",
+    "options": [
+      {
+        "value": "A",
+        "label": "The DC is registering an unintended NIC address in DNS",
+        "feedback": "Correct. Multi-homed DCs can register addresses that clients cannot use unless interfaces and registration are configured carefully."
+      },
+      {
+        "value": "B",
+        "label": "The MX record priority is too low",
+        "feedback": "MX priority affects mail routing."
+      },
+      {
+        "value": "C",
+        "label": "DNSSEC has encrypted the wrong record",
+        "feedback": "DNSSEC does not encrypt DNS records and is not an explanation for an unwanted A record."
+      },
+      {
+        "value": "D",
+        "label": "The client's DHCP lease is too short",
+        "feedback": "DHCP lease time does not explain an incorrect DC A record."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Map the unwanted IP address back to the domain controller's network adapters.",
+    "explanation": "Identify which adapter owns the unreachable IP, review DNS registration and listener configuration, correct the source and then remove the stale record after confirming it will not reappear.",
+    "sources": [
+      "dns-verify-ad",
+      "dns-dcdiag"
+    ]
+  },
+  {
+    "id": "dnsa-11",
+    "level": 2,
+    "area": "VPN and internal DNS",
+    "type": "single",
+    "question": "A VPN client can resolve public websites but not internal server names. Which setting is most likely missing or incorrect?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Internal DNS server assignment or the route to that DNS server over VPN",
+        "feedback": "Correct. VPN clients need a usable path to internal DNS and an appropriate internal resolver/search suffix."
+      },
+      {
+        "value": "B",
+        "label": "The public website's MX record",
+        "feedback": "MX records are for mail flow."
+      },
+      {
+        "value": "C",
+        "label": "The laptop's printer driver",
+        "feedback": "Printer drivers do not affect name resolution."
+      },
+      {
+        "value": "D",
+        "label": "The server's reverse PTR record only",
+        "feedback": "A missing PTR alone does not explain failed forward lookups."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The VPN is connected, but is the client able to query the organisation's internal resolver?",
+    "explanation": "Check the VPN DNS server assignment, suffix list, routes and firewall access to internal DNS. Query the internal server directly and compare with a known-good VPN client.",
+    "sources": [
+      "dns-client-troubleshooting",
+      "dns-forwarding"
+    ]
+  },
+  {
+    "id": "dnsa-12",
+    "level": 2,
+    "area": "DHCP and AD DNS",
+    "type": "multi",
+    "question": "Which THREE items would you investigate if DHCP clients stop updating their secure A and PTR records?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DHCP DNS update settings for A and PTR records",
+        "feedback": "Correct. DHCP update settings determine which records it attempts to register."
+      },
+      {
+        "value": "B",
+        "label": "Credentials used by DHCP for secure DNS updates, where configured",
+        "feedback": "Correct. Dedicated credentials can help DHCP update records consistently in secure zones."
+      },
+      {
+        "value": "C",
+        "label": "Zone secure dynamic update settings and record ownership",
+        "feedback": "Correct. Zone permissions and record ownership can block updates."
+      },
+      {
+        "value": "D",
+        "label": "Whether public DNS has an MX record for each client",
+        "feedback": "MX records are unrelated to host registration."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Think about who performs the update, which credentials it uses and whether the zone allows it.",
+    "explanation": "Review DHCP DNS update configuration, dedicated credentials, AD-integrated secure dynamic update settings and record ownership. Then test a client lease and verify both records.",
+    "sources": [
+      "dns-dynamic-updates",
+      "dns-ad-integrated"
+    ]
+  },
+  {
+    "id": "dnsa-13",
+    "level": 3,
+    "area": "DNS replication scope",
+    "type": "single",
+    "question": "Why would an administrator choose the ForestDNSZones application partition for an AD-integrated DNS zone?",
+    "options": [
+      {
+        "value": "A",
+        "label": "To replicate the zone to DNS servers across the forest that host the relevant partition",
+        "feedback": "Correct. Forest-wide DNS application partition replication is appropriate when the namespace must be available to participating DNS servers across the forest."
+      },
+      {
+        "value": "B",
+        "label": "To make the zone publicly authoritative on the internet",
+        "feedback": "This does not publish a zone to public DNS."
+      },
+      {
+        "value": "C",
+        "label": "To prevent any writable DNS server from accepting updates",
+        "feedback": "AD-integrated zones can support multi-master updates."
+      },
+      {
+        "value": "D",
+        "label": "To force all clients to use a public resolver",
+        "feedback": "This is unrelated to client resolver configuration."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Compare forest-wide replication with domain-wide replication scope.",
+    "explanation": "Choose the replication scope based on which domains and DNS servers need the zone. ForestDNSZones supports forest-wide replication; DomainDNSZones is scoped to the domain.",
+    "sources": [
+      "dns-ad-integrated",
+      "dns-verify-ad"
+    ]
+  },
+  {
+    "id": "dnsa-14",
+    "level": 3,
+    "area": "Domain controller demotion",
+    "type": "single",
+    "question": "After a domain controller is demoted, clients continue receiving its old IP address from DNS. What should be included in the cleanup?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Identify and remove stale DC locator and host records after confirming demotion and replication",
+        "feedback": "Correct. Stale A, SRV and related locator records can cause clients to try to contact a retired DC. Cleanup must be followed by replication and verification."
+      },
+      {
+        "value": "B",
+        "label": "Delete the entire AD DNS zone",
+        "feedback": "Deleting the entire zone would disrupt the domain."
+      },
+      {
+        "value": "C",
+        "label": "Disable all DNS dynamic updates",
+        "feedback": "Disabling all dynamic updates is unnecessary and may break record registration."
+      },
+      {
+        "value": "D",
+        "label": "Create a new MX record for the retired DC",
+        "feedback": "MX records are unrelated to DC locator cleanup."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think about both host records and the SRV records used by DC Locator.",
+    "explanation": "Confirm the DC is properly demoted, perform any required AD metadata cleanup, remove stale DNS records and verify that the remaining domain controllers and DNS servers converge through replication.",
+    "sources": [
+      "dns-dc-locator",
+      "dns-verify-ad",
+      "dns-dcdiag"
+    ]
+  },
+  {
+    "id": "dnsa-15",
+    "level": 3,
+    "area": "Enterprise incident response",
+    "type": "multi",
+    "question": "A single branch cannot resolve new internal records, while headquarters can. Which THREE investigation steps should come before manually creating records at the branch?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Query the branch and headquarters DNS servers directly for the same FQDN",
+        "feedback": "Direct queries establish whether the fault is client-side or resolver-specific."
+      },
+      {
+        "value": "B",
+        "label": "Check AD replication or the branch's conditional forwarding/delegation path, depending on zone ownership",
+        "feedback": "Correct. The resolution architecture determines whether to inspect AD replication or forwarding/delegation."
+      },
+      {
+        "value": "C",
+        "label": "Confirm the branch clients are using the intended DNS resolver and suffix",
+        "feedback": "Correct. A wrong client DNS server or suffix can make a healthy resolver appear broken."
+      },
+      {
+        "value": "D",
+        "label": "Copy every record manually to the branch DNS server",
+        "feedback": "Manual duplication can create inconsistent DNS data and hide the underlying failure."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Compare the same query against both resolvers before you alter authoritative data.",
+    "explanation": "Use direct queries, confirm the client's resolver and DNS suffix, then inspect the relevant replication or forwarding path. Make changes only after you know where the authoritative data is supposed to come from.",
+    "sources": [
+      "dns-ad-integrated",
+      "dns-forwarding",
+      "dns-server-troubleshoot"
+    ]
+  }
+]

@@ -50,6 +50,9 @@ for (const set of meta.quizzes ?? []) {
   const n = quizzes.filter((q) => q.quizSet === set.key).length;
   idx.push(`- [${set.name}](../site/quiz.html?set=${set.key}) (${n} questions): ${set.description}`);
 }
+if (meta.categories.some((cat) => cat.key === "dns")) {
+  idx.push("", "## Hands-on labs", "", "- [DNS hands-on labs](dns-labs.md): Ten guided labs covering Windows, Linux, Active Directory, DNS security and Azure hybrid DNS.");
+}
 idx.push("", "## Levels", "");
 for (const [k, v] of Object.entries(meta.levels)) idx.push(`- **${v.name} (level ${k}):** ${v.description}`);
 idx.push("");

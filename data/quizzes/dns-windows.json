@@ -1,0 +1,553 @@
+[
+  {
+    "id": "dnsw-01",
+    "level": 1,
+    "area": "Windows DNS basics",
+    "type": "single",
+    "question": "Which transport and port combination is required for a normal Windows DNS service design? Consider both common queries and zone transfers.",
+    "options": [
+      {
+        "value": "A",
+        "label": "UDP 53 only",
+        "feedback": "Ordinary DNS queries often use UDP, but TCP is also required for zone transfers and other DNS responses."
+      },
+      {
+        "value": "B",
+        "label": "TCP 53 only",
+        "feedback": "TCP is important but does not replace UDP for normal DNS queries."
+      },
+      {
+        "value": "C",
+        "label": "Both UDP 53 and TCP 53",
+        "feedback": "Correct. DNS implementations must support both transports; AXFR transfers use TCP."
+      },
+      {
+        "value": "D",
+        "label": "UDP 67 and TCP 68",
+        "feedback": "Those are DHCP ports, not DNS ports."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "hint": "Remember that DNS is not a UDP-only protocol.",
+    "explanation": "DNS commonly uses UDP 53 for queries, but TCP 53 is also required. Full zone transfers use TCP, and clients may retry over TCP when a UDP response is truncated.",
+    "sources": [
+      "dns-rfc7766"
+    ]
+  },
+  {
+    "id": "dnsw-02",
+    "level": 1,
+    "area": "Windows DNS PowerShell",
+    "type": "single",
+    "question": "Which PowerShell cmdlet lists the DNS zones hosted on a Windows DNS server?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Get-DnsServerZone",
+        "feedback": "Correct. Get-DnsServerZone returns details of zones on a DNS server."
+      },
+      {
+        "value": "B",
+        "label": "Get-DnsClientCache",
+        "feedback": "This inspects the local DNS client cache, not server zones."
+      },
+      {
+        "value": "C",
+        "label": "Get-DnsServerForwarder",
+        "feedback": "This retrieves server-level forwarder settings."
+      },
+      {
+        "value": "D",
+        "label": "Get-DnsServerResourceRecord",
+        "feedback": "This retrieves records from a specified zone, not the list of zones."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Look for the cmdlet whose noun is Zone.",
+    "explanation": "Get-DnsServerZone lists DNS zones. Use -ComputerName to query a remote DNS server when the required permissions and connectivity are available.",
+    "sources": [
+      "dns-get-zone",
+      "dns-dnsserver-module"
+    ]
+  },
+  {
+    "id": "dnsw-03",
+    "level": 1,
+    "area": "Windows DNS PowerShell",
+    "type": "single",
+    "question": "You need to inspect the A, CNAME and MX records stored in a particular zone. Which cmdlet is most appropriate?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Get-DnsServerResourceRecord",
+        "feedback": "Correct. This cmdlet reads resource records stored in a DNS zone."
+      },
+      {
+        "value": "B",
+        "label": "Get-DnsServerScavenging",
+        "feedback": "This reads scavenging settings, not records."
+      },
+      {
+        "value": "C",
+        "label": "Get-DnsServerForwarder",
+        "feedback": "This reads forwarder configuration."
+      },
+      {
+        "value": "D",
+        "label": "Resolve-DnsName",
+        "feedback": "This queries a name through DNS resolution; it does not enumerate zone data."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Distinguish reading records stored in a zone from sending a DNS query to resolve a name.",
+    "explanation": "Get-DnsServerResourceRecord reads records from a named zone. Resolve-DnsName tests resolution from the resolver's perspective and may return cached or recursive answers.",
+    "sources": [
+      "dns-get-record",
+      "dns-resolve-name"
+    ]
+  },
+  {
+    "id": "dnsw-04",
+    "level": 1,
+    "area": "Windows DNS zones",
+    "type": "true-false",
+    "question": "A standard DNS secondary zone is read-only on the secondary server and receives zone data from a primary or master server.",
+    "options": [
+      {
+        "value": "A",
+        "label": "True",
+        "feedback": "Correct. A secondary zone is a read-only copy maintained through zone transfers."
+      },
+      {
+        "value": "B",
+        "label": "False",
+        "feedback": "The defining property of a secondary zone is that it is read-only and updated from a master."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "A secondary zone is a copy, not the writable source.",
+    "explanation": "Secondary zones receive transferred zone data and are read-only. Updates are made on the primary or master source and then transferred.",
+    "sources": [
+      "dns-secondary-zone",
+      "dns-zone-types"
+    ]
+  },
+  {
+    "id": "dnsw-05",
+    "level": 2,
+    "area": "Zone transfers",
+    "type": "multi",
+    "question": "Which THREE controls help secure a Windows DNS zone transfer? Select all that apply.",
+    "options": [
+      {
+        "value": "A",
+        "label": "Allow transfers only to explicitly approved secondary servers",
+        "feedback": "Restricting transfers to approved servers reduces exposure of zone data."
+      },
+      {
+        "value": "B",
+        "label": "Verify the secondary server is listed as an authoritative name server where required by the design",
+        "feedback": "The primary must know and trust the intended secondary based on its configured transfer controls."
+      },
+      {
+        "value": "C",
+        "label": "Monitor transfer failures on both primary and secondary servers",
+        "feedback": "Both sides can record transfer errors and help identify whether the fault is configuration or connectivity."
+      },
+      {
+        "value": "D",
+        "label": "Allow zone transfers to any server that requests them",
+        "feedback": "Unrestricted transfers can expose internal zone data and should not be used as a general fix."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Think about authorisation, intended replication partners and troubleshooting evidence.",
+    "explanation": "Limit zone transfers to the intended secondary DNS servers. Check the primary's transfer allow-list and name-server configuration, then review events on both DNS servers. Do not enable transfers to any server.",
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-secondary-zone"
+    ]
+  },
+  {
+    "id": "dnsw-06",
+    "level": 2,
+    "area": "Forwarders and root hints",
+    "type": "single",
+    "question": "A company wants every unresolved external DNS query to pass through its approved filtering resolver for logging and policy enforcement. What should the administrator configure?",
+    "options": [
+      {
+        "value": "A",
+        "label": "A server-level DNS forwarder to the approved resolver",
+        "feedback": "Correct. A server-level forwarder can direct general unresolved queries to the approved resolver."
+      },
+      {
+        "value": "B",
+        "label": "A PTR record for the filtering resolver",
+        "feedback": "PTR records support reverse lookup and do not route queries."
+      },
+      {
+        "value": "C",
+        "label": "A reverse lookup zone for the internet",
+        "feedback": "Reverse zones do not provide general external query forwarding."
+      },
+      {
+        "value": "D",
+        "label": "A conditional forwarder for every public domain individually",
+        "feedback": "This would be impractical and is not the intended use of a general forwarder."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The requirement applies to general unresolved names, not one specific namespace.",
+    "explanation": "A server-level forwarder sends unresolved queries to a designated upstream resolver. Conditional forwarders are intended for specific namespaces.",
+    "sources": [
+      "dns-forwarding",
+      "dns-configure-forwarding"
+    ]
+  },
+  {
+    "id": "dnsw-07",
+    "level": 2,
+    "area": "DNS diagnostics",
+    "type": "single",
+    "question": "Where should you look first for Windows DNS Server service errors and warnings?",
+    "options": [
+      {
+        "value": "A",
+        "label": "DNS Server, System and Application event logs",
+        "feedback": "Correct. Microsoft recommends checking DNS Server, System and Application logs."
+      },
+      {
+        "value": "B",
+        "label": "Only the DHCP Server log",
+        "feedback": "DHCP logs may matter for DHCP registration, but they are not the only or first place for DNS Server service diagnostics."
+      },
+      {
+        "value": "C",
+        "label": "Only the Windows Update log",
+        "feedback": "Windows Update events are not the primary DNS Server diagnostic source."
+      },
+      {
+        "value": "D",
+        "label": "Only the local user's DNS client cache",
+        "feedback": "The local cache does not contain server service event history."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Think about the Windows logs associated with a server role and the operating system.",
+    "explanation": "Use Event Viewer to inspect DNS Server, System and Application logs. Capture timestamps and affected queries so the events can be correlated with user reports.",
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-logging"
+    ]
+  },
+  {
+    "id": "dnsw-08",
+    "level": 2,
+    "area": "DNS cache operations",
+    "type": "single",
+    "question": "A DNS server is returning a stale cached answer to clients. Which command clears the DNS Server's resolver cache rather than a workstation's cache?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Clear-DnsServerCache",
+        "feedback": "Correct. Clear-DnsServerCache clears the DNS Server service cache."
+      },
+      {
+        "value": "B",
+        "label": "ipconfig /flushdns",
+        "feedback": "This clears the local Windows DNS client cache on the computer where it runs."
+      },
+      {
+        "value": "C",
+        "label": "Clear-DnsClientCache",
+        "feedback": "This is a local DNS client cache operation, not the DNS Server role cache."
+      },
+      {
+        "value": "D",
+        "label": "Get-DnsServerZone",
+        "feedback": "This lists zones and does not clear cache."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Separate the DNS Server service cache from the local DNS client cache.",
+    "explanation": "Clear-DnsServerCache operates on the Windows DNS Server cache. ipconfig /flushdns and Clear-DnsClientCache operate on the local Windows DNS client cache.",
+    "sources": [
+      "dns-clear-cache",
+      "ipconfig"
+    ]
+  },
+  {
+    "id": "dnsw-09",
+    "level": 2,
+    "area": "DNS diagnostics",
+    "type": "single",
+    "question": "A DNS server process is running, but clients receive no response when querying one specific server IP. Which check is especially relevant?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Confirm the DNS Server service is listening on that IP address",
+        "feedback": "Correct. DNS can be restricted to selected network interfaces or addresses."
+      },
+      {
+        "value": "B",
+        "label": "Recreate every A record in the zone",
+        "feedback": "A listener issue is not fixed by recreating unrelated zone records."
+      },
+      {
+        "value": "C",
+        "label": "Change all clients to public DNS immediately",
+        "feedback": "This bypasses internal DNS and can break private namespace resolution."
+      },
+      {
+        "value": "D",
+        "label": "Delete the server's root hints",
+        "feedback": "Root hints do not determine whether the service listens on a local interface."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "A running process does not guarantee it is bound to every configured network address.",
+    "explanation": "Check DNS Server interface/listening settings, server IP configuration, firewall paths and whether the client is querying the intended address.",
+    "sources": [
+      "dns-server-troubleshoot"
+    ]
+  },
+  {
+    "id": "dnsw-10",
+    "level": 2,
+    "area": "DNS logging",
+    "type": "true-false",
+    "question": "Windows DNS debug logging should normally be left enabled permanently because it has no meaningful performance or storage impact.",
+    "options": [
+      {
+        "value": "A",
+        "label": "True",
+        "feedback": "Debug logging can be resource intensive and should be used temporarily for targeted diagnostics."
+      },
+      {
+        "value": "B",
+        "label": "False",
+        "feedback": "Correct. Debug logging can increase resource usage and consume disk space, so it should be enabled only when needed and disabled after collection."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "hint": "Consider the impact of logging packet-level detail continuously.",
+    "explanation": "Microsoft warns that DNS debug logging can affect performance and consume disk space. Enable it temporarily for a defined investigation and turn it off afterwards.",
+    "sources": [
+      "dns-logging"
+    ]
+  },
+  {
+    "id": "dnsw-11",
+    "level": 2,
+    "area": "DNS policy",
+    "type": "multi",
+    "question": "A Windows DNS administrator wants branch clients to receive a branch-local service address while headquarters clients receive a central address. Which TWO features are relevant?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Client subnet definitions",
+        "feedback": "Client subnet definitions can identify the source network of a query."
+      },
+      {
+        "value": "B",
+        "label": "DNS query resolution policies and zone scopes",
+        "feedback": "Correct. Query resolution policies can select responses using client subnet and zone scope information."
+      },
+      {
+        "value": "C",
+        "label": "A PTR record on each workstation",
+        "feedback": "PTR records do not choose different forward answers for client groups."
+      },
+      {
+        "value": "D",
+        "label": "Changing the MX record preference",
+        "feedback": "MX preference affects mail exchanger choice, not application server address selection."
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "hint": "Think about selecting a DNS response based on the client's source subnet.",
+    "explanation": "Windows DNS policies can match client subnet objects and use zone scopes to provide different answers. Test from each intended subnet and document the default response.",
+    "sources": [
+      "dns-dnsserver-module"
+    ]
+  },
+  {
+    "id": "dnsw-12",
+    "level": 2,
+    "area": "Zone transfers",
+    "type": "single",
+    "question": "A full DNS zone transfer (AXFR) between primary and secondary servers normally uses which transport?",
+    "options": [
+      {
+        "value": "A",
+        "label": "TCP 53",
+        "feedback": "Correct. AXFR uses TCP, which supports the reliable transfer of the full zone."
+      },
+      {
+        "value": "B",
+        "label": "UDP 53 only",
+        "feedback": "UDP is common for regular DNS queries but not full AXFR zone transfers."
+      },
+      {
+        "value": "C",
+        "label": "TCP 445",
+        "feedback": "TCP 445 is SMB."
+      },
+      {
+        "value": "D",
+        "label": "UDP 67",
+        "feedback": "UDP 67 is associated with DHCP server traffic."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "A zone transfer can contain much more data than a standard DNS reply.",
+    "explanation": "Full zone transfers use TCP port 53. Ensure firewalls permit the transfer path between the primary and approved secondary servers.",
+    "sources": [
+      "dns-rfc7766",
+      "dns-secondary-zone"
+    ]
+  },
+  {
+    "id": "dnsw-13",
+    "level": 2,
+    "area": "Forwarders and root hints",
+    "type": "single",
+    "question": "Which cmdlet retrieves the current server-level DNS forwarder configuration?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Get-DnsServerForwarder",
+        "feedback": "Correct. Get-DnsServerForwarder returns configured server-level forwarders."
+      },
+      {
+        "value": "B",
+        "label": "Get-DnsServerZone",
+        "feedback": "This lists zones."
+      },
+      {
+        "value": "C",
+        "label": "Get-DnsServerResourceRecord",
+        "feedback": "This retrieves records from a zone."
+      },
+      {
+        "value": "D",
+        "label": "Get-DnsClientServerAddress",
+        "feedback": "This reads DNS server addresses configured on local network adapters, not the DNS Server role's upstream forwarders."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "The question is about the DNS Server role's upstream configuration, not the client's resolver address.",
+    "explanation": "Get-DnsServerForwarder inspects the DNS Server service's forwarding configuration. A separate command is used to inspect client DNS server addresses on a workstation.",
+    "sources": [
+      "dns-get-forwarder",
+      "dns-dnsserver-module"
+    ]
+  },
+  {
+    "id": "dnsw-14",
+    "level": 3,
+    "area": "Resolver security",
+    "type": "single",
+    "question": "Why should an internet-facing authoritative DNS server generally not provide unrestricted recursive resolution to arbitrary internet clients?",
+    "options": [
+      {
+        "value": "A",
+        "label": "It can become an open resolver abused for reflection or amplification attacks",
+        "feedback": "Correct. Open recursion can be abused as part of DNS reflection/amplification attacks."
+      },
+      {
+        "value": "B",
+        "label": "It cannot answer authoritative records if recursion is disabled",
+        "feedback": "An authoritative server can still answer authoritatively for its hosted zones when recursion is disabled."
+      },
+      {
+        "value": "C",
+        "label": "It prevents clients from receiving MX records",
+        "feedback": "MX records are authoritative zone data and can still be returned."
+      },
+      {
+        "value": "D",
+        "label": "It disables TCP port 53",
+        "feedback": "TCP support is separate from whether recursion is enabled."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "hint": "Separate answering for the zones the server hosts from resolving names on behalf of arbitrary clients.",
+    "explanation": "Public authoritative DNS should answer for its own zones while recursion is restricted or disabled for untrusted clients. Internal recursive resolvers should be limited to trusted clients.",
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-architecture"
+    ]
+  },
+  {
+    "id": "dnsw-15",
+    "level": 3,
+    "area": "DNS server change control",
+    "type": "multi",
+    "question": "A DNS administrator is preparing to change a production record. Which THREE actions are good practice?",
+    "options": [
+      {
+        "value": "A",
+        "label": "Record the current value, TTL and affected services",
+        "feedback": "Capturing current data and TTL supports impact assessment and rollback."
+      },
+      {
+        "value": "B",
+        "label": "Test the intended new answer against the authoritative server and representative resolvers",
+        "feedback": "Testing authoritative and recursive answers shows whether the new record is visible through the intended paths."
+      },
+      {
+        "value": "C",
+        "label": "Define a rollback trigger and verify from affected client networks after the change",
+        "feedback": "A documented rollback and client-side validation reduce operational risk."
+      },
+      {
+        "value": "D",
+        "label": "Clear every DNS cache before recording the current state",
+        "feedback": "Clearing caches before baseline collection destroys useful evidence and does not solve all upstream caches."
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hint": "Think about baseline, validation and rollback.",
+    "explanation": "A safe DNS change includes a baseline, awareness of TTL and cached answers, authoritative and resolver testing, a rollback plan and post-change validation from real client networks.",
+    "sources": [
+      "dns-rfc1035",
+      "dns-server-troubleshoot"
+    ]
+  }
+]
