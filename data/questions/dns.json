@@ -473,5 +473,785 @@
       "dns-zone-types",
       "dns-rfc1034"
     ]
+  },
+  {
+    "id": "dns-16",
+    "level": 1,
+    "question": "A user receives NXDOMAIN when opening an internal application. What does NXDOMAIN mean, and how is it different from SERVFAIL or a timeout?",
+    "tests": "Reading common DNS failure responses and choosing the next diagnostic step.",
+    "keyPoints": [
+      "NXDOMAIN means the queried name does not exist in the DNS response context",
+      "SERVFAIL means the server could not complete the query, often because of an upstream, authoritative or validation problem",
+      "A timeout means no usable response arrived from the DNS server within the wait period",
+      "Query the intended DNS server directly and confirm the exact fully qualified name",
+      "Compare affected and known-good clients before changing records"
+    ],
+    "answer": "NXDOMAIN means the DNS server is saying that the queried name does not exist. I would first confirm the spelling and exact FQDN, then query the organisation's internal DNS server directly with nslookup or Resolve-DnsName. I would check whether the record exists in the expected zone and whether the client is using the correct DNS suffix.\n\nSERVFAIL is different: the server could not complete the lookup. That can point to an upstream resolution problem, a broken delegation, an unavailable authoritative server or DNSSEC validation failure. A timeout means the client did not receive a response in time, so I would check server reachability, the DNS service and firewall paths.\n\nI would avoid creating a record until I know whether the name is genuinely missing or the server is failing to resolve it.",
+    "eli10": "NXDOMAIN is like asking reception for a person who is not in the directory. SERVFAIL is reception saying the directory system is broken. A timeout is reception not answering at all.",
+    "inPractice": "Use nslookup <name> <DNS-server-IP> or Resolve-DnsName -Name <name> -Server <DNS-server-IP>. Compare the response code and query more than one internal resolver before making a change.",
+    "pitfalls": [
+      "Treating every DNS error as a missing A record",
+      "Restarting a DNS service without checking whether the problem is name, server or network",
+      "Failing to query the DNS server configured on the affected client"
+    ],
+    "followUps": [
+      "What does REFUSED mean?",
+      "How would you distinguish NXDOMAIN from a missing record in the wrong zone?",
+      "What can cause SERVFAIL when DNSSEC validation is enabled?"
+    ],
+    "sources": [
+      "dns-queries",
+      "dns-server-troubleshoot",
+      "dns-resolve-name"
+    ]
+  },
+  {
+    "id": "dns-17",
+    "level": 1,
+    "question": "Does DNS use UDP or TCP port 53? Explain when each transport is used.",
+    "tests": "Understanding DNS transport and basic firewall troubleshooting.",
+    "keyPoints": [
+      "DNS commonly uses UDP port 53 for ordinary queries",
+      "DNS implementations must also support TCP port 53",
+      "TCP is used for full zone transfers and can be used for larger responses or retry after truncation",
+      "A firewall must not assume DNS is UDP-only",
+      "Test the actual query path instead of relying only on a generic TCP port test"
+    ],
+    "answer": "DNS commonly uses UDP port 53 for normal queries because it has low overhead. DNS also uses TCP port 53. Full zone transfers use TCP, and TCP is also needed for larger DNS responses or when a response is truncated and the client retries over TCP.\n\nFor troubleshooting, I would check both UDP and TCP paths between the relevant DNS servers and clients. Test-NetConnection can test TCP connectivity to port 53, but it does not prove that UDP DNS traffic is working. I would also run a real DNS query against the specific server and inspect firewall or packet-capture evidence if needed.",
+    "eli10": "UDP is like sending a quick postcard. TCP is like making a reliable phone call when the message is too large or needs a confirmed conversation.",
+    "inPractice": "RFC 7766 requires general-purpose DNS implementations to support both UDP and TCP. Zone transfers such as AXFR use TCP. Firewall rules should allow the transports required by the service design.",
+    "pitfalls": [
+      "Saying DNS only uses UDP",
+      "Assuming Test-NetConnection -Port 53 verifies UDP",
+      "Blocking TCP 53 and then wondering why transfers or large DNS replies fail"
+    ],
+    "followUps": [
+      "What does a truncated DNS response look like?",
+      "How can you force a TCP query with dig?",
+      "Why are zone transfers performed over TCP?"
+    ],
+    "sources": [
+      "dns-rfc7766",
+      "dns-server-troubleshoot",
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "dns-18",
+    "level": 1,
+    "question": "How do DHCP and DNS work together when a workstation joins a network?",
+    "tests": "Understanding how clients receive DNS server and suffix settings and how dynamic registration can follow.",
+    "keyPoints": [
+      "DHCP option 006 supplies DNS server addresses",
+      "DHCP option 015 supplies the DNS domain name when configured",
+      "Clients use the supplied DNS servers for name resolution",
+      "Dynamic DNS registration may update A and PTR records",
+      "Wrong DHCP DNS settings can affect many clients at once"
+    ],
+    "answer": "DHCP gives a workstation its IP configuration and can also provide DNS settings. In a Windows DHCP scope, option 006 supplies DNS server addresses and option 015 supplies the DNS domain name. The client then uses those DNS servers and can append the DNS suffix when resolving short names.\n\nDepending on the configuration, the client or DHCP server can register A and PTR records through dynamic DNS. If many users on one subnet suddenly use the wrong DNS server, I would check the DHCP scope and any option overrides before changing individual workstations.\n\nI would compare ipconfig /all on an affected client with a known-good client and then test resolution against the configured server.",
+    "eli10": "DHCP is the person who gives you your desk, the building directory address and the department name. DNS is the directory you use after that.",
+    "inPractice": "Review DHCP scope options 006 and 015, lease details and the DNS dynamic update settings. Validate client settings with ipconfig /all and query the DNS server directly.",
+    "pitfalls": [
+      "Changing DNS manually on one PC when DHCP is distributing the wrong server to an entire subnet",
+      "Confusing option 006 with the default gateway option",
+      "Assuming DHCP always registers every record itself"
+    ],
+    "followUps": [
+      "What DHCP option supplies the default gateway?",
+      "How can DHCP register records on behalf of clients?",
+      "What would you check if only PTR records are missing?"
+    ],
+    "sources": [
+      "rfc2131",
+      "dns-dynamic-updates",
+      "ipconfig"
+    ]
+  },
+  {
+    "id": "dns-19",
+    "level": 1,
+    "question": "Which Windows commands would you use to investigate a DNS problem on a workstation, and what does each one tell you?",
+    "tests": "Selecting useful client-side DNS tools rather than running commands at random.",
+    "keyPoints": [
+      "ipconfig /all shows configured DNS servers and DNS suffixes",
+      "Resolve-DnsName performs a DNS lookup and supports record types and a specified server",
+      "nslookup queries DNS servers directly and can target a particular server",
+      "ipconfig /displaydns shows the local DNS client cache",
+      "ipconfig /flushdns clears the local Windows DNS client cache only"
+    ],
+    "answer": "I would start with ipconfig /all to confirm the workstation's IP configuration, DNS server addresses and DNS suffix. Then I would use Resolve-DnsName to query the name, and I can specify a server with -Server to compare resolvers. nslookup is also useful for direct queries and for checking record types such as SRV or MX.\n\nIf the result looks stale, ipconfig /displaydns shows the local DNS client cache. I can clear that cache with ipconfig /flushdns, then repeat the test. I would remember that this only clears the workstation's cache, not the cache on a central DNS server.\n\nThe key is to record the result before changing anything, then compare the affected device with a known-good one.",
+    "eli10": "These are different ways to ask the directory a question: check which directory you have, ask a specific directory, and inspect or refresh your own saved notes.",
+    "inPractice": "Microsoft documents ipconfig and nslookup as Windows networking tools. Resolve-DnsName is the PowerShell equivalent for DNS-only queries and can target a specific DNS server.",
+    "pitfalls": [
+      "Running ipconfig /flushdns before recording the original result",
+      "Assuming nslookup uses every local name-resolution mechanism",
+      "Confusing the client cache with the DNS server cache"
+    ],
+    "followUps": [
+      "How would you query an SRV record?",
+      "How do you query a particular DNS server?",
+      "What is the difference between Clear-DnsClientCache and Clear-DnsServerCache?"
+    ],
+    "sources": [
+      "ipconfig",
+      "nslookup",
+      "dns-resolve-name"
+    ]
+  },
+  {
+    "id": "dns-20",
+    "level": 1,
+    "question": "What is the difference between a recursive DNS query and an iterative DNS query?",
+    "tests": "Understanding what the client asks its resolver to do and how resolvers follow referrals.",
+    "keyPoints": [
+      "A recursive query asks the resolver to return a final answer or an error",
+      "An iterative query allows a DNS server to return the best referral or answer it has",
+      "A stub client typically sends a recursive query to its configured resolver",
+      "The resolver may use iterative queries to root, TLD and authoritative servers",
+      "Caching can let the resolver answer without contacting the hierarchy"
+    ],
+    "answer": "A recursive query asks the DNS server to take responsibility for finding the final answer or returning an error. A normal workstation usually sends this type of query to its configured recursive resolver.\n\nAn iterative query allows a server to return the best information it has, often a referral to another DNS server. The recursive resolver can use iterative queries to follow the DNS hierarchy from root servers to TLD and authoritative servers.\n\nI would explain the distinction by separating what the client asks its resolver to do from how the resolver obtains the answer. The resolver may also have the answer cached, so it does not always need to contact other servers.",
+    "eli10": "A recursive question is asking one person to find the full answer for you. An iterative question is asking each desk where to go next until you reach the right person.",
+    "inPractice": "RFC 1034 describes recursive and iterative query behaviour. Microsoft DNS architecture documentation explains how Windows DNS servers perform recursion and use root hints or forwarders.",
+    "pitfalls": [
+      "Saying a workstation normally contacts root servers directly",
+      "Calling a referral a final answer",
+      "Forgetting that a recursive resolver can answer from cache"
+    ],
+    "followUps": [
+      "What is a referral?",
+      "What is the role of root hints?",
+      "How does caching reduce DNS traffic?"
+    ],
+    "sources": [
+      "dns-rfc1034",
+      "dns-architecture",
+      "dns-queries"
+    ]
+  },
+  {
+    "id": "dns-21",
+    "level": 1,
+    "question": "Why can a fully qualified domain name work while a short hostname fails?",
+    "tests": "Understanding short-name expansion and DNS suffix configuration.",
+    "keyPoints": [
+      "A short single-label name is not the same query as an FQDN",
+      "Windows can append the primary DNS suffix or connection-specific suffix",
+      "A DNS suffix search list can define multiple suffixes",
+      "ipconfig /all helps inspect the suffix configuration",
+      "Correct the client, DHCP or policy source instead of duplicating records"
+    ],
+    "answer": "A fully qualified domain name contains the complete DNS name, such as fileserver.branch.example. A short name such as fileserver does not tell DNS which domain should be searched.\n\nWindows can append the primary DNS suffix, a connection-specific suffix or entries in a configured DNS suffix search list. If the FQDN works but the short name does not, I would inspect ipconfig /all and check whether Group Policy or DHCP is supplying the intended suffix.\n\nI would test the full name and each expected suffix before creating any new records. That avoids duplicate or ambiguous host records that hide the real client configuration problem.",
+    "eli10": "Asking for 'Alex' is vague if a company has several people called Alex. Adding the department name tells reception which Alex you mean.",
+    "inPractice": "Short-name resolution depends on client suffix configuration. Windows can use primary and connection-specific DNS suffixes and a configured suffix search list.",
+    "pitfalls": [
+      "Assuming a short name and FQDN are identical",
+      "Adding an unnecessary short-name DNS record before checking suffix settings",
+      "Ignoring VPN-specific DNS suffix behaviour"
+    ],
+    "followUps": [
+      "Where does Windows show the primary DNS suffix?",
+      "How can Group Policy configure a suffix search list?",
+      "What is the risk of a very long suffix search list?"
+    ],
+    "sources": [
+      "dns-suffix-search",
+      "dns-client-troubleshooting",
+      "ipconfig"
+    ]
+  },
+  {
+    "id": "dns-22",
+    "level": 2,
+    "question": "How would you use PowerShell to inspect DNS zones and records on a Windows DNS server?",
+    "tests": "Using the DnsServer module to investigate authoritative data safely.",
+    "keyPoints": [
+      "Get-DnsServerZone lists configured zones",
+      "Get-DnsServerResourceRecord reads records from a selected zone",
+      "-ComputerName can target a remote DNS server",
+      "Compare the same record on more than one authoritative server where appropriate",
+      "Use read commands before modifying production records"
+    ],
+    "answer": "I would use the DnsServer PowerShell module. Get-DnsServerZone lists the zones hosted by a DNS server. To inspect records, I would run Get-DnsServerResourceRecord -ZoneName 'corp.example' and optionally specify -Name or -RRType to narrow the results.\n\nFor a remote DNS server, I can use -ComputerName. I would first identify whether the zone is AD-integrated, file-backed, primary or secondary, then compare the record on the relevant servers. I would keep the initial checks read-only and export or document the existing record before making any change.\n\nFor repeatable work, PowerShell is useful because the output can be filtered, compared and captured in a change record.",
+    "eli10": "Instead of walking through every page of the directory, PowerShell lets you ask for a particular section or entry and get the result in a consistent format.",
+    "inPractice": "Get-DnsServerZone and Get-DnsServerResourceRecord are read operations in the DnsServer module. They support specifying the server with -ComputerName.",
+    "pitfalls": [
+      "Editing records before checking the zone and existing value",
+      "Forgetting that a secondary zone is read-only",
+      "Querying the local DNS server when the client uses a different resolver"
+    ],
+    "followUps": [
+      "How do you list only forward lookup zones?",
+      "How do you retrieve one A record?",
+      "Which cmdlet adds a resource record?"
+    ],
+    "sources": [
+      "dns-get-zone",
+      "dns-get-record",
+      "dns-dnsserver-module"
+    ]
+  },
+  {
+    "id": "dns-23",
+    "level": 2,
+    "question": "A secondary DNS server is not receiving updates from its primary zone. How do you troubleshoot zone transfers?",
+    "tests": "Troubleshooting AXFR/IXFR, transfer permissions, notifications and TCP reachability.",
+    "keyPoints": [
+      "A secondary zone receives read-only copies through zone transfers",
+      "Full transfers use AXFR and incremental transfers can use IXFR",
+      "Zone transfers use TCP port 53",
+      "The primary must permit the secondary server to transfer the zone",
+      "Check master server address, Name Servers/transfer settings, notifications and event logs"
+    ],
+    "answer": "I would first confirm which server is primary and which is secondary, and verify that the secondary points to the correct master server. A secondary zone is a read-only copy and relies on zone transfers to receive updates. Full transfers use AXFR and incremental transfers can use IXFR. These transfers use TCP port 53.\n\nOn the primary, I would check the zone's transfer settings and confirm the secondary is explicitly authorised. I would check the Name Servers tab, the transfer allow-list, notifications and firewall rules. On both servers I would review DNS Server events for transfer failures.\n\nI would not enable unrestricted zone transfers to solve the issue. I would allow only the intended secondary servers and then verify the serial number and records on the secondary.",
+    "eli10": "The primary directory is the master copy. The secondary office gets an authorised copy. If the photocopier cannot connect or is not on the approved list, it never receives updates.",
+    "inPractice": "Windows DNS supports secondary zones and zone transfer controls. RFC 7766 explains TCP support requirements; Microsoft troubleshooting guidance lists transfer permissions, server lists, logs and network access as checks.",
+    "pitfalls": [
+      "Opening zone transfers to any server",
+      "Testing only UDP 53 and forgetting TCP 53",
+      "Assuming a secondary zone should accept manual record edits"
+    ],
+    "followUps": [
+      "What is the difference between AXFR and IXFR?",
+      "What does the SOA serial number help you determine?",
+      "Why should zone transfers be restricted?"
+    ],
+    "sources": [
+      "dns-secondary-zone",
+      "dns-server-troubleshoot",
+      "dns-rfc7766"
+    ]
+  },
+  {
+    "id": "dns-24",
+    "level": 2,
+    "question": "A Windows DNS server is intermittently failing queries. What logs and diagnostics would you collect before changing its configuration?",
+    "tests": "Structured server-side DNS troubleshooting and safe use of debug logging.",
+    "keyPoints": [
+      "Check DNS Server, System and Application event logs",
+      "Record the exact query, client, resolver and time of failure",
+      "Test server responsiveness with nslookup against the DNS server IP",
+      "Check authoritative data, recursion, zone transfers and server interfaces",
+      "Enable packet debug logging only temporarily because it can consume resources"
+    ],
+    "answer": "I would capture the scope and timing first: which clients, which names, which DNS server and whether failures are timeouts, SERVFAIL or REFUSED. I would inspect the DNS Server, System and Application logs in Event Viewer and test a known query with nslookup against the server's IP address.\n\nI would then separate authoritative-data problems from recursion, forwarding, zone-transfer and network issues. If the event logs do not give enough detail, I may enable DNS debug logging temporarily for the specific packet directions and query types I need. I would monitor disk and CPU impact, capture the evidence, then disable verbose logging when the test is complete.\n\nI would avoid restarting the service or changing recursion before I understand the failure pattern.",
+    "eli10": "A doctor checks the symptoms, time and test results before changing the treatment. DNS logs are the patient's history, not a reason to randomly restart the server.",
+    "inPractice": "Microsoft recommends checking Application, System and DNS Server logs and using targeted nslookup queries. DNS debug logging can be resource intensive and should be temporary.",
+    "pitfalls": [
+      "Turning on verbose debug logging indefinitely",
+      "Capturing logs without timestamps or affected client details",
+      "Treating a server timeout the same as an authoritative NXDOMAIN response"
+    ],
+    "followUps": [
+      "Where is the default DNS debug log located?",
+      "What does REFUSED suggest?",
+      "How do you safely stop collecting debug logs?"
+    ],
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-logging",
+      "dns-guidance"
+    ]
+  },
+  {
+    "id": "dns-25",
+    "level": 2,
+    "question": "A DNS server is running, but clients report that it does not answer queries sent to one of its IP addresses. What would you inspect?",
+    "tests": "Separating service state, listener interfaces, firewall paths and routing.",
+    "keyPoints": [
+      "Confirm the DNS Server service is running",
+      "Check the server's configured listening interfaces",
+      "Verify the client is querying the correct server address",
+      "Test UDP and TCP 53 paths and inspect firewall rules",
+      "Check routing, VLAN and network interface configuration"
+    ],
+    "answer": "I would confirm the DNS Server service is running, then check whether it is configured to listen on the IP address the client is querying. A server may have multiple network adapters or addresses, and DNS can be restricted to selected interfaces.\n\nI would verify the client's configured DNS address with ipconfig /all and run a query directly against that address. I would test TCP 53 separately, remembering that Test-NetConnection does not prove UDP is working. I would then check the Windows firewall, network firewall, routing and VLAN configuration between the client and server.\n\nI would compare another client and another server IP to establish whether the fault is listener-specific or network-wide.",
+    "eli10": "The receptionist may be at work but only answering the phone at one of the office numbers. You need to make sure you are calling the number that is actually connected.",
+    "inPractice": "Microsoft's DNS troubleshooting guidance recommends verifying IP configuration, server responsiveness and whether the DNS service is listening on the queried address. DNS requires UDP and TCP transport support.",
+    "pitfalls": [
+      "Assuming a running service listens on every interface",
+      "Checking only TCP 53 and concluding UDP works",
+      "Changing client DNS settings without recording the original values"
+    ],
+    "followUps": [
+      "How would you inspect a server's listening interfaces?",
+      "Which event logs would you inspect?",
+      "How would you isolate a network firewall issue?"
+    ],
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-rfc7766",
+      "test-netconnection"
+    ]
+  },
+  {
+    "id": "dns-26",
+    "level": 2,
+    "question": "When would you use root hints instead of a DNS forwarder, and how can the two settings work together?",
+    "tests": "Understanding the resolver's upstream path and fallback behaviour.",
+    "keyPoints": [
+      "Root hints identify DNS root servers for iterative resolution",
+      "A forwarder sends unresolved queries to a designated upstream resolver",
+      "Forwarders centralise policy, filtering or logging at an upstream resolver",
+      "Windows DNS can be configured to use root hints if forwarders are unavailable",
+      "Validate recursion and the intended fallback path rather than assuming it"
+    ],
+    "answer": "Root hints are the list of root DNS servers that a recursive DNS server can contact to begin iterative resolution. A forwarder is another DNS server that receives unresolved queries and performs resolution on behalf of the local server.\n\nAn organisation may use forwarders to centralise internet DNS resolution through a security appliance or approved resolver. Root hints can provide a fallback if the server is configured to use them when forwarders are unavailable. The right design depends on policy, security and availability requirements.\n\nI would inspect the configured forwarders, root hints and fallback setting, then test a public name and a private name separately. I would also confirm that recursion is restricted to authorised internal clients.",
+    "eli10": "Root hints are a map to the top of the DNS hierarchy. A forwarder is a trusted colleague who looks up the answer for you. You can choose which route the office uses when the usual helper is unavailable.",
+    "inPractice": "Windows DNS supports both forwarders and root hints. The configured fallback behaviour controls whether root hints are used if forwarders cannot be reached.",
+    "pitfalls": [
+      "Assuming a forwarder is authoritative for every domain",
+      "Leaving recursion open to untrusted networks",
+      "Not documenting whether root-hint fallback is enabled"
+    ],
+    "followUps": [
+      "What is recursion?",
+      "How do you inspect forwarders with PowerShell?",
+      "Why might an organisation force all external DNS through a filtering resolver?"
+    ],
+    "sources": [
+      "dns-forwarding",
+      "dns-configure-forwarding",
+      "dns-get-forwarder",
+      "dns-architecture"
+    ]
+  },
+  {
+    "id": "dns-27",
+    "level": 2,
+    "question": "Explain the difference between DNS delegation, a conditional forwarder and a stub zone.",
+    "tests": "Choosing the correct mechanism for separate namespaces and administrative ownership.",
+    "keyPoints": [
+      "Delegation in a parent zone uses NS records to point to a child zone's authoritative servers",
+      "A conditional forwarder sends queries for a namespace to specified DNS servers",
+      "A stub zone stores records that identify the authoritative servers for another zone",
+      "Delegation is part of the DNS namespace hierarchy",
+      "The choice depends on who owns the child zone and how the resolver should locate it"
+    ],
+    "answer": "Delegation is part of the DNS hierarchy. A parent zone contains NS records that identify the authoritative name servers for a child zone, and glue records may be needed when the name server is inside the delegated child domain.\n\nA conditional forwarder is a local resolver configuration. It tells a DNS server to send queries for a particular namespace to specified DNS servers. A stub zone holds a limited set of records, including SOA and NS information, so the server can discover the authoritative servers for another zone.\n\nI would choose delegation when I am designing the namespace hierarchy, a conditional forwarder when I need to route queries for a known partner or remote namespace, and a stub zone when I want DNS to maintain authoritative-server information for another zone.",
+    "eli10": "Delegation is like officially creating a new department and listing its office. A conditional forwarder is like sending every question about one department to its desk. A stub zone is a small directory card showing where that department's full records are kept.",
+    "inPractice": "Windows DNS supports stub zones and conditional forwarders. DNS delegation uses NS records in the parent zone. The mechanisms have different ownership and update behaviours.",
+    "pitfalls": [
+      "Calling a conditional forwarder a DNS delegation",
+      "Expecting a stub zone to contain every host record in the remote zone",
+      "Forgetting glue records when a delegated name server is inside the child namespace"
+    ],
+    "followUps": [
+      "When is a glue record required?",
+      "What records are held in a stub zone?",
+      "How do you test a conditional forwarder?"
+    ],
+    "sources": [
+      "dns-zone-types",
+      "dns-forwarding",
+      "dns-add-conditional-forwarder",
+      "dns-rfc1034"
+    ]
+  },
+  {
+    "id": "dns-28",
+    "level": 2,
+    "question": "How can Windows DNS policies and client subnets be used to return different answers to different groups of clients?",
+    "tests": "Understanding DNS query resolution policies and location-aware responses.",
+    "keyPoints": [
+      "A client subnet object represents a range of client IP addresses",
+      "DNS policies can match client subnet, transport, FQDN or other query conditions",
+      "Zone scopes can hold different versions of records",
+      "Policies can return different responses for internal, branch or external clients",
+      "Test policy matching carefully to avoid unexpected DNS answers"
+    ],
+    "answer": "Windows DNS policies allow a DNS administrator to apply rules to queries. For example, I can define client subnet objects and use a query resolution policy to return a record from a particular zone scope based on where the client is located.\n\nThis can support split-brain DNS or location-aware resolution. A branch office might receive the IP of a local service, while another network receives a central service address. I would document the client subnet ranges, zone scopes, policy order and default behaviour. I would test with clients from each intended subnet and also from a subnet that should match no special policy.\n\nI would not make a production policy change without recording the current answers and defining a rollback path.",
+    "eli10": "A company can have different reception desks for different offices. The caller's location determines which office directory they are given.",
+    "inPractice": "Windows Server DNS policies can use client subnet objects and zone scopes to influence query responses. The DnsServer PowerShell module contains cmdlets for client subnets and query resolution policies.",
+    "pitfalls": [
+      "Assuming DNS policies automatically know a user's physical office",
+      "Creating overlapping client subnet definitions without testing precedence",
+      "Forgetting the default response when no policy matches"
+    ],
+    "followUps": [
+      "What is a zone scope?",
+      "How would you test the policy from two subnets?",
+      "What risks come with split-brain DNS?"
+    ],
+    "sources": [
+      "dns-dnsserver-module",
+      "dns-architecture"
+    ]
+  },
+  {
+    "id": "dns-29",
+    "level": 2,
+    "question": "How would you troubleshoot DNS resolution on an Ubuntu or other systemd-based Linux server?",
+    "tests": "Using Linux resolver configuration and query tools to isolate local and upstream DNS issues.",
+    "keyPoints": [
+      "resolvectl status shows per-link DNS servers and search domains when systemd-resolved is used",
+      "resolvectl query asks the system resolver to resolve a name",
+      "dig can query a selected DNS server and record type directly",
+      "/etc/resolv.conf may be a symlink or managed file, not always the source of truth",
+      "Compare the system resolver with a direct query to isolate local configuration"
+    ],
+    "answer": "On a systemd-based Linux system, I would start with resolvectl status to see the DNS servers and search domains configured for each interface. I would use resolvectl query to test the system resolver. Then I would use dig, for example dig @10.0.0.53 app.internal.example A, to query a particular DNS server directly.\n\nI would inspect /etc/resolv.conf, but first check whether it is a symlink managed by systemd-resolved or NetworkManager. I would not overwrite it blindly because network tooling may regenerate it. If the direct query works but the system resolver fails, I would focus on the local resolver configuration. If both fail, I would inspect the upstream DNS server and network path.",
+    "eli10": "Your Linux machine may have a local receptionist who forwards questions to the DNS server. Check both the receptionist's settings and the directory they call.",
+    "inPractice": "systemd-resolved exposes DNS status and queries through resolvectl. The resolver configuration file is described in the resolv.conf manual page. dig can target a chosen DNS server for direct testing.",
+    "pitfalls": [
+      "Editing a managed /etc/resolv.conf file without checking its owner",
+      "Using only ping, which may not show the DNS query path",
+      "Assuming resolvectl is installed on every Linux distribution"
+    ],
+    "followUps": [
+      "What does a nameserver line in resolv.conf mean?",
+      "How do you force dig to use TCP?",
+      "How do you inspect DNS search domains?"
+    ],
+    "sources": [
+      "dns-systemd-resolvectl",
+      "dns-resolv-conf",
+      "dns-rfc7766"
+    ]
+  },
+  {
+    "id": "dns-30",
+    "level": 2,
+    "question": "A domain controller has two network adapters and registers an unwanted IP address in DNS. How would you investigate and correct it?",
+    "tests": "Understanding multi-homed domain controller registration and avoiding misleading DNS records.",
+    "keyPoints": [
+      "Confirm the unwanted A record and which adapter owns the IP",
+      "Check whether the second adapter is intended for domain client traffic",
+      "Inspect adapter DNS registration settings and DNS server configuration",
+      "Use dcdiag /test:dns and targeted Resolve-DnsName or nslookup queries",
+      "Remove stale incorrect records only after correcting the source of registration"
+    ],
+    "answer": "I would identify the incorrect address and map it to the network adapter that owns it. Then I would confirm whether that adapter should be used by domain clients. A multi-homed domain controller can register addresses from more than one interface, which may cause clients to select an unreachable or inappropriate address.\n\nI would review the adapter's DNS registration setting, the DNS server addresses configured on each interface and the domain controller's intended network design. I would run dcdiag /test:dns and query the A records from the same resolver used by clients. After correcting the registration source, I would remove only the stale incorrect record and verify that it does not reappear.\n\nI would not delete records repeatedly while leaving the underlying adapter registration unchanged.",
+    "eli10": "The directory has two addresses for the same office, but one address points to a staff-only door. Visitors keep being sent to the wrong entrance.",
+    "inPractice": "Windows domain controllers register DNS records for DC Locator and host access. Troubleshooting should verify the intended network interfaces and then test DNS registration and resolution.",
+    "pitfalls": [
+      "Deleting the incorrect record without fixing registration",
+      "Disabling registration on every adapter without understanding the design",
+      "Assuming the DNS A record is wrong when routing or firewall access may be the real issue"
+    ],
+    "followUps": [
+      "Which command checks domain controller DNS registration?",
+      "How can you inspect a DNS record's IP address?",
+      "What happens if a client tries an unreachable DC address?"
+    ],
+    "sources": [
+      "dns-verify-ad",
+      "dns-dcdiag",
+      "dns-dc-locator"
+    ]
+  },
+  {
+    "id": "dns-31",
+    "level": 2,
+    "question": "A DHCP scope is handing out correct IP addresses, but client A records and PTR records become inconsistent after devices are renamed or reimaged. What would you check?",
+    "tests": "Troubleshooting DHCP dynamic DNS updates, credentials, record ownership and stale data.",
+    "keyPoints": [
+      "Review DHCP DNS update settings for A and PTR records",
+      "Check whether clients or DHCP register records and whether dedicated credentials are configured",
+      "Review secure dynamic update permissions and record ownership",
+      "Check lease reuse, timestamping, aging and scavenging behaviour",
+      "Test a new lease and verify both forward and reverse records"
+    ],
+    "answer": "I would check the DHCP server's DNS update settings first. The organisation may have DHCP registering A and PTR records on behalf of clients, or the clients may register some records themselves. If DHCP uses secure dynamic updates, I would check whether dedicated credentials are configured and whether the records are owned by the account expected to update them.\n\nI would inspect the forward and reverse zones, record timestamps and the aging and scavenging settings. Reimaging or renaming devices can leave stale records if updates are not handled correctly. I would test with a lab lease, verify the A and PTR records, and review DHCP and DNS event logs before changing production permissions.\n\nI would not enable nonsecure dynamic updates as a shortcut.",
+    "eli10": "The school directory has a student record, but after a name change the old card remains and the new card cannot be updated because the wrong person owns it.",
+    "inPractice": "Windows DHCP can register DNS records on behalf of clients. Secure dynamic update settings, credentials and record ownership influence whether records can be updated. DNS aging and scavenging should be configured deliberately.",
+    "pitfalls": [
+      "Assuming the DHCP lease alone removes old DNS records",
+      "Changing a secure zone to nonsecure updates without security review",
+      "Ignoring record ownership and DHCP update credentials"
+    ],
+    "followUps": [
+      "Why might DHCP use dedicated credentials for DNS updates?",
+      "How do aging and scavenging help?",
+      "How would you prove the new client can update both A and PTR records?"
+    ],
+    "sources": [
+      "dns-dynamic-updates",
+      "dns-aging-scavenging",
+      "dns-configure-aging"
+    ]
+  },
+  {
+    "id": "dns-32",
+    "level": 2,
+    "question": "A monitoring tool can resolve a server name to an IP address, but reverse lookup returns no hostname. How do you troubleshoot it?",
+    "tests": "Understanding reverse lookup zones and distinguishing PTR issues from forward DNS issues.",
+    "keyPoints": [
+      "Confirm the forward A or AAAA record is correct",
+      "Check whether the subnet has a reverse lookup zone",
+      "Query the corresponding PTR record directly",
+      "Verify the reverse-zone network ID and reversed octet naming for IPv4",
+      "Confirm who owns reverse DNS if it is managed by a network or ISP team"
+    ],
+    "answer": "I would first verify the forward record because reverse DNS is separate. Then I would check whether the reverse lookup zone exists for the server's subnet and query the expected PTR record directly. For IPv4, the reverse zone uses in-addr.arpa and the octets in the network portion are reversed in the zone name.\n\nIf the reverse zone is missing or hosted elsewhere, I would identify who administers that range. In some environments the network or ISP team owns reverse DNS. I would add or correct the PTR only in the correct reverse zone and then test with nslookup or Resolve-DnsName -Type PTR.\n\nI would not change the forward A record if it is already correct.",
+    "eli10": "You can find someone's desk from their name, but the reverse directory that maps desk numbers back to names has not been filled in.",
+    "inPractice": "PTR records live in reverse lookup zones. Microsoft DNS documentation describes reverse zones and record management; Resolve-DnsName can query PTR records.",
+    "pitfalls": [
+      "Changing a valid A record to fix a missing PTR",
+      "Creating the reverse zone with the wrong network ID",
+      "Assuming reverse DNS is hosted by the same team as forward DNS"
+    ],
+    "followUps": [
+      "What is the IPv4 reverse namespace?",
+      "How does IPv6 reverse DNS differ?",
+      "Who may own reverse DNS for a public IP range?"
+    ],
+    "sources": [
+      "dns-records",
+      "dns-architecture",
+      "dns-resolve-name"
+    ]
+  },
+  {
+    "id": "dns-33",
+    "level": 2,
+    "question": "A site uses a different DNS resolver from headquarters, and only that site fails to resolve a new internal application name. What is your investigation path?",
+    "tests": "Isolating resolver-specific data, replication, forwarding and site network configuration.",
+    "keyPoints": [
+      "Confirm the client DNS server and exact query name at the affected site",
+      "Query the headquarters and branch resolvers directly for the same record",
+      "Check whether the zone is AD-integrated and whether replication has converged",
+      "Review conditional forwarding, delegation or stub-zone configuration if the namespace is remote",
+      "Check site connectivity, firewall paths and DNS Server event logs"
+    ],
+    "answer": "I would query the same FQDN directly against the branch resolver and the headquarters resolver. If headquarters returns the new record but the branch does not, I would focus on the branch resolver's zone data, replication or forwarding configuration.\n\nIf the zone is AD-integrated, I would check the relevant AD replication scope and replication health. If the name belongs to another namespace, I would check the conditional forwarder, stub zone or delegation used by the branch. I would also verify the branch subnet and firewall path to the authoritative server.\n\nI would not manually create a second copy of the record on the branch server until I understand why the normal source of data is not reaching it.",
+    "eli10": "Two branch offices use the same company directory, but one copy has not received the latest page. Check how that copy is updated before writing a separate version by hand.",
+    "inPractice": "Compare direct queries against the resolver at each site. For AD-integrated zones, check AD replication. For separately managed namespaces, verify the intended forwarding or delegation path.",
+    "pitfalls": [
+      "Creating duplicate manual records on one resolver",
+      "Assuming every DNS server hosts every zone",
+      "Failing to compare exact query names and DNS server IPs"
+    ],
+    "followUps": [
+      "What replication scope can an AD-integrated zone use?",
+      "How would you check AD replication health?",
+      "When would a conditional forwarder be better than an AD-integrated zone?"
+    ],
+    "sources": [
+      "dns-ad-integrated",
+      "dns-verify-ad",
+      "dns-forwarding",
+      "dns-server-troubleshoot"
+    ]
+  },
+  {
+    "id": "dns-34",
+    "level": 3,
+    "question": "How would you design a DNSSEC deployment for public DNS zones, and what operational risks would you plan for?",
+    "tests": "DNS integrity architecture, delegation chain of trust, key management and validation failure handling.",
+    "keyPoints": [
+      "DNSSEC adds origin authentication, data integrity and authenticated denial of existence, not confidentiality",
+      "Zone signing creates DNSKEY, RRSIG and NSEC/NSEC3 records",
+      "A DS record in the parent establishes the chain of trust to a child zone",
+      "Key rollover, registrar/parent DS updates and monitoring must be planned",
+      "Test validation from multiple DNSSEC-validating resolvers before and after deployment"
+    ],
+    "answer": "I would start by identifying the authoritative DNS platform, registrar and parent-zone responsibilities, because DNSSEC needs a working chain of trust. Signing a zone creates DNSSEC records such as DNSKEY and RRSIG, and authenticated denial-of-existence records such as NSEC or NSEC3. The parent zone must publish the correct DS record to connect the chain of trust.\n\nI would document the key-signing and zone-signing key design, rollover process, provider responsibilities, backup and recovery steps, and monitoring for signature expiry or DS mismatch. I would test validation through more than one validating recursive resolver before and after signing.\n\nDNSSEC provides authenticity and integrity, not encryption. It does not hide DNS queries. A broken chain of trust can cause validating resolvers to return SERVFAIL, so rollback and support procedures are essential.",
+    "eli10": "A sealed letter proves that the message has not been changed and comes from the right sender. It does not hide what is written inside the envelope.",
+    "inPractice": "Microsoft's DNSSEC documentation covers signing, validation, DNSKEY, DS, RRSIG and authenticated denial-of-existence records. DNSSEC deployment must preserve a valid chain of trust from the parent zone.",
+    "pitfalls": [
+      "Claiming DNSSEC encrypts DNS traffic",
+      "Forgetting the parent DS record and chain of trust",
+      "Changing signing keys without coordinating rollover and parent-side DS data"
+    ],
+    "followUps": [
+      "What is the difference between DNSKEY and DS?",
+      "What is RRSIG used for?",
+      "Why can a bad DS record cause SERVFAIL?"
+    ],
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-dnssec-validate",
+      "dns-dnssec-sign"
+    ]
+  },
+  {
+    "id": "dns-35",
+    "level": 3,
+    "question": "Compare DNSSEC and DNS over HTTPS. What security problem does each solve, and what should an enterprise consider before enabling encrypted DNS?",
+    "tests": "Separating DNS data validation from transport encryption and understanding version-specific Windows capabilities.",
+    "keyPoints": [
+      "DNSSEC validates origin and integrity of DNS data using signatures",
+      "DoH encrypts DNS messages in an HTTPS transport between a client and a DoH server",
+      "DoH does not replace DNSSEC and DNSSEC does not encrypt queries",
+      "Enterprise design must account for visibility, policy enforcement, logging and supported clients/servers",
+      "Windows Server 2025 DNS Server DoH support requires the June 2026 security update KB5094125 or later"
+    ],
+    "answer": "DNSSEC and DNS over HTTPS solve different problems. DNSSEC uses digital signatures to let a validating resolver check that DNS data is authentic and has not been modified. DoH carries DNS messages inside HTTPS, encrypting the connection between the client and the DoH server so the queries are harder to observe or alter in transit.\n\nDoH does not automatically validate the authenticity of the DNS data, and DNSSEC does not conceal the query. In an enterprise, I would consider whether encrypted DNS bypasses corporate resolver controls, filtering and monitoring, and how managed devices are configured. I would pilot the change and document exception handling.\n\nFor current Windows Server planning, Microsoft documents DNS Server-side DoH for Windows Server 2025 with the June 2026 security update KB5094125 or later. I would verify the exact OS build and client support before designing around it.",
+    "eli10": "DNSSEC is like a tamper-evident signature on a letter. DoH is like putting the letter inside an encrypted courier bag. One checks the message; the other protects the journey.",
+    "inPractice": "Microsoft documents DNSSEC validation separately from DoH transport. Current Windows Server 2025 DNS Server DoH guidance lists the 2026-06 Security Update KB5094125 or later as a prerequisite.",
+    "pitfalls": [
+      "Saying DoH makes DNS records trustworthy without DNSSEC",
+      "Assuming DoH support is identical across Windows Server versions and builds",
+      "Enabling encrypted DNS without considering corporate logging and policy requirements"
+    ],
+    "followUps": [
+      "Can DNSSEC and DoH be used together?",
+      "What does a validating resolver do?",
+      "How would you pilot encrypted DNS in a managed estate?"
+    ],
+    "sources": [
+      "dns-dnssec-overview",
+      "dns-dnssec-validate",
+      "dns-doh-overview",
+      "dns-doh-server"
+    ]
+  },
+  {
+    "id": "dns-36",
+    "level": 3,
+    "question": "Design hybrid DNS resolution between an on-premises Active Directory environment and Azure private DNS zones.",
+    "tests": "Understanding Azure private-zone links and DNS Private Resolver inbound/outbound flows.",
+    "keyPoints": [
+      "Azure Private DNS zones resolve only from linked virtual networks",
+      "An inbound resolver endpoint lets on-premises DNS forward queries into Azure",
+      "An outbound endpoint and forwarding ruleset let Azure workloads resolve on-premises or other namespaces",
+      "On-premises conditional forwarders should target the inbound endpoint for Azure private zones",
+      "Custom DNS settings can change the normal Azure-provided private-zone resolution path"
+    ],
+    "answer": "I would map the namespaces and the direction in which each side needs to resolve names. Azure Private DNS zones are private and are resolved from virtual networks linked to the zone. For on-premises clients to resolve those names, I would deploy an Azure DNS Private Resolver with an inbound endpoint and configure an on-premises conditional forwarder to that endpoint.\n\nFor Azure workloads that need to resolve on-premises names, I would use an outbound endpoint with a DNS forwarding ruleset that forwards the relevant suffixes to on-premises DNS servers. I would ensure the networks are connected, the dedicated resolver subnets are correctly delegated and firewall rules permit DNS traffic.\n\nI would test from on-premises, each linked VNet and a VNet that is not linked, so I can confirm private names are not unintentionally exposed.",
+    "eli10": "It is like having a private office directory in Azure. The inbound desk lets headquarters ask for Azure entries; the outbound desk lets Azure offices ask headquarters for its entries.",
+    "inPractice": "Azure Private DNS zones require virtual network links for name resolution. Azure DNS Private Resolver uses inbound endpoints for queries coming into Azure and outbound endpoints with forwarding rulesets for queries sent to other DNS systems.",
+    "pitfalls": [
+      "Assuming an Azure private zone is automatically visible to every VNet",
+      "Reversing the purpose of inbound and outbound endpoints",
+      "Forgetting that custom DNS configuration can override default Azure name-resolution behaviour"
+    ],
+    "followUps": [
+      "Which endpoint should an on-premises conditional forwarder target?",
+      "What does an outbound forwarding ruleset do?",
+      "How would you resolve Azure Private Endpoint names from on-premises?"
+    ],
+    "sources": [
+      "dns-azure-private-zone",
+      "dns-azure-private-resolver",
+      "dns-azure-security"
+    ]
+  },
+  {
+    "id": "dns-37",
+    "level": 3,
+    "question": "What security controls would you apply to an enterprise DNS service exposed to internal clients and external networks?",
+    "tests": "Protecting recursion, zone data, transfers, administration and the resolver's availability.",
+    "keyPoints": [
+      "Restrict recursion to trusted internal clients and avoid an open recursive resolver on the internet",
+      "Allow zone transfers only to approved secondary servers",
+      "Use secure dynamic updates for AD-integrated zones and least-privilege administration",
+      "Monitor DNS Server events, query patterns, changes and service availability",
+      "Separate public authoritative DNS from internal resolver responsibilities where appropriate"
+    ],
+    "answer": "I would define the roles of the DNS servers first. Public authoritative servers should not provide unrestricted recursion to the internet. Internal recursive resolvers should accept queries only from trusted networks and should be protected from becoming open resolvers that can be abused for reflection or amplification attacks.\n\nI would restrict zone transfers to approved secondary servers, secure administrative access, use secure dynamic updates for AD-integrated zones and apply least privilege. I would monitor configuration changes, query volume, failed lookups, transfer errors and service health. I would also keep public authoritative DNS separate from internal resolver functions where the architecture allows it.\n\nFinally, I would test the controls from both permitted and untrusted networks and document the expected behaviour.",
+    "eli10": "A company directory should be available to employees, but strangers should not be able to ask it to look up unlimited addresses or copy the whole book.",
+    "inPractice": "Microsoft DNS guidance covers recursion, zone transfer permissions, secure dynamic updates and event logging. Secure configuration should be validated from trusted and untrusted network locations.",
+    "pitfalls": [
+      "Leaving recursion enabled for arbitrary internet clients",
+      "Allowing zone transfers to any host",
+      "Using broad DNS administration permissions or nonsecure updates without a documented reason"
+    ],
+    "followUps": [
+      "What is DNS amplification?",
+      "How would you test whether recursion is exposed?",
+      "How do you restrict a Windows zone transfer?"
+    ],
+    "sources": [
+      "dns-server-troubleshoot",
+      "dns-dynamic-updates",
+      "dns-ad-integrated",
+      "dns-logging"
+    ]
+  },
+  {
+    "id": "dns-38",
+    "level": 3,
+    "question": "Your SOC detects a workstation making frequent DNS requests with unusually long, encoded-looking subdomains. How would you investigate possible DNS tunnelling?",
+    "tests": "Recognising DNS abuse indicators and coordinating endpoint, network and resolver investigation.",
+    "keyPoints": [
+      "Long or high-entropy subdomain labels and unusual query volume can be indicators, not proof",
+      "Identify the process and user generating the queries",
+      "Correlate DNS logs with endpoint telemetry, destination domains, timing and data volume",
+      "Check whether TXT or other record types are being used unusually",
+      "Contain according to incident procedure and preserve evidence before remediation"
+    ],
+    "answer": "I would treat the pattern as suspicious, not automatically malicious. I would identify the workstation, logged-on user and process generating the queries, then correlate endpoint telemetry with DNS logs and network flow data. I would look at query rate, label length and entropy, unusual record types such as TXT, domain age or reputation, and whether the process normally needs external DNS access.\n\nI would compare the activity with the device's baseline and other devices in the same role. If the evidence supports malicious tunnelling, I would follow the incident process to contain the endpoint and block the destination through approved controls while preserving evidence for investigation.\n\nI would avoid relying on a single indicator because legitimate software can also create high-volume or long DNS queries.",
+    "eli10": "A normal directory request asks for a name. A tunnel can hide chunks of a message inside many unusual directory questions. One strange question is not proof; the pattern and the program asking matter.",
+    "inPractice": "MITRE ATT&CK documents DNS as an application-layer channel for command and control and provides behavioral detection analytics for long or frequent subdomains, encoded labels and unusual processes.",
+    "pitfalls": [
+      "Treating one long DNS label as proof of compromise",
+      "Blocking all DNS traffic and disrupting business services",
+      "Failing to identify the process and endpoint responsible for the queries"
+    ],
+    "followUps": [
+      "What telemetry would you collect from Sysmon or an EDR?",
+      "Why might TXT records be interesting?",
+      "How would you distinguish normal telemetry from tunnelling?"
+    ],
+    "sources": [
+      "dns-mitre-tunnel",
+      "dns-mitre-detection",
+      "dns-logging"
+    ]
+  },
+  {
+    "id": "dns-39",
+    "level": 3,
+    "question": "How would you plan a DNS migration for a critical application with users across several offices and remote VPN users?",
+    "tests": "Change planning, TTL management, client resolver behaviour, validation and rollback.",
+    "keyPoints": [
+      "Inventory all records, aliases, dependencies, resolvers and client locations",
+      "Lower TTL sufficiently ahead of the change and account for previously cached values",
+      "Validate new destination from each resolver, office and VPN path",
+      "Use staged change, monitoring and an explicit rollback plan",
+      "Keep old service available during the overlap period where possible"
+    ],
+    "answer": "I would start with an inventory of the current records, aliases, service dependencies, DNS hosting and all resolver paths used by offices and VPN clients. I would identify whether internal and external DNS views differ and whether applications cache names beyond the DNS TTL.\n\nAhead of the migration, I would lower the TTL and allow the previous higher TTL to expire. I would test the new destination from each resolver and network location, then make the record change through change control. I would keep the old service available during the overlap where possible and monitor application health, DNS query results and user impact.\n\nI would define the rollback trigger and restore the old record if validation fails. After the change, I would verify from known-good and affected clients rather than relying on one workstation.",
+    "eli10": "Changing the address on the signpost is not enough. Some people have old maps in their cars, so you need to give them time to refresh and keep the old route available during the switch.",
+    "inPractice": "DNS TTL controls cache duration, but applications may have their own caches. A safe migration includes pre-change TTL planning, distributed validation and a rollback window.",
+    "pitfalls": [
+      "Changing records without identifying VPN and split-DNS resolvers",
+      "Assuming all clients stop using the old address exactly when TTL expires",
+      "Closing the old service before validating all locations"
+    ],
+    "followUps": [
+      "How far in advance would you lower the TTL?",
+      "How would you test internal versus external DNS?",
+      "What is your rollback criterion?"
+    ],
+    "sources": [
+      "dns-rfc1035",
+      "dns-architecture",
+      "dns-server-troubleshoot"
+    ]
+  },
+  {
+    "id": "dns-40",
+    "level": 3,
+    "question": "How would you design DNS availability for a multi-office organisation, and how would you prove that the design survives a server or site failure?",
+    "tests": "Availability planning, resolver placement, failover validation, monitoring and recovery.",
+    "keyPoints": [
+      "Provide multiple internal resolvers and avoid a single point of failure",
+      "Place DNS resolution close to critical offices or use resilient network paths",
+      "Ensure domain clients use internal DNS that can resolve AD zones",
+      "Align AD Sites and Services subnets and DC locator with actual network locations",
+      "Test loss of a resolver, a site link and a domain controller while monitoring client impact"
+    ],
+    "answer": "I would identify the availability requirements for each office and the services that depend on DNS. I would provide more than one internal DNS resolver and make sure clients can reach an alternate resolver over a genuinely independent path. For Active Directory, the resolvers must host or resolve the AD zones, and AD Sites and Services subnets must reflect the actual network ranges so DC Locator can find appropriate domain controllers.\n\nI would monitor service health, query latency, failure rates, replication and record registration. To prove resilience, I would simulate loss of a DNS server and a site connection during a planned test, then verify that clients can still resolve internal and external names and discover domain controllers. I would document recovery objectives and keep a tested configuration backup.\n\nTwo DNS IP addresses in DHCP do not prove resilience unless the alternate is reachable and has the required data.",
+    "eli10": "A school should have more than one office directory and a backup route between buildings. You prove the backup works by testing it when the main route is unavailable.",
+    "inPractice": "DNS resiliency combines resolver redundancy, AD DNS availability, correct site/subnet configuration, monitoring and failure testing. Replication and forwarding design must match the namespace and recovery requirements.",
+    "pitfalls": [
+      "Counting DNS servers without testing independent paths",
+      "Using public DNS as a domain client's alternate resolver",
+      "Assuming an available DNS server necessarily has the correct AD zone data"
+    ],
+    "followUps": [
+      "How do AD sites influence DC Locator?",
+      "How would you test failover without causing an outage?",
+      "What metrics would you monitor?"
+    ],
+    "sources": [
+      "dns-dc-locator",
+      "dns-ad-integrated",
+      "dns-forwarding",
+      "dns-verify-ad"
+    ]
   }
 ]
