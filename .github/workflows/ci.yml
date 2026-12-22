@@ -20,7 +20,7 @@ jobs:
       - name: Check generated files are up to date
         run: |
           node scripts/build.mjs
-          git diff --exit-code -- docs site/data.js || (echo "Run node scripts/build.mjs and commit the result." && exit 1)
+          git diff --exit-code -- docs site/data.js site/quizzes.js || (echo "Run node scripts/build.mjs and commit the result." && exit 1)
 
   links:
     runs-on: ubuntu-latest
