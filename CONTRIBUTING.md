@@ -8,9 +8,9 @@ Thanks for helping make this a better resource. The bar is simple: every answer 
 |---|---|
 | `data/questions/*.json` | The questions, one file per topic |
 | `data/sources.json` | Every source, referenced by short id |
-| `data/meta.json` | Topic and level names |
+| `data/meta.json` | Topic, level and quiz-set names |\n| `data/quizzes/*.json` | Objective knowledge assessments |
 | `docs/` | Generated guides. Don't edit by hand |
-| `site/data.js` | Generated data for the trainer. Don't edit by hand |
+| `site/data.js` | Generated data for the trainer. Don't edit by hand |\n| `site/quizzes.js` | Generated objective quiz data. Don't edit by hand |
 
 ## Question format
 
@@ -32,7 +32,7 @@ Thanks for helping make this a better resource. The bar is simple: every answer 
 
 **Levels:** 1 Foundation, 2 Practitioner, 3 Senior.
 
-## Sourcing rules
+## Quiz format\n\nQuiz sets are registered in `data/meta.json` and stored in `data/quizzes/<set>.json`. Each question has an `id`, `level` (1 Foundation, 2 Practitioner, 3 Senior), `area`, `type` (`single`, `multi`, or `true-false`), `question`, four options (two for true/false) with individual feedback, a `correct` array, a `hint`, an `explanation`, and at least one source id. Keep distractors plausible and ensure feedback explains why each option is right or wrong.\n\n## Sourcing rules
 
 1. Technical questions need at least one source. Behavioural and fit questions don't.
 2. Prefer primary sources: vendor documentation (Microsoft Learn, Apple, Jamf), IETF RFCs, NIST, and official man pages. Avoid blogs and forums as sources.
@@ -52,4 +52,4 @@ node scripts/validate.mjs
 node scripts/build.mjs
 ```
 
-Commit the regenerated `docs/` and `site/data.js` along with your data changes. CI checks the schema, that generated files are up to date, and that every link still works.
+Commit the regenerated `docs/`, `site/data.js` and `site/quizzes.js` along with your data changes. CI checks the schema, that generated files are up to date, and that every link still works.
